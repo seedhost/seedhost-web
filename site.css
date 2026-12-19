@@ -180,6 +180,14 @@ h2{font-size:clamp(34px,3.35vw,52px);line-height:1.04}
 .bottom .row a:hover{color:var(--mint)}
 .bottom p{width:100%;margin:0;font-size:12.5px;line-height:1.55;color:var(--faint)}
 
+/* ---------- GitHub star call-to-action ---------- */
+.ghcta{display:flex;align-items:center;justify-content:space-between;gap:22px 40px;flex-wrap:wrap;padding-block:clamp(46px,5vw,68px);border-bottom:1px solid var(--rule)}
+.ghcta h2{font-size:clamp(26px,2.6vw,36px)}
+.ghcta p{margin-top:12px;max-width:40em;font-size:16px;line-height:1.62}
+.fine a.star{display:inline-flex;align-items:center;gap:7px;color:var(--mint)}
+.fine a.star svg{width:15px;height:15px}
+@media(max-width:720px){.ghcta .btn{flex:1 1 100%}}
+
 /* ---------- Responsive ---------- */
 @media(max-width:1180px){
   .wrap{width:89%}

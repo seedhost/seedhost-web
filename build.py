@@ -147,7 +147,7 @@ DESCS = {'/download': 'Free for Windows x64 and Linux x64. Install in a minute a
 
 HEADER = ('<div class="top"><header class="wrap"><a class="brand" href="/" aria-label="Seed Hosting home"><img src="@@seed.png@@" alt="" width="36" height="36"><svg class="brand-word" viewBox="0 0 244 36" aria-hidden="true"><use href="#seed-wordmark"/></svg></a>'
           '<nav id="nav" aria-label="Main"><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/features">Features</a><a href="/#faq">FAQ</a></nav>'
-          '<div class="row actions"><a class="ghlink" href="https://github.com/seedhost/seedhost" aria-label="GitHub"><svg><use href="#gh"/></svg><span>GitHub</span></a>'
+          '<div class="row actions"><a class="ghlink" href="https://github.com/seedhost/seedhost" aria-label="GitHub"><svg><use href="#gh"/></svg><span>Star on GitHub</span></a>'
           '<a class="btn small" href="/download"><svg><use href="#down"/></svg>Download</a>'
           '<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header></div>')
 FOOTER = ('<footer class="wrap bottom"><a class="brand" href="/" aria-label="Seed Hosting home"><img src="@@seed.png@@" alt="" width="36" height="36"><svg class="brand-word" viewBox="0 0 244 36" aria-hidden="true"><use href="#seed-wordmark"/></svg></a><div class="row">'

@@ -23,7 +23,7 @@ from lint_pages import lint, parse_meta  # noqa: E402
 
 root = Path(__file__).resolve().parent
 SITE = 'https://seedhost.org'
-VERSION = '1.0.2'
+VERSION = '1.1.0'
 REPO = 'https://github.com/seedhost/seedhost'
 INDEXNOW_KEY = '4e78e659520d9471f87377fe65610b67'
 DRAFT = '--draft' in sys.argv

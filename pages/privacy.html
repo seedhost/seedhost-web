@@ -1,0 +1,48 @@
+<!--meta
+title: Privacy Policy | Seed Hosting and SeedHost Premium
+description: What SeedHost collects, why, who processes it (Stripe, DeepSeek, Cloudflare, Linode), how long we keep it, and how to ask for your data or have it deleted.
+h1: Privacy Policy
+lede: We collect as little as we can to run accounts, friend groups and Premium. This page lists all of it.
+kind: page
+updated: 2026-12-20
+primary: seedhost privacy policy
+related: /terms, /refunds, /premium, /download
+-->
+<h2 id="app">The app on your PC</h2>
+<p>Your servers, worlds, mods and local backups stay on your own computers. The app has no advertising and no analytics trackers. It checks GitHub for updates and downloads game files from the official sources you pick (Mojang, Fabric, Modrinth, SteamCMD).</p>
+
+<h2 id="accounts">SeedHost accounts</h2>
+<ul>
+<li>Your username and a salted hash of your password (never the password itself).</li>
+<li>Sign-in sessions, your friends list, friend requests, group invitations and which groups you belong to.</li>
+<li>To connect friends' PCs, the service briefly handles your IP address and relays encrypted connections between your PCs. We do not read that traffic.</li>
+</ul>
+
+<h2 id="premium">SeedHost Premium</h2>
+<ul>
+<li><strong>Billing:</strong> Stripe processes payments. Stripe receives your card, email and billing address; we only store your Stripe customer ID, which plan you have and its status. See <a href="https://stripe.com/privacy">Stripe's privacy policy</a>.</li>
+<li><strong>AI Server Helper:</strong> your messages, and the server details the helper reads to answer them, are sent to DeepSeek to generate a reply. DeepSeek processes data on servers in the People's Republic of China; see <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html">DeepSeek's privacy policy</a>. We don't store the text of your conversations. We store counts only: messages, tokens and cost per month, to enforce your budget. Don't paste passwords or other secrets into the helper.</li>
+<li><strong>Cloud Sync backups:</strong> encrypted on your PC before upload with a key that stays on your PC. We store the encrypted file, its size, a checksum and the world's name.</li>
+<li><strong>Groups kept online in SeedHost Cloud:</strong> the group's world, members list and settings are stored encrypted on our servers so friends can start the world when your PC is off. While someone hosts, players' game traffic and IP addresses pass through our server to the host.</li>
+</ul>
+
+<h2 id="processors">Who else handles data</h2>
+<ul>
+<li>Stripe (payments), DeepSeek (AI replies), Cloudflare R2 (encrypted storage), Linode/Akamai (our servers in the USA) and GitHub (app downloads and support).</li>
+<li>We don't sell personal data and don't share it for advertising.</li>
+</ul>
+
+<h2 id="retention">How long we keep it</h2>
+<ul>
+<li>Your account: until you ask us to delete the account.</li>
+<li>Premium records: while you subscribe, and billing records as long as tax law requires.</li>
+<li>Cloud Sync storage: while your plan is active, then at least 30 days so you can download it, after which we may delete it.</li>
+<li>A group kept online in SeedHost Cloud: when it moves back to a member's PC, we delete the cloud copy 7 days later.</li>
+<li>Encrypted backups of our own service records: the 48 most recent versions.</li>
+</ul>
+
+<h2 id="rights">Your choices</h2>
+<p>You can ask for a copy of your data, a correction or deletion of your account through <a href="https://github.com/seedhost/seedhost/issues">GitHub issues</a> (don't post private details publicly; ask us for a private contact). Depending on where you live (for example under the GDPR or Colorado privacy law) you may have more rights, which we will honour. SeedHost is not meant for children under 13.</p>
+
+<h2 id="changes">Changes</h2>
+<p>We will update this page if what we collect changes, and mention significant changes in the app. See also the <a href="/terms">Terms of Service</a> and <a href="/premium">Premium details</a>.</p>

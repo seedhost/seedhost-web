@@ -23,12 +23,12 @@ from lint_pages import lint, parse_meta  # noqa: E402
 
 root = Path(__file__).resolve().parent
 SITE = 'https://seedhost.org'
-VERSION = '1.1.1'
+VERSION = '1.1.2'
 REPO = 'https://github.com/seedhost/seedhost'
 INDEXNOW_KEY = '4e78e659520d9471f87377fe65610b67'
 DRAFT = '--draft' in sys.argv
 MIME = {'.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4'}
-TEXT = {'.css', '.svg'}
+TEXT = {'.css', '.svg', '.js'}
 ASSET = r'@@([a-z0-9.-]+\.(?:webp|png|woff2|mp4))@@'
 PAGES = [('home.html', 'index.html', '/'), ('get.html', 'download.html', '/download')]
 GUIDE_ORDER = ['host-minecraft-server-with-friends', 'minecraft-server-without-port-forwarding',
@@ -379,7 +379,7 @@ APP = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': 
        'operatingSystem': 'Windows 10, Windows 11, Linux (x64)', 'softwareVersion': VERSION, 'isAccessibleForFree': True,
        'license': 'https://opensource.org/licenses/MIT', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
        'image': SITE + og, 'thumbnailUrl': SITE + FAVICON, 'screenshot': SHOTS, 'author': ORG, 'publisher': ORG, 'codeRepository': REPO,
-       'releaseNotes': f'{REPO}/releases/tag/v{VERSION}'}
+       'releaseNotes': f'{REPO}/releases/latest'}
 SITE_LD = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Seed Hosting', 'alternateName': 'SeedHost', 'url': SITE + '/', 'publisher': ORG}
 ORG_LD = {'@context': 'https://schema.org', **ORG, 'logo': SITE + FAVICON}
 
@@ -445,7 +445,7 @@ for p in urls:
     if p in ('/',):
         continue
     lines.append(f'- [{TITLES.get(p, p)}]({SITE}{p}): {DESCS.get(p, "")}'.rstrip(': '))
-lines += ['', '## Optional', '', f'- [Source code and issues]({REPO})', f'- [Release notes]({REPO}/releases/tag/v{VERSION})', '']
+lines += ['', '## Optional', '', f'- [Source code and issues]({REPO})', f'- [Release notes]({REPO}/releases/latest)', '']
 (dist / 'llms.txt').write_text('\n'.join(lines), encoding='utf8')
 shutil.copy(root / 'htaccess.txt', dist / '.htaccess')
 

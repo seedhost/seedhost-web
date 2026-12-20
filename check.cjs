@@ -1,15 +1,25 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
 // SITE=<base url> runs the same checks against the hosted build (local serve.cjs or https://seedhost.org).
 // PW_CHANNEL=chrome runs Google Chrome instead of Playwright's Chromium (needed on Linux, which can't play the H.264 videos).
-const SITE=process.env.SITE,home=SITE?SITE+'/':pathToFileURL(__dirname+'/index.html').href,get=SITE?SITE+'/download':pathToFileURL(__dirname+'/download.html').href,DL=SITE?'/download':'download.html',REL='https://github.com/seedhost/seedhost/releases/download/v1.1.1/';
+const SITE=process.env.SITE,home=SITE?SITE+'/':pathToFileURL(__dirname+'/index.html').href,get=SITE?SITE+'/download':pathToFileURL(__dirname+'/download.html').href,DL=SITE?'/download':'download.html',LATEST='https://github.com/seedhost/seedhost/releases/latest',API='https://api.github.com/repos/seedhost/seedhost/releases/latest';
+const version='1.1.3', REL=`https://github.com/seedhost/seedhost/releases/download/v${version}/`;
+const files=[`SeedHost-${version}-win32-x64.zip`,`SeedHost-${version}-linux-x64.tar.gz`,'SHA256SUMS.txt'];
+const release={tag_name:'v'+version,draft:false,prerelease:false,assets:files.map((name,i)=>({name,state:'uploaded',size:[160000000,120000000,193][i]}))};
 const MINE={win32:'win',linux:'linux',darwin:'mac'}[process.platform];
 const opened=p=>p.evaluate(()=>Array.from(document.querySelectorAll('.tab')).findIndex(t=>t.getAttribute('aria-expanded')==='true'));
 const LOCAL=!SITE||/^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(SITE),EXT_ANALYTICS=/^https:\/\/(static\.cloudflareinsights\.com|cloudflareinsights\.com|gc\.zgo\.at|[a-z0-9-]+\.goatcounter\.com)\//;
-(async()=>{const b=await chromium.launch(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{});const err=[];const page=async o=>{const p=await b.newPage(o);p.on('pageerror',e=>err.push(e.message));p.on('response',r=>{if(r.status()>=400&&!(LOCAL&&EXT_ANALYTICS.test(r.url())))err.push(r.status()+' '+r.url())});p.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText)&&!(LOCAL&&EXT_ANALYTICS.test(r.url())))err.push('failed '+r.url())});p.setDefaultTimeout(4000);return p};try{
+(async()=>{const b=await chromium.launch(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{});const err=[];const page=async o=>{const p=await b.newPage(o);p.on('pageerror',e=>err.push(e.message));p.on('response',r=>{if(r.status()>=400&&!(LOCAL&&EXT_ANALYTICS.test(r.url())))err.push(r.status()+' '+r.url())});p.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText)&&!(LOCAL&&EXT_ANALYTICS.test(r.url())))err.push('failed '+r.url())});await p.route(API,r=>r.fulfill({json:release}));p.setDefaultTimeout(4000);return p};try{
 // ---------- Download page ----------
 assert.ok(SITE||fs.existsSync(__dirname+'/download.html'),'download.html missing');
 {const p=await page({viewport:{width:1440,height:900}});await p.goto(get);
- for(const f of ['SeedHost-1.1.1-win32-x64.zip','SeedHost-1.1.1-linux-x64.tar.gz','SHA256SUMS.txt'])assert.equal(await p.locator(`a[href="${REL+f}"]`).count()>=1,true,'missing '+f);
+ for(const f of files)await p.locator(`a[href="${REL+f}"]`).first().waitFor({state:'attached'});
+ assert.match(await p.locator('[data-version]').first().innerText(),/v1\.1\.3/i);
+ const q=await page({});
+ if(SITE){await q.goto(SITE+'/join');for(const f of files.slice(0,2))await q.locator(`a[href="${REL+f}"]`).waitFor({state:'attached'})}
+ for(const data of [{...release,prerelease:true},{...release,assets:release.assets.slice(0,1)},{}]){
+  await q.route(API,r=>r.fulfill({json:data}));await q.goto(get);await q.waitForLoadState('networkidle');
+  for(const link of await q.locator('#win a,#linux a,[data-asset="sums"]').all())assert.equal(await link.getAttribute('href'),LATEST);
+ }await q.close();
  const mac=p.locator('#mac');assert.match(await mac.innerText(),/coming soon/i);assert.equal(await mac.locator(`a[href^="${REL}"]`).count(),0,'macOS must not offer a download');assert.equal(await mac.locator('a[href^="https://github.com/seedhost/seedhost"]').count(),1,'macOS needs a GitHub follow link');
  if(MINE)assert.equal(await p.locator(`#${MINE}.mine`).count(),1,`this computer's system (${MINE}) should be recommended`);
  assert.equal(await p.locator('video').count(),0,'download page uses a still showcase, not the old video');

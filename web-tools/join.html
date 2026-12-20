@@ -23,11 +23,11 @@ related: /download, /guides/take-turns-hosting-minecraft-server, /guides/host-mi
     <h2 id="cohost-h">Don't have Seed Hosting yet? Download it</h2>
     <p id="cohost-lead">Install Seed Hosting free on Windows or Linux. Once you open it, Seed Hosting will ask if you want to join your friend's hosting group so you can press Start whenever they stop.</p>
     <div class="join-dl">
-      <a id="join-win" class="btn" download href="https://github.com/seedhost/seedhost/releases/download/v1.0.2/SeedHost-1.0.2-win32-x64.zip"><svg><use href="#down"/></svg>Download for Windows</a>
-      <a id="join-linux" class="btn alt" download href="https://github.com/seedhost/seedhost/releases/download/v1.0.2/SeedHost-1.0.2-linux-x64.tar.gz"><svg><use href="#down"/></svg>Download for Linux</a>
+      <a id="join-win" class="btn" data-asset="win" href="https://github.com/seedhost/seedhost/releases/latest"><svg><use href="#down"/></svg>Download for Windows</a>
+      <a id="join-linux" class="btn alt" data-asset="linux" href="https://github.com/seedhost/seedhost/releases/latest"><svg><use href="#down"/></svg>Download for Linux</a>
     </div>
     <div id="join-post-dl-note" class="callout" role="status" aria-live="polite" hidden></div>
-    <p class="help" id="join-os-note">Free, open-source (MIT) · v1.0.2 · Windows x64 and Linux x64 (macOS coming soon). <a href="/download">All downloads &amp; checksums</a>.</p>
+    <p class="help" id="join-os-note">Free, open-source (MIT) · <span data-version>Latest stable</span> · Windows x64 and Linux x64 (macOS coming soon). <a href="/download">All downloads &amp; checksums</a>.</p>
     <ol>
       <li>Extract the archive and open <strong>Seed Hosting</strong> (<code>SeedHost.exe</code> on Windows, <code>./seedhost-launch.sh</code> on Linux).</li>
       <li id="join-step-2">Open <strong>Friends</strong> to accept your friend's hosting invitation, or click <strong>Join with link…</strong> and paste the invite link.</li>
@@ -221,3 +221,5 @@ related: /download, /guides/take-turns-hosting-minecraft-server, /guides/host-mi
   }
 })();
 </script>
+
+<script>@@latest.js@@</script>

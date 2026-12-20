@@ -16,7 +16,7 @@ GUIDES = ['host-minecraft-server-with-friends', 'minecraft-server-without-port-f
 COMPARE = ['aternos-alternative', 'realms-alternative', 'e4mc-essential-alternative', 'minecraft-server-managers',
            'minehut-alternative', 'feather-client-alternative', 'exaroton-alternative']
 TOOLS = ['minecraft-ram-calculator', 'jvm-flags-generator', 'server-properties-generator']
-PATHS = {'/', '/download', '/join', '/features', '/guides/', '/tools/'} | {f'/guides/{s}' for s in GUIDES} | {f'/compare/{s}' for s in COMPARE} | {f'/tools/{s}' for s in TOOLS}
+PATHS = {'/', '/download', '/join', '/features', '/guides/', '/tools/', '/premium', '/terms', '/privacy', '/refunds'} | {f'/guides/{s}' for s in GUIDES} | {f'/compare/{s}' for s in COMPARE} | {f'/tools/{s}' for s in TOOLS}
 ASSETS = {'app0.webp', 'app1.webp', 'app2.webp', 'shot-group.webp', 'shot-waiting.webp', 'shot-sending.webp',
           'shot-library.webp', 'shot-console.webp', 'home.webp', 'appearance.webp', 'storage.webp', 'seed.png'}
 META_KEYS = ['title', 'description', 'h1', 'lede', 'kind', 'updated', 'primary', 'related']

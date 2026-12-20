@@ -23,7 +23,7 @@ from lint_pages import lint, parse_meta  # noqa: E402
 
 root = Path(__file__).resolve().parent
 SITE = 'https://seedhost.org'
-VERSION = '1.0.2'
+VERSION = '1.1.0'
 REPO = 'https://github.com/seedhost/seedhost'
 INDEXNOW_KEY = '4e78e659520d9471f87377fe65610b67'
 DRAFT = '--draft' in sys.argv
@@ -152,7 +152,8 @@ HEADER = ('<div class="top"><header class="wrap"><a class="brand" href="/" aria-
           '<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header></div>')
 FOOTER = ('<footer class="wrap bottom"><a class="brand" href="/" aria-label="Seed Hosting home"><img src="@@seed.png@@" alt="" width="36" height="36"><svg class="brand-word" viewBox="0 0 244 36" aria-hidden="true"><use href="#seed-wordmark"/></svg></a><div class="row">'
           '<a href="/download">Download</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/features">Features</a>'
-          '<a href="https://github.com/seedhost/seedhost">GitHub</a><a href="https://github.com/seedhost/seedhost/issues">Get help</a></div>'
+          '<a href="https://github.com/seedhost/seedhost">GitHub</a><a href="https://github.com/seedhost/seedhost/issues">Get help</a>'
+          '<a href="/premium">Premium</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></div>'
           '<p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></footer>')
 MENU_JS = ("<script>const n=document.getElementById('nav'),b=document.querySelector('.menu');"
            "const set=v=>{n.classList.toggle('open',v);b.setAttribute('aria-expanded',String(v))};"

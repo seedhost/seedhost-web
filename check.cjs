@@ -2,7 +2,8 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
 // SITE=<base url> runs the same checks against the hosted build (local serve.cjs or https://seedhost.org).
 // PW_CHANNEL=chrome runs Google Chrome instead of Playwright's Chromium (needed on Linux, which can't play the H.264 videos).
 const SITE=process.env.SITE,home=SITE?SITE+'/':pathToFileURL(__dirname+'/index.html').href,get=SITE?SITE+'/download':pathToFileURL(__dirname+'/download.html').href,DL=SITE?'/download':'download.html',LATEST='https://github.com/seedhost/seedhost/releases/latest',API='https://api.github.com/repos/seedhost/seedhost/releases/latest';
-const version='1.1.3', REL=`https://github.com/seedhost/seedhost/releases/download/v${version}/`;
+// A made-up future release: the pages must show and link whatever GitHub says is newest, without a new build.
+const version='9.8.7', REL=`https://github.com/seedhost/seedhost/releases/download/v${version}/`;
 const files=[`SeedHost-${version}-win32-x64.zip`,`SeedHost-${version}-linux-x64.tar.gz`,'SHA256SUMS.txt'];
 const release={tag_name:'v'+version,draft:false,prerelease:false,assets:files.map((name,i)=>({name,state:'uploaded',size:[160000000,120000000,193][i]}))};
 const MINE={win32:'win',linux:'linux',darwin:'mac'}[process.platform];
@@ -13,7 +14,9 @@ const LOCAL=!SITE||/^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(SITE),EXT_A
 assert.ok(SITE||fs.existsSync(__dirname+'/download.html'),'download.html missing');
 {const p=await page({viewport:{width:1440,height:900}});await p.goto(get);
  for(const f of files)await p.locator(`a[href="${REL+f}"]`).first().waitFor({state:'attached'});
- assert.match(await p.locator('[data-version]').first().innerText(),/v1\.1\.3/i);
+ for(const label of await p.locator('[data-version]').all())assert.equal((await label.textContent()).trim(),'v'+version);
+ assert.match(await p.locator('#new').innerText(),/v9\.8\.7/i,'the news section names the newest release');
+ {const html=SITE?await(await fetch(get)).text():fs.readFileSync(__dirname+'/download.html','utf8');assert.doesNotMatch(html,/New in v?\d|softwareVersion/i,'no version may be typed into the page: it goes stale with the next release')}
  const q=await page({});
  if(SITE){await q.goto(SITE+'/join');for(const f of files.slice(0,2))await q.locator(`a[href="${REL+f}"]`).waitFor({state:'attached'})}
  for(const data of [{...release,prerelease:true},{...release,assets:release.assets.slice(0,1)},{}]){

@@ -23,7 +23,6 @@ from lint_pages import lint, parse_meta  # noqa: E402
 
 root = Path(__file__).resolve().parent
 SITE = 'https://seedhost.org'
-VERSION = '1.1.2'
 REPO = 'https://github.com/seedhost/seedhost'
 INDEXNOW_KEY = '4e78e659520d9471f87377fe65610b67'
 DRAFT = '--draft' in sys.argv
@@ -376,7 +375,7 @@ APP = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': 
        'alternateName': 'SeedHost', 'url': SITE + '/', 'downloadUrl': SITE + '/download',
        'description': 'Free, open-source desktop app for running a Minecraft Java server on your own PC and taking turns hosting the same world with friends.',
        'applicationCategory': 'GameApplication', 'applicationSubCategory': 'Minecraft server manager',
-       'operatingSystem': 'Windows 10, Windows 11, Linux (x64)', 'softwareVersion': VERSION, 'isAccessibleForFree': True,
+       'operatingSystem': 'Windows 10, Windows 11, Linux (x64)', 'isAccessibleForFree': True,
        'license': 'https://opensource.org/licenses/MIT', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
        'image': SITE + og, 'thumbnailUrl': SITE + FAVICON, 'screenshot': SHOTS, 'author': ORG, 'publisher': ORG, 'codeRepository': REPO,
        'releaseNotes': f'{REPO}/releases/latest'}
@@ -438,7 +437,7 @@ lines = ['# Seed Hosting', '',
          'friend presses Start and gets the latest verified copy. It adds a public join address through playit.gg without '
          'port forwarding, installs Modrinth mods, keeps backups and can let Bedrock players join through Geyser. It does not '
          'sell cloud hosting: your own computers run the server.', '',
-         f'- Current version: {VERSION}. macOS is not supported yet.',
+         f'- Current version: see {REPO}/releases/latest. macOS is not supported yet.',
          '- Price: free. Source code: ' + REPO, '- Download: ' + SITE + '/download', '',
          '## Pages', '']
 for p in urls:

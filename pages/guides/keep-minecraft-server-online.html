@@ -4,11 +4,11 @@ description: A Minecraft server is only online while a computer runs it. The rea
 h1: How to keep a Minecraft server online
 lede: A Minecraft server is online only while some computer is running it. You can rent that computer, use a free host that stops when nobody plays, or leave one of your own PCs on. Here is what each one really means.
 kind: guide
-updated: 2026-12-15
+updated: 2026-12-25
 primary: how to keep minecraft server online
 related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-minecraft-server, /guides/minecraft-server-backups, /download
 -->
-<p>Every "keep your server online" question comes down to the same thing: which machine is running the world at 3am, and who is paying for it. There is no setting that makes a server survive the PC being switched off. Below are the three honest answers, what staying on costs, and how Seed Hosting's Keep this group online switch works when that machine is your own.</p>
+<p>Every "keep your server online" question comes down to the same thing: which machine is running the world at 3am, and who is paying for it. There is no setting that makes a server survive the PC being switched off. Below are the honest answers, what staying on costs, and how Seed Hosting's Keep this group online switch works when that machine is your own.</p>
 
 <aside class="quick">
 <p>The short version:</p>
@@ -17,6 +17,7 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 <li>Rented hosting gives you one you do not own. Free hosts usually stop the server when it is empty and start it again when someone joins.</li>
 <li>Keeping your own PC on gives you the same result for the price of electricity, as long as you accept the PC stays on.</li>
 <li>Seed Hosting's Keep this group online turns one PC into the group's steady address and world store, so a shared world is reachable whether or not the current host is awake.</li>
+<li>With no spare PC, SeedHost Cloud can store a group's world and address, so any member can start it. Minecraft still runs on a member's PC. It is part of a paid add-on.</li>
 </ul>
 </aside>
 
@@ -45,7 +46,7 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 
 <h2 id="keep-this-group-online">How Seed Hosting keeps a group world online</h2>
 
-<p>Seed Hosting does not sell hosting and does not run servers for you. What it can do is put one of your own PCs in charge of a shared world, so the world has one address that does not change and one place to live between sessions.</p>
+<p>Seed Hosting does not rent out servers. What it can do for free is put one of your own PCs in charge of a shared world, so the world has one address that does not change and one place to live between sessions.</p>
 
 <p>The switch is called Keep this group online, and you turn it on from the PC that stays on: Sharing, then Group, then the Keep this group online card. That PC needs to run Seed Hosting on Windows or Linux x64 and stay powered and connected. It builds on the Multi-host group described in <a href="/guides/take-turns-hosting-minecraft-server">taking turns hosting</a>, so set that up first if you have not.</p>
 
@@ -96,6 +97,10 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 
 <figure><img src="@@shot-waiting.webp@@" alt="Seed Hosting banner reading Maya is hosting this server on another member's PC" width="1180" height="800"><figcaption>Only one PC hosts at a time. The others see who has the world and when they can start (sample world).</figcaption></figure>
 
+<h2 id="without-a-spare-pc">Without a spare PC: SeedHost Cloud</h2>
+<p>If nobody can leave a PC on, the group's owner can open Sharing, then Group, and turn on <strong>Keep in SeedHost Cloud</strong>. Our server then stores the group's world between hosts and gives the group one address, such as <code>yourworld.play.seedhost.org</code>. Any member can press Start even when every other PC is off.</p>
+<p>It doesn't run Minecraft for you. The server still runs on the PC of whoever pressed Start, so nobody can play while no one is hosting. It works for Minecraft Java worlds and needs the owner to have the optional Cloud Sync add-on, from $2.50 a month. Friends in the group don't pay. <strong>Move back to my PC</strong> brings the group home again. Prices and limits are on <a href="/premium">the Premium page</a>.</p>
+
 <h2 id="practical-tips">Practical tips for a PC that stays on</h2>
 
 <h3>Stop it from sleeping</h3>
@@ -118,7 +123,7 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 
 <h3>Keep backups somewhere else</h3>
 
-<p>Seed Hosting takes SHA-256 snapshots and backs up automatically before risky actions such as updating all mods, and it can copy a backup to another drive. Do that too. A backup on the same disk as the world does not survive a dead disk, so independent copies of worlds you care about are not optional. The <a href="/guides/minecraft-server-backups">backups guide</a> explains what a snapshot does and does not cover.</p>
+<p>Seed Hosting backs up a running Minecraft server every 2 hours, again each time it stops, and before risky actions such as updating all mods. It keeps the last 5 backups unless you choose another number, and it can copy them to another drive. Do that too. A backup on the same disk as the world does not survive a dead disk, so independent copies of worlds you care about are not optional. The <a href="/guides/minecraft-server-backups">backups guide</a> explains what a snapshot does and does not cover.</p>
 
 <h3>Give it air</h3>
 
@@ -127,7 +132,7 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 <h2 id="what-this-is-not">What this is not</h2>
 
 <ul>
-<li>It is not free 24/7 cloud hosting. Seed Hosting runs on your hardware, and when your hardware is off, the world is offline.</li>
+<li>It is not free 24/7 cloud hosting. Minecraft runs on your hardware, and when no PC is hosting, nobody can play.</li>
 <li>It is not a guarantee. Playit.gg's free tunnels are rate limited and have no uptime promise, and home internet goes down.</li>
 <li>It is not a substitute for backups. One machine plus any hard drive failure means keeping independent copies matters.</li>
 <li>It does not run on a phone, a console or your router. It is a Windows or Linux x64 PC running Seed Hosting, left on.</li>
@@ -139,7 +144,7 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 
 <details><summary>Can I keep a Minecraft server online for free?</summary><p>You can, on your own hardware, and the cost becomes electricity instead of a subscription. Free hosting services exist but usually stop the server when it is empty and may queue you at busy times. No one gives away a data center for free.</p></details>
 
-<details><summary>Does my server stay online when I shut down my PC?</summary><p>No. The world file survives, but nothing is answering the address, so players get a timeout until a PC starts the server again. If you want it up while your main PC is off, that is exactly what an always-on PC with Address + server is for.</p></details>
+<details><summary>Does my server stay online when I shut down my PC?</summary><p>No. The world file survives, but nothing is answering the address, so players get a timeout until a PC starts the server again. If you want it up while your main PC is off, that is exactly what an always-on PC with Address + server is for. SeedHost Cloud keeps the world and address available while your PC is off, but a friend still has to press Start on theirs.</p></details>
 
 <details><summary>Do I need a second PC to keep a server online?</summary><p>No. Leaving your gaming PC on works, it just means you cannot shut it down while friends play. A second machine, even an old desktop or laptop, lets the world stay up while your main PC sleeps.</p></details>
 

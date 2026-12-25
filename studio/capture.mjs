@@ -1,5 +1,5 @@
-// Captures the 8 guide/comparison screenshots from a local Seed Hosting 1.0+ checkout.
-// Usage: SEEDHOST_REPO=/path/to/seedhost node studio/capture.mjs
+// Captures every app screenshot on the site from a local Seed Hosting 1.1.5+ checkout (npm run build first).
+// Usage: SEEDHOST_REPO=/path/to/seedhost node studio/capture.mjs, then python studio/shots.py to write the .webp files.
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
@@ -20,6 +20,7 @@ const base = readFileSync(path.join(appRoot, 'tools/redesign-baseline.mjs'), 'ut
 const helpers = base.slice(base.indexOf('const PIN ='), base.indexOf('const sharingGroup ='));
 const { keepOnline, keepStatus, running } = new Function('openTab', helpers + '\nreturn {keepOnline,keepStatus,running}')(openTab);
 
+const { version: appVersion } = JSON.parse(readFileSync(path.join(appRoot, 'package.json'), 'utf8'));
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
 const app = await electron.launch({
@@ -50,7 +51,7 @@ function scene(who, phase) {
     const away = phase === 'away';
     const other = who === 'Maya' ? 'Theo' : 'Maya';
     keepOnline('member', keepStatus({ mode: 'address', keptBy: 'Always-on device', youOwn: false, address: addr, addressState: 'reachable' }), { hosting: away ? 'bob' : null })(f);
-    f.state.version = '1.0.2';
+    f.state.version = appVersion;
     f.accountStatus.username = who;
     f.accountFriends = [{ username: other, since: 1720000000000 }];
     f.accountProfiles = { [who]: { username: who, color: who === 'Maya' ? 'sprout' : 'ocean' }, [other]: { username: other, color: who === 'Theo' ? 'sprout' : 'ocean' } };
@@ -96,10 +97,11 @@ function scene(who, phase) {
     srv.mods = { server: [], client: [] };
     for (const m of mods) srv.mods[m.kind].push({ name: m.name, size: m.size, source: { ...m } });
     f.responses.describeInstalledMods = { value: { serverId: 'alpha', mods } };
-    const backups = ['Lakeside', 'Before End', 'First base'].map((id, i) => ({ id, current: i === 0, bytes: 283975168 - i * 32147890, fileCount: 1290 - i * 142, pinned: i === 1, manual: i !== 0, createdAt: Date.now() - [120000, 84600000, 293000000][i] }));
+    const HOUR = 3600000;
+    const backups = [['3f9a1c07be42', 2, 'stop'], ['b81d5e60a9f7', 4, 'live'], ['07c4e2d98b15', 23, 'manual'], ['e65f0b3a71cd', 26, 'live'], ['9d20a7f4c83e', 81, 'manual']].map(([id, hours, kind], i) => ({ id, current: i === 0, parentId: null, bytes: 283975168 - i * 9147890, fileCount: 1290 - i * 42, pinned: i === 2, manual: kind === 'manual', live: kind === 'live', savedAt: Date.now() - hours * HOUR, note: null, deleteBlock: i === 0 ? 'current' : null }));
     f.responses.listSnapshots = { value: backups };
     srv.snapshotId = backups[0].id;
-    d.hostingPrefs = { ...d.hostingPrefs, pinnedSnapshots: [backups[1].id], manualSnapshots: backups.slice(1).map(s => s.id), backupRetentionCount: 3 };
+    d.hostingPrefs = { ...d.hostingPrefs, pinnedSnapshots: [backups[2].id], manualSnapshots: backups.filter(s => s.manual).map(s => s.id), backupRetentionCount: 5 };
     f.serverMap.alpha = f.state.server;
     f.simulateLifecycle = true;
     f.holdCalls = ['stopServer', 'startServer', 'startGroup'];
@@ -107,7 +109,27 @@ function scene(who, phase) {
   };
 }
 
+// The Home, setup and settings pictures use a bigger window and worlds that belong to no group.
+function library(f) {
+  scene('Maya', 'offline')(f);
+  const names = ['Mossy Hollow', 'Sky Islands', 'Copper Canyon'];
+  const base = f.state.servers[0];
+  f.state.servers = names.map((name, i) => ({ ...base, id: ['alpha', 'bravo', 'charlie'][i], name, active: i === 0, group: null,
+    publicJoinAddress: { address: name.toLowerCase().replace(' ', '-') + '.example', source: 'playit', reachability: 'unverified', targetServerId: ['alpha', 'bravo', 'charlie'][i] } }));
+  f.state.server.group = null;
+}
+function fresh(f) {
+  f.state.version = appVersion;
+  f.state.server = null; f.state.servers = []; f.serverMap = {};
+  f.state.onboarding = { ...f.state.onboarding, step: 'server', dismissed: true };
+  f.responses = { ...f.responses, listServerVersions: { value: { latest: '26.4', versions: [{ id: '26.4' }] } } };
+}
+
 const shots = [
+  ['home', library, null, 'home', [1440, 900]],
+  ['setup', fresh, null, 'setup', [1440, 900]],
+  ['appearance', library, null, 'appearance', [1440, 900]],
+  ['backups', 'Maya', 'offline', 'backups', [1440, 900]],
   ['app0', 'Maya', 'offline', 'backups'],
   ['app1', 'Maya', 'offline', 'mods'],
   ['app2', 'Maya', 'away', 'overview'],
@@ -120,7 +142,6 @@ const shots = [
 
 try {
   const client = await page.context().newCDPSession(page);
-  await client.send('Emulation.setDeviceMetricsOverride', { width: 1180, height: 800, deviceScaleFactor: 2, mobile: false });
   await page.addInitScript(() => {
     window.addEventListener('seedhost-host-stats', function bootstrap(e) {
       if (!e.detail?.snapshot?.reply?.stats || window.__seedStatsSeeded) return;
@@ -132,11 +153,15 @@ try {
       }
     }, true);
   });
-  for (const [key, who, phase, op] of shots) {
-    await q.reset(scene(who, phase));
+  for (const [key, who, phase, op, [width, height] = [1180, 800]] of shots) {
+    size.splice(0, 2, width, height); // the test context reads this array
+    await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: false });
+    await q.reset(typeof who === 'function' ? who : scene(who, phase));
     await page.evaluate(() => { window.__seedStatsSeeded = false; });
     await page.mouse.move(30, 10);
-    if (op !== 'home') await q.open();
+    if (!['home', 'setup', 'appearance'].includes(op)) await q.open();
+    if (op === 'setup') { await page.locator('#nav-setup').click(); await page.waitForTimeout(400); await page.locator('[data-setup-step="server"]').click(); await page.waitForTimeout(500); if (await page.locator('#setup-create-form').isVisible()) await page.locator('#setup-back').click(); }
+    if (op === 'appearance') await q.tab('settings-tab');
     if (op === 'publishing') await page.evaluate(() => { const f = window.dashboardFixture.read(); f.state.busy = 'stopServer: publishing'; window.dashboardFixture.set({ state: f.state }); document.dispatchEvent(new Event('visibilitychange')); });
     if (op === 'mods') { await q.tab('mods-tab'); await page.waitForFunction(() => document.querySelectorAll('.mod-card-icon.has-image').length === 4, null, { timeout: 3000 }).catch(() => {}); }
     else if (op === 'backups') { await q.tab('backups-tab'); await page.locator('#refresh-snapshots').evaluate(b => b.click()).catch(() => {}); }

@@ -4,7 +4,7 @@ description: Share one Minecraft Java world between friends and take turns hosti
 h1: How to take turns hosting a Minecraft server
 lede: Friends can share one Minecraft world without renting a server. One person hosts it on their PC, everyone plays, and hosting moves when they stop. The hard part is moving the world without losing progress.
 kind: guide
-updated: 2026-12-15
+updated: 2026-12-25
 primary: take turns hosting a minecraft server
 related: /guides/host-minecraft-server-with-friends, /guides/keep-minecraft-server-online, /guides/transfer-minecraft-server-to-another-pc, /download
 -->
@@ -41,7 +41,7 @@ related: /guides/host-minecraft-server-with-friends, /guides/keep-minecraft-serv
 <p><strong>The address changes every swap.</strong> Each host needs their own way in, whether that is a port forward, a tunnel or a VPN, and your friends get a new address to type each time.</p>
 
 <h2 id="how-groups-work">How a hosting group works</h2>
-<p>A hosting group is one world plus a list of PCs allowed to host it. You create the group on your PC and invite friends by username, or hand out a single-use invite code. Anyone who wants a turn hosting installs Seed Hosting, on the same version as everyone else.</p>
+<p>A hosting group is one world plus a list of PCs allowed to host it. You create the group on your PC and invite friends by username, or send a single-use invite link. Anyone who wants a turn hosting installs Seed Hosting, on the same version as everyone else.</p>
 <p>From then on the app keeps the record of which PC holds the world. When someone else is hosting, Start is unavailable and the window says who has it, so nobody starts a second copy by accident.</p>
 
 <figure><img src="@@shot-waiting.webp@@" alt="Seed Hosting showing a banner that Maya is hosting this server, with Start unavailable" width="1180" height="800"><figcaption>Another member's PC while Maya hosts. You can see who has the world, and you can't start a second copy. (Sample world.)</figcaption></figure>
@@ -60,10 +60,11 @@ related: /guides/host-minecraft-server-with-friends, /guides/keep-minecraft-serv
 <h2 id="the-catch">The catch: the group's world sits on one PC</h2>
 <p>Between sessions the world is stored on one PC in the group, by default the PC that created it. That PC has to be online when hosting changes hands, even when it isn't hosting. If it is off, the friend who wants to host gets told the group's PC can't be reached and waits.</p>
 <p>The fix is <strong>Keep this group online</strong>, a switch on a PC that stays on. That PC stores the world between hosts and holds one group address that always points at whoever is hosting. In the second mode it also runs the server itself when nobody else is. If the switch is on another member's PC, the group owner approves the move.</p>
+<p>If nobody has a PC to leave on, the group's owner can keep the world in <strong>SeedHost Cloud</strong> with the optional paid <a href="/premium">Cloud Sync</a> add-on. Our server then stores the world and holds the group's address, so any member can press Start even when every other PC is off. Friends in the group pay nothing.</p>
 <p>You don't need special hardware. A desktop or laptop you leave running works, as long as it runs Windows or Linux x64. There is more on the trade-offs in <a href="/guides/keep-minecraft-server-online">keeping a Minecraft server online</a>.</p>
 
 <h2 id="when-it-does-not-fit">When taking turns is the wrong fit</h2>
-<p>Seed Hosting doesn't sell hosting, so the world is always on a computer someone owns. If you want the server up while every PC in the group is off, and nobody has a machine to leave on, a rented host or Realms is the simpler answer.</p>
+<p>Minecraft always runs on a computer one of you owns, also with SeedHost Cloud. If you want people to be able to play while every PC in the group is off, a rented host or Realms is the simpler answer.</p>
 <p>Taking turns suits small groups who play in the evening and don't mind one person's PC doing the work. You keep the world, there's no monthly bill, and nobody has to learn port forwarding. If that's your group, <a href="/download">download Seed Hosting</a> and start with <a href="/guides/host-minecraft-server-with-friends">hosting a server with friends</a>. Always keep a separate copy of any world you care about.</p>
 
 <h2 id="faq">FAQ</h2>
@@ -77,4 +78,4 @@ related: /guides/host-minecraft-server-with-friends, /guides/keep-minecraft-serv
 
 <details><summary>What happens when the host closes the game?</summary><p>The server stops with them unless someone else is hosting. The world goes back to the group, and players reconnect when the next person presses Start.</p></details>
 
-<details><summary>Does this work for Bedrock Edition?</summary><p>Seed Hosting runs Java servers. Bedrock players can join one through Geyser and Floodgate, which the app sets up with a switch. See <a href="/guides/minecraft-java-bedrock-crossplay">Java and Bedrock crossplay</a>.</p></details>
+<details><summary>Does this work for Bedrock Edition?</summary><p>Seed Hosting runs Minecraft Java servers. Bedrock players can join one through Geyser and Floodgate, which the app sets up with a switch. See <a href="/guides/minecraft-java-bedrock-crossplay">Java and Bedrock crossplay</a>.</p></details>

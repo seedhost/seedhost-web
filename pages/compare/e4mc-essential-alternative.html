@@ -4,7 +4,7 @@ description: e4mc and Essential share a world while your game is open. Seed Host
 h1: e4mc and Essential alternatives: LAN sharing vs a real server
 lede: e4mc and Essential are the fastest way to play a world with friends, because the world lives in your game and there is no server to set up. A dedicated server is slower to start and better to live in.
 kind: compare
-updated: 2026-12-13
+updated: 2026-12-25
 primary: e4mc alternative
 related: /download, /guides/play-minecraft-lan-over-internet, /guides/take-turns-hosting-minecraft-server, /guides/modded-minecraft-server-with-friends
 -->
@@ -49,7 +49,7 @@ related: /download, /guides/play-minecraft-lan-over-internet, /guides/take-turns
 <tr><td>Bedrock players</td><td class="no">No, it is a Java LAN world</td><td class="no">No, Essential is Java only</td><td class="meh">Yes through Geyser and Floodgate on Paper, Purpur, Fabric or NeoForge</td></tr>
 <tr><td>Address</td><td class="meh">A domain that appears when you open to LAN</td><td class="meh">Join through the Essential friends list</td><td class="yes">A playit.gg address per world, no port forwarding</td></tr>
 <tr><td>Where the world lives</td><td>The host's save folder</td><td>The host's save folder</td><td>A managed server folder, with the group's home PC holding it between sessions</td></tr>
-<tr><td>Backups</td><td class="no">No built-in snapshot or restore tools</td><td class="no">No built-in snapshot or restore tools</td><td class="yes">SHA-256 snapshots, restore into a separate folder</td></tr>
+<tr><td>Backups</td><td class="no">No built-in snapshot or restore tools</td><td class="no">No built-in snapshot or restore tools</td><td class="yes">Automatic, every 2 hours while you play and at each stop</td></tr>
 <tr><td>Server console</td><td class="no">No</td><td class="no">No</td><td class="yes">Live console with commands</td></tr>
 <tr><td>Take turns hosting</td><td class="no">No</td><td class="no">No</td><td class="yes">Multi-host group with verified handoffs</td></tr>
 <tr><td>Price</td><td class="yes">Free, MIT</td><td class="yes">Hosting free, cosmetics paid</td><td class="yes">Free, MIT</td></tr>
@@ -61,7 +61,7 @@ related: /download, /guides/play-minecraft-lan-over-internet, /guides/take-turns
 <h2 id="where-seedhost-wins">When a real server fits better</h2>
 <p>A dedicated server changes what the world is. It is not a save inside somebody's game session, so the host can log off and the server keeps running while players stay. You get a console for commands and gamerules, scheduled restarts with countdown warnings, and a performance tab that shows tick health instead of guessing why the world stutters.</p>
 <p>Mods are the other reason. Seed Hosting browses Modrinth inside the app, installs mods with their dependencies, verifies downloads with SHA-512 and flags conflicts. Server mods go in <code>mods/</code>, client-only mods go into a separate client pack you export and send to friends, so nobody has to match a mods folder by hand. That is a different level of bookkeeping from "everyone install the same list".</p>
-<p>Backups are built in as content-addressed SHA-256 snapshots, with restore into a separate managed folder. You can pin one before a risky mod update, set retention, and copy a backup to another drive. On a LAN-style session, the only backup is whatever you remember to copy.</p>
+<p>Backups are built in. Seed Hosting saves one every 2 hours while Minecraft runs and each time the server stops, and restores into a separate folder. You can pin one before a risky mod update, choose how many to keep, and copy a backup to another drive. On a LAN-style session, the only backup is whatever you remember to copy.</p>
 <p>And then there is the handoff. If two or three friends all want to host, a Seed Hosting group lets them: one PC hosts at a time, the app records who owns the session, and stopping sends the latest verified world copy back to the group so the next person can start it. Readers who want that flow in detail should read <a href="/guides/take-turns-hosting-minecraft-server">take turns hosting a Minecraft server</a>.</p>
 
 <figure>
@@ -70,9 +70,9 @@ related: /download, /guides/play-minecraft-lan-over-internet, /guides/take-turns
 </figure>
 
 <h2 id="what-you-give-up">The honest limits</h2>
-<p>Seed Hosting needs a PC that stays on. While people play, the hosting PC has to be awake and connected. The server can run with nobody in the game, but not with the PC asleep. Between sessions the group's world sits on the group's home PC, which must be reachable for handoffs; a machine that stays on with Keep this group online removes that dependency and can run the server itself when nobody else is hosting.</p>
+<p>Seed Hosting needs a PC that is on while people play. During a session, the hosting PC has to be awake and connected. The server can run with nobody in the game, but not with the PC asleep. Between sessions the group's world sits on the group's home PC, which must be reachable for handoffs; a machine that stays on with Keep this group online removes that dependency and can run the server itself when nobody else is hosting.</p>
 <p>It is free, open-source software for Windows and Linux x64, with no macOS build, and the installers are unsigned. e4mc and Essential have years of use behind them and no install step beyond a mod loader. If your only goal is tonight's session and everyone is already in the game, the mods are less work.</p>
-<p>Finally, Seed Hosting is a Java server. Bedrock players join through Geyser and Floodgate, which works on Paper, Purpur, Fabric and NeoForge but not Vanilla, Forge or Quilt. A phone-only group is better served by a Bedrock server or Realms than by any of these three.</p>
+<p>Finally, a Seed Hosting Minecraft server is Java Edition. Bedrock players join through Geyser and Floodgate, which works on Paper, Purpur, Fabric and NeoForge but not Vanilla, Forge or Quilt. A phone-only group is better served by a Bedrock server or Realms than by any of these three.</p>
 
 <aside class="verdict">
 <p><strong>Use e4mc if</strong> you want the least setup possible for a session and your friends should not have to install anything.</p>

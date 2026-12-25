@@ -2,9 +2,9 @@
 title: How to Host a Minecraft Server with Friends (Free)
 description: Host a Minecraft Java server on your own PC and give friends a public address with no port forwarding. The real options, what you need, and the steps.
 h1: How to host a Minecraft server with friends
-lede: You can host a Minecraft Java server on your own PC for free. Install Seed Hosting, let the setup guide create a Vanilla or Fabric world, turn on the public address, and send friends the address to type into Multiplayer.
+lede: You can host a Minecraft Java server on your own PC for free. Install Seed Hosting, let the setup guide create a world, turn on the public address, and send friends the address to type into Multiplayer.
 kind: guide
-updated: 2026-12-13
+updated: 2026-12-25
 primary: how to host a minecraft server with friends
 related: /guides/minecraft-server-without-port-forwarding, /guides/play-minecraft-lan-over-internet, /guides/take-turns-hosting-minecraft-server, /download
 -->
@@ -14,7 +14,7 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/play-minecraf
 <p>If you want to play tonight and you have a PC that can stay on while you play:</p>
 <ul>
 <li>Install <a href="/download">Seed Hosting</a> on the PC that will host. It is free, open source, and runs on Windows or Linux.</li>
-<li>The setup guide creates a Vanilla or Fabric server for you. You do not need to install Java first.</li>
+<li>The setup guide creates a Vanilla, Fabric, Paper, Purpur, Forge or NeoForge server for you. You do not need to install Java first.</li>
 <li>In the Public address step, sign in to playit.gg once. Your world gets an address like <code>something.tun.ply.gg</code>.</li>
 <li>Friends open Minecraft Java, go to Multiplayer, add the server, and paste the address. They install nothing.</li>
 </ul>
@@ -64,7 +64,7 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/play-minecraf
 <p>Download Seed Hosting from <a href="/download">seedhost.org/download</a>. On Windows, unzip the portable build and run <code>SeedHost.exe</code>. On Linux, unpack the <code>.tar.gz</code> and run <code>./seedhost-launch.sh</code>. The builds are unsigned, so Windows SmartScreen may ask you to confirm: choose More info, then Run anyway.</p>
 </li>
 <li>
-<p>Let the setup guide create a world. Choose Create a new world, then Vanilla for plain survival or Fabric if you want mods later. Pick the Minecraft version your friends run, and set memory. 2 GB is the recommended starting point for a small server; go to 4 GB if you plan on mods. Seed Hosting downloads Mojang's official Java runtime into its own folder if your PC does not already have a compatible one, so Java is not a separate install.</p>
+<p>Let the setup guide create a world. Choose Create a new world, then Vanilla for plain survival, Paper for plugins, or Fabric, Forge or NeoForge for mods. Not sure? Vanilla is fine. Pick the Minecraft version your friends run, and set memory. 2 GB is the recommended starting point for a small server; go to 4 GB if you plan on mods. Seed Hosting downloads Mojang's official Java runtime into its own folder if your PC does not already have a compatible one, so Java is not a separate install.</p>
 </li>
 <li>
 <p>Turn on the public address. In the Public address step, press Sign in with playit.gg. A sign-in window opens inside the app. Sign in or create a free playit.gg account, then press Approve. Seed Hosting downloads playit's official agent into its own folder and checks its checksum, installs nothing system-wide, and does not touch your router, firewall or startup entries. You do this once per PC, not once per world.</p>
@@ -98,17 +98,17 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/play-minecraf
 
 <p>If two or more of you have a PC that can host, you do not have to pick one forever. Seed Hosting can keep a single world in a Multi-host group, and hosting can move between PCs without anyone losing progress.</p>
 
-<p>Make a group for the world in Sharing, then invite friends by username or with a single-use invite code. Everyone who wants to host installs Seed Hosting, on the same version. Only one PC hosts at a time, and the app enforces it: if Maya is hosting, your Start waits and the app tells you who has the world.</p>
+<p>Make a group for the world in Sharing, then invite friends by username or with a single-use invite link. Everyone who wants to host installs Seed Hosting, on the same version. Only one PC hosts at a time, and the app enforces it: if Maya is hosting, your Start waits and the app tells you who has the world.</p>
 
 <p>When the host presses Stop, the save finishes and the world goes back to the group. The next friend presses Start, gets the verified copy, and the server comes up on their PC. Players reconnect once it is ready. Transfers are encrypted and each snapshot is checked by SHA-256, so a half-copied world cannot quietly become the live one.</p>
 
-<p>One catch worth knowing up front: between sessions the world sits on the group owner's PC, so that PC has to be online and reachable for a handoff. If that is a problem, <a href="/guides/keep-minecraft-server-online">Keep this group online</a> on a PC that stays on solves it. There is a longer walkthrough in <a href="/guides/take-turns-hosting-minecraft-server">taking turns hosting a Minecraft server</a>.</p>
+<p>One catch worth knowing up front: between sessions the world sits on the group owner's PC, so that PC has to be online and reachable for a handoff. If that is a problem, there are two fixes: <a href="/guides/keep-minecraft-server-online">Keep this group online</a> on a PC that stays on, or the optional paid <a href="/premium">Cloud Sync</a> add-on, which stores the group's world on our server instead. There is a longer walkthrough in <a href="/guides/take-turns-hosting-minecraft-server">taking turns hosting a Minecraft server</a>.</p>
 
 <figure><img src="@@shot-sending.webp@@" alt="Seed Hosting stopping a server and sending the world back to the group" width="1180" height="800"><figcaption>Stop waits for the save and hands the world back to the group before anyone else can start it (sample world).</figcaption></figure>
 
 <h2 id="mods">If you want a modded server</h2>
 
-<p>Choose Fabric in the setup guide, then open the Mods tab. You can search Modrinth, install mods with their dependencies, and Seed Hosting checks downloads against Modrinth's hashes and flags known conflicts. Server mods go in <code>mods/</code>. Client-only mods such as shaders and minimaps go into a separate client pack, which you export and send to friends so their game matches the server.</p>
+<p>Choose Fabric, Forge or NeoForge in the setup guide, or pick <strong>Install a modpack</strong> to start from a finished Modrinth pack. To add mods one by one, open the Mods tab. You can search Modrinth, install mods with their dependencies, and Seed Hosting checks downloads against Modrinth's hashes and flags known conflicts. Server mods go in <code>mods/</code>. Client-only mods such as shaders and minimaps go into a separate client pack, which you export and send to friends so their game matches the server.</p>
 
 <p>Everyone joining a modded world needs the same client mods and the same Minecraft version, and modpacks want more memory than a vanilla server. The full process is in <a href="/guides/modded-minecraft-server-with-friends">hosting a modded Minecraft server with friends</a>.</p>
 
@@ -119,7 +119,7 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/play-minecraf
 <li>Java Edition, plus the optional Bedrock switch. Phones and consoles cannot join a plain Java server.</li>
 <li>Windows x64 and Linux x64 only. There is no macOS build yet.</li>
 <li>Seed Hosting builds are unsigned. Keep your own backup copies of any world you care about, and test a new setup with a spare world first.</li>
-<li>Nobody is paying for a data center here. If your group needs the server up while every PC is off, rent a host or leave a PC on at home.</li>
+<li>Nobody is paying for a data center here. Someone's PC has to run Minecraft while people play. If your group needs the server up while every PC is off, rent a host or leave a PC on at home.</li>
 </ul>
 
 <h2 id="faq">FAQ</h2>

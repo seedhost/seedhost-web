@@ -41,7 +41,7 @@ steps), `table-wrap` (on a `div` around a wide table), `yes` / `no` / `meh` (on 
 
 - Every `<h2>` needs a unique lower-case-dash `id`. Use `<h3>` for sub-steps. Headings in sentence case.
 - Images: `<figure><img src="@@shot-group.webp@@" alt="..." width="1180" height="800"><figcaption>... (sample world)</figcaption></figure>`.
-  Only these assets exist: `home.webp appearance.webp storage.webp app0.webp app1.webp app2.webp shot-group.webp
+  Only these assets exist: `home.webp setup.webp backups.webp appearance.webp app0.webp app1.webp app2.webp shot-group.webp
   shot-waiting.webp shot-sending.webp shot-library.webp shot-console.webp` (descriptions in FACTS.md). Max 2-3 images per page.
 - Links: site pages as root-relative paths (`/download`, `/guides/keep-minecraft-server-online`), everything else
   full `https://` URLs. Link to `/download` at least once in the body, plus 2+ other site pages where it genuinely helps.

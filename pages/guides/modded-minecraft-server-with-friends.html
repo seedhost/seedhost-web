@@ -4,7 +4,7 @@ description: How to host a modded Minecraft server with friends: pick a loader, 
 h1: How to host a modded Minecraft server with friends
 lede: A modded server comes down to one rule: everyone runs the same loader, the same game version, and the same client-side mods. Get that right and the rest is setup.
 kind: guide
-updated: 2026-12-13
+updated: 2026-12-25
 primary: how to host a modded minecraft server with friends
 related: /guides/fabric-server-setup, /guides/take-turns-hosting-minecraft-server, /guides/minecraft-server-backups, /download
 -->
@@ -15,7 +15,7 @@ related: /guides/fabric-server-setup, /guides/take-turns-hosting-minecraft-serve
 <li>Server mods go in <code>mods/</code>. Client mods go on each player's launcher.</li>
 <li>Everyone needs the same Minecraft version and the same client mods.</li>
 <li>Send a client pack, or send the pack file you started from.</li>
-<li>Seed Hosting creates a Fabric server, installs from Modrinth, and exports the client pack.</li>
+<li>Seed Hosting creates a Fabric, Forge or NeoForge server or installs a whole Modrinth modpack, and exports the client pack.</li>
 </ul>
 </aside>
 
@@ -56,14 +56,14 @@ related: /guides/fabric-server-setup, /guides/take-turns-hosting-minecraft-serve
 
 <h2 id="import-a-modpack">Importing a modpack instead of building one</h2>
 <p>Assembling a pack mod by mod is fine for five mods and miserable for two hundred. If someone already built the pack you want, import it.</p>
-<p>Modrinth modpacks come as <code>.mrpack</code> files. Seed Hosting imports one, or a zipped server folder if you already run a modded server somewhere else, and copies it into its own managed folder. Your original download or folder is left exactly as it was.</p>
+<p>Modrinth modpacks come as <code>.mrpack</code> files. In Seed Hosting, choose <strong>Install a modpack</strong> in the setup guide and search Modrinth, or open a <code>.mrpack</code> file you already have. The app sets up the loader, Java and the server's mods. If you already run a modded server somewhere else, import its folder or a <code>.zip</code> of it. Your original download or folder is left exactly as it was.</p>
 <p>Importing a pack doesn't mean everyone else needs the same import. Players still install the pack in their own launcher, and the server still has to be on the same version.</p>
 <p>If two of you take turns hosting the world, everyone who hosts needs the same server mods as well as the same world. <a href="/guides/take-turns-hosting-minecraft-server">Taking turns hosting a Minecraft server</a> covers how the world moves between PCs without the mods getting out of step.</p>
 
 <h2 id="setup-in-seedhost">Setting it up in Seed Hosting</h2>
 <ol class="steps">
 <li><a href="/download">Download Seed Hosting</a> for Windows x64 or Linux x64 and run it. You don't need Java up front: the setup guide downloads Mojang's official runtime if you don't have a compatible one.</li>
-<li>In the setup guide, create a <strong>Fabric</strong> server and pick the Minecraft version your mods support. (To do it by hand instead, see <a href="/guides/fabric-server-setup">setting up a Fabric server</a>.)</li>
+<li>In the setup guide, create a <strong>Fabric</strong>, <strong>Forge</strong> or <strong>NeoForge</strong> server, whichever your mods are built for, and pick the Minecraft version your mods support. (To set up Fabric by hand instead, see <a href="/guides/fabric-server-setup">setting up a Fabric server</a>.)</li>
 <li>Open <strong>Mods</strong> and browse Modrinth. Search, install, and let the dependency step pull in what each mod needs. Fabric API is the usual one.</li>
 <li>Check where files landed. Server mods go to <code>mods/</code>, client-only mods to a separate client pack, and both-sides mods to both.</li>
 <li>Press <strong>Export client pack</strong> and send the file to your friends.</li>
@@ -83,7 +83,7 @@ related: /guides/fabric-server-setup, /guides/take-turns-hosting-minecraft-serve
 
 <h2 id="limits">Honest limits</h2>
 <p>Seed Hosting builds are unsigned, and modpacks vary. <a href="/guides/minecraft-server-backups">Back up the world</a> before you drop a two-hundred-mod pack on it.</p>
-<p>The setup guide creates Vanilla and Fabric servers itself. Forge, NeoForge, Quilt, Paper and Purpur servers come from importing an existing folder. Mod browsing detects the loader on a best-effort basis, and mod jars you import from elsewhere aren't classified for you, so you place those yourself.</p>
+<p>The setup guide creates Fabric, Forge and NeoForge servers for mods, and Paper and Purpur for plugins. Quilt servers come from importing an existing folder. Mod browsing detects the loader on a best-effort basis, and mod jars you import from elsewhere aren't classified for you, so you place those yourself.</p>
 <p>Windows and Linux x64 only, with no macOS build yet. Mods can run arbitrary code, so only install jars you trust.</p>
 
 <h2 id="faq">FAQ</h2>

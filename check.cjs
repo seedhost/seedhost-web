@@ -62,22 +62,22 @@ console.log('Download widths OK');
  await m.locator('.tabs').evaluate(l=>l.style.setProperty('--cycle','1200ms'));await m.locator('#features').scrollIntoViewIfNeeded();
  const first=await m.locator('#capture').getAttribute('src');assert.equal(await opened(m),0);
  await m.waitForFunction(()=>document.querySelectorAll('.tab')[1].getAttribute('aria-expanded')==='true');
- await m.waitForFunction(s=>document.querySelector('#capture').getAttribute('src')!==s&&document.querySelector('#capture').alt.startsWith('Appearance settings'),first,{timeout:1500});
+ await m.waitForFunction(s=>document.querySelector('#capture').getAttribute('src')!==s&&document.querySelector('#capture').alt.startsWith('Setup guide'),first,{timeout:1500});
  assert.ok(await m.locator('.shot .ghost').count(),'crossfade layer missing');
- await m.waitForFunction(()=>document.querySelectorAll('.tab')[2].getAttribute('aria-expanded')==='true');
+ for(const i of [2,3])await m.waitForFunction(i=>document.querySelectorAll('.tab')[i].getAttribute('aria-expanded')==='true',i);
  await m.waitForFunction(()=>document.querySelectorAll('.tab')[0].getAttribute('aria-expanded')==='true');
- assert.equal(await m.locator('.tabs [id][inert]').count(),2,'closed panels must leave the accessibility tree');
+ assert.equal(await m.locator('.tabs [id][inert]').count(),3,'closed panels must leave the accessibility tree');
  const box=await m.locator('.shot').boundingBox();await m.mouse.move(box.x+box.width/2,box.y+box.height/2);await m.mouse.move(box.x+box.width/2+5,box.y+box.height/2);
  const held=await opened(m);await m.waitForTimeout(2600);assert.equal(await opened(m),held,'must pause while the screenshot is inspected');
  await m.mouse.move(5,5);await m.waitForFunction(h=>Array.from(document.querySelectorAll('.tab')).findIndex(t=>t.getAttribute('aria-expanded')==='true')!==h,held);
  await m.locator('.tab').nth(2).click();assert.equal(await opened(m),2);await m.waitForTimeout(2600);assert.equal(await opened(m),2,'a visitor click stops the cycle');
- await m.waitForFunction(()=>document.querySelector('#capture').alt.startsWith('Storage and cleanup'));
+ await m.waitForFunction(()=>document.querySelector('#capture').alt.startsWith('Backups tab'));
  await m.close();console.log('Feature cycle OK')}
 {// On phones the screenshot sits under the list; cycling must not push it around.
  const m=await page({viewport:{width:390,height:844}});await m.goto(home);await m.evaluate(()=>document.fonts.ready);
  await m.locator('.tabs').evaluate(l=>l.style.setProperty('--cycle','900ms'));await m.locator('#features').scrollIntoViewIfNeeded();
- const tops=new Set(),seen=new Set();const t0=Date.now();while(Date.now()-t0<4200){tops.add(Math.round(await m.locator('#features figure').evaluate(f=>f.getBoundingClientRect().top+scrollY)));seen.add(await opened(m));await m.waitForTimeout(60)}
- assert.equal(seen.size,3,'mobile cycle should reach every feature');assert.equal(tops.size,1,'screenshot moved while cycling: '+[...tops]);
+ const tops=new Set(),seen=new Set();const t0=Date.now();while(Date.now()-t0<5400){tops.add(Math.round(await m.locator('#features figure').evaluate(f=>f.getBoundingClientRect().top+scrollY)));seen.add(await opened(m));await m.waitForTimeout(60)}
+ assert.equal(seen.size,4,'mobile cycle should reach every feature');assert.equal(tops.size,1,'screenshot moved while cycling: '+[...tops]);
  await m.close();console.log('Mobile cycle steady')}
 if(SITE){// Hosting rules: clean URL, redirects, 404 page, cacheable assets, nothing embedded.
  const head=async(u,o)=>fetch(SITE+u,{redirect:'manual',...o});

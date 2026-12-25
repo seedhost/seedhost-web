@@ -4,7 +4,7 @@ description: Realms costs $7.99 a month in the US and runs vanilla only. Compare
 h1: Minecraft Realms alternatives: free, modded, or your own PC
 lede: Realms is the easiest way to keep a world online, and for a family on consoles it is usually the right answer. The reasons to look elsewhere are mods, the monthly bill, and wanting the world files on your own disk.
 kind: compare
-updated: 2026-12-13
+updated: 2026-12-25
 primary: minecraft realms alternative
 related: /download, /guides/host-minecraft-server-with-friends, /guides/modded-minecraft-server-with-friends, /compare/minecraft-server-managers
 -->
@@ -39,13 +39,13 @@ related: /download, /guides/host-minecraft-server-with-friends, /guides/modded-m
 <tbody>
 <tr><td>Price</td><td class="meh">$7.99 a month for Java Realms or Realms Plus, $3.99 for Realms Core in the US</td><td class="yes">Free, open source (MIT)</td></tr>
 <tr><td>Who runs the server</td><td>Mojang's hardware</td><td>A PC you own</td></tr>
-<tr><td>Online when nobody plays</td><td class="yes">Yes, 24/7</td><td class="meh">Only with an always-on device running Keep this group online</td></tr>
+<tr><td>Online when nobody plays</td><td class="yes">Yes, 24/7</td><td class="meh">Yes, as long as the hosting PC or an always-on device stays on</td></tr>
 <tr><td>Players at once</td><td class="meh">10 on Java, 2 on Core, 10 on Plus, up to 50 on Pro</td><td class="yes">As many as your PC and connection handle</td></tr>
-<tr><td>Mods</td><td class="no">Vanilla only on Java; data packs work, mod loaders do not</td><td class="yes">Modrinth browser, Forge, NeoForge, Fabric and Quilt layouts, .mrpack import</td></tr>
+<tr><td>Mods</td><td class="no">Vanilla only on Java; data packs work, mod loaders do not</td><td class="yes">Creates Fabric, Forge, NeoForge, Paper and Purpur servers; Modrinth browser and modpacks</td></tr>
 <tr><td>Bedrock and console players</td><td class="yes">Native on Bedrock Realms; not on Java Realms</td><td class="meh">Bedrock players join a Java server through Geyser and Floodgate on supported server types</td></tr>
 <tr><td>Worlds per subscription or PC</td><td class="meh">Three slots, one active at a time</td><td class="yes">Multiple worlds on one PC</td></tr>
 <tr><td>Getting the world out</td><td class="yes">Download your world; after a subscription ends you have 18 months to do it</td><td class="yes">The files are already on your disk</td></tr>
-<tr><td>Backups</td><td class="yes">Free automatic backups</td><td class="yes">SHA-256 snapshots, restore into a separate folder</td></tr>
+<tr><td>Backups</td><td class="yes">Free automatic backups</td><td class="yes">Automatic, every 2 hours while you play and at each stop</td></tr>
 <tr><td>Server console and config</td><td class="no">No console; settings through the game's menus</td><td class="yes">Live console, commands, server.properties, performance graphs</td></tr>
 <tr><td>Hardware control</td><td class="no">Fixed per tier</td><td class="yes">Your CPU, RAM and disk</td></tr>
 <tr><td>Setup effort</td><td class="yes">Minutes, inside the game</td><td class="meh">Install an app, create or import a world, optionally add a public address</td></tr>
@@ -55,15 +55,15 @@ related: /download, /guides/host-minecraft-server-with-friends, /guides/modded-m
 </div>
 
 <h2 id="where-seedhost-wins">When Seed Hosting fits better</h2>
-<p>The clearest case is mods. Seed Hosting has a Modrinth browser that installs mods with their dependencies, checks downloads with SHA-512, and spots conflicts. It keeps server mods in <code>mods/</code> and client-only mods in a separate client pack you can export, so friends install exactly the player-side mods they need. It also imports an existing .mrpack or a modded server folder, which covers most packs people already play. The <a href="/guides/modded-minecraft-server-with-friends">modded server guide</a> covers the client side.</p>
+<p>The clearest case is mods. Seed Hosting has a Modrinth browser that installs mods with their dependencies, checks downloads with SHA-512, and spots conflicts. It keeps server mods in <code>mods/</code> and client-only mods in a separate client pack you can export, so friends install exactly the player-side mods they need. It also installs whole Modrinth modpacks and imports a modded server folder, which covers most packs people already play. The <a href="/guides/modded-minecraft-server-with-friends">modded server guide</a> covers the client side.</p>
 <p>Cost is the second case, and it is not only the subscription. A Realm is a fixed box: 10 players and whatever hardware Mojang gives that tier.[1] A spare desktop with 16 GB of RAM can usually run a heavy modpack for a small group without a monthly fee, and you can see the tick health while it runs.</p>
 <p>Control is the third. You get a live console, the actual <code>server.properties</code>, the world folder, and snapshots you can restore into a separate folder rather than over the live world. If a mod update breaks something, you can roll back and read the log. None of that exists on a Realm.</p>
 <p>If your friends also want to host, the app's multi-host groups are the point: one PC hosts at a time, the app tracks ownership so two copies cannot run at once, and a handoff sends the latest verified world copy to the next host. <a href="/guides/host-minecraft-server-with-friends">Hosting with friends</a> walks through it.</p>
 
 <h2 id="what-you-give-up">What you give up without Realms</h2>
-<p>You give up always-on hosting unless you plan for it. With Seed Hosting, the hosting PC must be awake and online while people play, and between sessions the group's world sits on the group's home PC, which has to be reachable for the next handoff. A PC that stays on, running <a href="/guides/keep-minecraft-server-online">Keep this group online</a>, fixes both: it holds the world and one group address, and in Address + server mode it runs the server when nobody else is hosting. That is an extra machine and an extra setup step.</p>
-<p>You also take on maintenance. The app is free and open-source, for Windows and Linux x64 only, with no macOS build, and builds are unsigned. You keep your own backups, and you are the person who notices when a mod update goes wrong.</p>
-<p>Finally, Seed Hosting runs Java servers. Bedrock players can join through Geyser and Floodgate, but only on Paper, Purpur, Fabric and NeoForge; the switch is disabled on Vanilla, Forge and Quilt. A Bedrock Realm world will not open in a Java server, so a Bedrock family switching over starts a new world.</p>
+<p>You give up always-on hosting unless you plan for it. With Seed Hosting, the hosting PC must be awake and online while people play, and between sessions the group's world sits on the group's home PC, which has to be reachable for the next handoff. A PC that stays on, running <a href="/guides/keep-minecraft-server-online">Keep this group online</a>, fixes both: it holds the world and one group address, and in Address + server mode it runs the server when nobody else is hosting. That is an extra machine and an extra setup step. The paid <a href="/premium">Cloud Sync</a> add-on stores the group's world and address on our server instead, but somebody's PC still runs Minecraft while you play.</p>
+<p>You also take on maintenance. The app is free and open-source, for Windows and Linux x64 only, with no macOS build, and builds are unsigned. The app backs up for you, but on your own disk, so a second copy elsewhere is up to you. You are the person who notices when a mod update goes wrong.</p>
+<p>Finally, Seed Hosting's Minecraft servers are Java Edition. Bedrock players can join through Geyser and Floodgate, but only on Paper, Purpur, Fabric and NeoForge; the switch is disabled on Vanilla, Forge and Quilt. A Bedrock Realm world will not open in a Java server, so a Bedrock family switching over starts a new world.</p>
 
 <h2 id="moving-a-realm">Moving a Realm world to your own server</h2>
 <p>Java Realms lets you download the world, and after a subscription lapses you keep 18 months to do it.[1] Download it while the subscription is active if you can, then unzip it and import the folder into Seed Hosting. Start it on the same Minecraft version the Realm was running, or the world may be upgraded in ways you cannot undo. If the Realm used data packs, copy them into the new world's <code>datapacks</code> folder before the first start.</p>

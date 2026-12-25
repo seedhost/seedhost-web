@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Download Seed Hosting — Windows and Linux</title>
-<meta name="description" content="Download Seed Hosting for Windows x64 or Linux x64. Free, open-source Minecraft server manager for taking turns hosting one world with friends. macOS coming soon.">
+<meta name="description" content="Download Seed Hosting for Windows x64 or Linux x64. Free, open-source Minecraft and Rust server manager for taking turns hosting with friends. macOS coming soon.">
 <meta name="theme-color" content="#07100c"><meta property="og:title" content="Download Seed Hosting"><meta property="og:description" content="Free for Windows and Linux x64. Take turns hosting the same Minecraft world on your own PCs."><meta property="og:type" content="website">
 <link rel="icon" href="@@seed.png@@">
 <link rel="apple-touch-icon" href="@@seed.png@@">
@@ -97,9 +97,9 @@
 </div>
 <div class="fine row"><a class="star" href="https://github.com/seedhost/seedhost"><svg><use href="#gh"/></svg>Star on GitHub</a><a data-asset="sums" href="https://github.com/seedhost/seedhost/releases/latest">SHA-256 checksums</a><a href="https://github.com/seedhost/seedhost/releases/latest">Release notes</a><a href="https://github.com/seedhost/seedhost/releases">All releases</a></div>
 </div>
-<figure class="dl-art" aria-label="Seed Hosting 1.0 Home screen">
-<div class="hero-window"><img src="@@home.webp@@" width="1440" height="900" alt="Seed Hosting Home showing three worlds with pixel-art landscapes, join addresses and Update &amp; restart support"></div>
-<div class="dl-chip"><i></i>Seed Hosting 1.0 · Home</div>
+<figure class="dl-art" aria-label="Seed Hosting Home screen">
+<div class="hero-window"><img src="@@home.webp@@" width="1440" height="900" alt="Seed Hosting Home showing three worlds with pixel-art landscapes, and join addresses"></div>
+<div class="dl-chip"><i></i>Seed Hosting · Home</div>
 </figure>
 </div>
 </section>
@@ -113,9 +113,9 @@
 <section class="wrap zone whatsnew" id="new">
 <div class="more-head"><div><div class="label">Newest version · <span data-version>Latest stable</span></div><h2>Always up to date.</h2></div><p>The download buttons on this page always give you the newest stable release. After that, Seed Hosting tells you in the app when an update is ready.</p></div>
 <div class="more-grid">
-<article class="more-card"><div class="more-icon"><svg><use href="#i-palette"/></svg></div><h3>A calmer desktop</h3><p>Twelve original landscapes, the Seed Hosting wordmark and pixel sprout icon, a rebuilt Setup guide, light and dark themes, six accent colours and Moss, Slate, Ink or Sand backgrounds.</p></article>
-<article class="more-card"><div class="more-icon"><svg><use href="#i-drive"/></svg></div><h3>Your data, your drive</h3><p>Review space, clear only safe caches and move worlds, backups and settings to an empty folder on another drive — with every copied file checked before anything switches over.</p></article>
-<article class="more-card"><div class="more-icon"><svg><use href="#i-refresh"/></svg></div><h3>One-step updates</h3><p>Choose Update &amp; restart and Seed Hosting downloads, verifies and reopens itself. While a world is running it becomes Download only, so play is never interrupted.</p></article>
+<article class="more-card"><div class="more-icon"><svg><use href="#backup"/></svg></div><h3>Backups while you play</h3><p>A running Minecraft server is backed up every 2 hours without stopping it, and again when you stop. The last 5 backups are kept, or up to 20.</p></article>
+<article class="more-card"><div class="more-icon"><svg><use href="#friends"/></svg></div><h3>Easier for friends to host</h3><p>A friend can press Start without setting up Java first, and any member can host Forge and NeoForge worlds.</p></article>
+<article class="more-card"><div class="more-icon"><svg><use href="#box"/></svg></div><h3>More to host</h3><p>Create Vanilla, Fabric, Paper, Purpur, Forge and NeoForge servers, install Modrinth modpacks, or set up a Rust server.</p></article>
 </div>
 <a class="plain" href="https://github.com/seedhost/seedhost/releases/latest">Read the release notes <svg><use href="#out"/></svg></a>
 </section>
@@ -123,8 +123,8 @@
 <section class="wrap zone install" id="install">
 <div><div class="label">After you download</div><h2>Up and running in a minute.</h2></div>
 <div><h3><svg><use href="#os-win"/></svg>Windows</h3><ol><li>Extract the ZIP to a folder you keep.</li><li>Run <code>SeedHost.exe</code>.</li></ol><p class="pkg">Or install via <a href="https://github.com/seedhost/scoop-bucket">Scoop</a>: <code>scoop bucket add seedhost https://github.com/seedhost/scoop-bucket</code> then <code>scoop install seedhost</code>.</p><p class="note">Seed Hosting isn’t code-signed yet. If Windows shows a SmartScreen warning, choose More info, then Run anyway.</p></div>
-<div><h3><svg><use href="#os-linux"/></svg>Linux</h3><ol><li>Extract the tar.gz.</li><li>Run <code>./seedhost-launch.sh</code>, or <code>./install-launcher.sh</code> to add it to your app menu.</li></ol><p class="note">Needs a desktop keyring such as GNOME Keyring. Seed Hosting won’t store keys in plain text.</p></div>
-<div><h3><svg><use href="#friends"/></svg>Hosting with friends</h3><ul><li>Install the same version on every PC that hosts.</li><li>Keep your own backups of worlds you care about.</li><li>For hand-offs, keep the always-on device that stores the group world online.</li><li>Update later from Settings → App → Updates.</li></ul></div>
+<div><h3><svg><use href="#os-linux"/></svg>Linux</h3><ol><li>Extract the tar.gz.</li><li>Run <code>./seedhost-launch.sh</code>, or <code>./install-launcher.sh</code> to add it to your app menu.</li></ol><p class="note">Needs a desktop keyring such as GNOME Keyring. Seed Hosting won’t store keys in plain text. If Ubuntu 23.10 or newer blocks the app, run <code>sudo ./seedhost-launch.sh --allow-sandbox</code> once in its folder.</p></div>
+<div><h3><svg><use href="#friends"/></svg>Hosting with friends</h3><ul><li>Install the same version on every PC that hosts.</li><li>Keep your own backups of worlds you care about.</li><li>For hand-offs, keep the PC that stores the group’s world on, or keep the group in <a href="/premium">SeedHost Cloud</a> (paid add-on).</li><li>Update later from Settings → App → Updates.</li></ul></div>
 </section>
 <footer class="wrap bottom"><a class="brand" href="index.html" aria-label="Seed Hosting home"><img src="@@seed.png@@" alt="" width="30" height="30"><svg class="brand-word" viewBox="0 0 244 36" aria-hidden="true"><use href="#seed-wordmark"/></svg></a><div class="row"><a href="index.html">Home</a><a href="https://github.com/seedhost/seedhost">GitHub</a><a href="https://github.com/seedhost/seedhost/issues">Get help</a><a href="/premium">Premium</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></div><p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Seed Hosting is free, open-source software under the MIT license.</p></footer>
 <script>

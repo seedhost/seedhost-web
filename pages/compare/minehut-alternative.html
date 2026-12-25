@@ -4,7 +4,7 @@ description: Minehut's free tier gives 1 GB RAM and 10 player slots. Compare Min
 h1: Minehut alternatives: more RAM and full mod control on your own PC
 lede: Minehut makes starting a small cloud server fast, with a free 1 GB tier that sleeps when empty. Once your group wants heavier mods, more RAM or direct file control, running the server on your own computers removes those limits.
 kind: compare
-updated: 2026-12-13
+updated: 2026-12-25
 primary: minehut alternative
 related: /download, /compare/aternos-alternative, /tools/minecraft-ram-calculator, /guides/host-minecraft-server-with-friends
 -->
@@ -34,7 +34,7 @@ related: /download, /compare/aternos-alternative, /tools/minecraft-ram-calculato
 <table>
 <thead><tr><th>Feature</th><th>Minehut (Free / Paid)</th><th>Seed Hosting</th></tr></thead>
 <tbody>
-<tr><th>Price</th><td class="meh">Free at 1 GB; paid credits for more RAM and 24/7<sup>[2][3]</sup></td><td class="yes">Free, open source (MIT), no paid tier</td></tr>
+<tr><th>Price</th><td class="meh">Free at 1 GB; paid credits for more RAM and 24/7<sup>[2][3]</sup></td><td class="yes">Free, open source (MIT); optional paid add-ons for cloud storage and an AI helper</td></tr>
 <tr><th>Where the server runs</th><td>Minehut cloud machines</td><td>Your own Windows or Linux x64 PC</td></tr>
 <tr><th>Memory (RAM)</th><td class="no">1 GB on free plan; pay per GB above that<sup>[2][3]</sup></td><td class="yes">Your PC's RAM (see <a href="/tools/minecraft-ram-calculator">RAM calculator</a>)</td></tr>
 <tr><th>Player cap</th><td class="meh">10 players on free plan; higher on paid<sup>[2][3]</sup></td><td class="yes">Set by your PC and server.properties</td></tr>
@@ -51,13 +51,13 @@ related: /download, /compare/aternos-alternative, /tools/minecraft-ram-calculato
 <h2 id="where-seedhost-fits">Where Seed Hosting fits better</h2>
 <p>The moment your friend group wants 30 Fabric mods, a 150-mod Forge pack, higher view distance or a large survival world, 1 GB of free cloud RAM hits a wall. Modern modded worlds usually need 4 to 8 GB of heap memory, which you can check for your exact mod count with our <a href="/tools/minecraft-ram-calculator">Minecraft server RAM calculator</a>. On Seed Hosting, that memory comes from the gaming PC you already own, at zero monthly cost.</p>
 <p>Seed Hosting also solves the classic problem of self-hosting at home: what happens when the host goes to bed or travels. With a Multi-host group, everyone who wants to host installs Seed Hosting. Only one PC can host at a time, enforced by an ownership record. When you press Stop, the world syncs back to the group, and your friend presses Start to pull a SHA-256 verified copy onto their PC. You can read the full flow in <a href="/guides/take-turns-hosting-minecraft-server">how taking turns hosting works</a>.</p>
-<p>If your group has a spare desktop or home server you leave powered on, turning on <strong>Keep this group online</strong> gives you a single stable playit.gg join address and lets that PC run the world whenever nobody else is hosting. Unlike a free cloud tier, your backups live on your own drives as incremental SHA-256 snapshots, and you can copy them to an external drive any time.</p>
+<p>If your group has a spare desktop or home server you leave powered on, turning on <strong>Keep this group online</strong> gives you a single stable playit.gg join address and lets that PC run the world whenever nobody else is hosting. Unlike a free cloud tier, your backups live on your own drives, saved every 2 hours while you play and each time the server stops, and you can copy them to an external drive any time.</p>
 
 <h2 id="moving-from-minehut">Moving your Minehut world to Seed Hosting</h2>
 <p>You do not have to abandon a survival world to switch. Before changing anything, download a clean copy of your world from Minehut while the server is stopped.</p>
 <ol class="steps">
 <li><strong>Export your world from Minehut.</strong> Stop your Minehut server and download your world folder or archive so your builds and player inventories stay intact.</li>
-<li><strong>Install Seed Hosting and create or import the server.</strong> <a href="/download">Download Seed Hosting</a> for Windows or Linux x64. If you have a full server folder or ZIP, use <strong>Import</strong> (Seed Hosting copies it without touching the original). If you only have the <code>world</code> folder, create a matching Vanilla or Fabric server in the Setup guide, stop it, and place your world folder inside.</li>
+<li><strong>Install Seed Hosting and create or import the server.</strong> <a href="/download">Download Seed Hosting</a> for Windows or Linux x64. If you have a full server folder or ZIP, use <strong>Import</strong> (Seed Hosting copies it without touching the original). If you only have the <code>world</code> folder, create a matching server in the Setup guide, stop it, and place your world folder inside.</li>
 <li><strong>Turn on a public address and backups.</strong> Connect a free playit.gg account in the Public address step so friends join without router changes, and pin a baseline backup in the Backups tab.</li>
 </ol>
 <p>For a detailed walkthrough of moving Paper split dimensions (<code>world_nether</code> and <code>world_the_end</code>) and matching Java versions, read <a href="/guides/transfer-minecraft-server-to-another-pc">how to transfer a Minecraft server to another PC</a>.</p>
@@ -68,9 +68,9 @@ related: /download, /compare/aternos-alternative, /tools/minecraft-ram-calculato
 
 <h2 id="faq">Frequently asked questions</h2>
 <details><summary>Does Minehut still have a 4-hour daily time limit?</summary><p>No. Minehut removed its older daily playtime cap on free servers, though free servers still sleep after roughly five minutes with no players online and remain limited to 1 GB of RAM and 10 concurrent players.<sup>[2]</sup></p></details>
-<details><summary>Is Seed Hosting completely free with no credit system?</summary><p>Yes. Seed Hosting is MIT-licensed open-source desktop software with no subscriptions, ads or credit packs. Your own PCs provide the CPU, RAM and disk space.</p></details>
+<details><summary>Is Seed Hosting completely free with no credit system?</summary><p>Hosting is free, with no ads, credits or per-GB fees. Seed Hosting is MIT-licensed open-source software, and your own PCs provide the CPU, RAM and disk space. Two optional monthly add-ons, cloud storage and an AI helper, are listed on <a href="/premium">the Premium page</a>. You don't need either to host.</p></details>
 <details><summary>Do all my friends need to install Seed Hosting to join?</summary><p>No. Only friends who want to take turns hosting the world need Seed Hosting. Regular players join straight from Minecraft using your server's public playit.gg address.</p></details>
-<details><summary>Can Seed Hosting run plugins like Minehut does?</summary><p>Yes. Seed Hosting's Setup guide creates Vanilla or Fabric servers out of the box, and you can import any existing Paper or Purpur server folder or ZIP to run Bukkit/Spigot/Paper plugins, plus browse compatible plugins from Modrinth.</p></details>
+<details><summary>Can Seed Hosting run plugins like Minehut does?</summary><p>Yes. Choose Paper or Purpur in the Setup guide to run Bukkit, Spigot and Paper plugins, and browse compatible plugins from Modrinth in the app. You can also import a Paper or Purpur server you already have.</p></details>
 <details><summary>Does Seed Hosting support Bedrock players like Minehut?</summary><p>Yes, on Paper, Purpur, Fabric and NeoForge servers. Flipping <strong>Let Bedrock players join</strong> installs checksum-verified Geyser and Floodgate automatically on a dedicated UDP port.</p></details>
 
 <h2 id="sources">Sources</h2>

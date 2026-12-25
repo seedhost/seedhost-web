@@ -4,7 +4,7 @@ description: Fabric server setup step by step: the official server launcher, Fab
 h1: How to set up a Fabric server
 lede: Download the Fabric server launcher from fabricmc.net for your Minecraft version, put it in an empty folder, run it with Java, accept the EULA, then add Fabric API and your server-side mods to the mods folder.
 kind: guide
-updated: 2026-12-13
+updated: 2026-12-25
 primary: fabric server setup
 related: /guides/modded-minecraft-server-with-friends, /guides/playit-gg-minecraft-server, /guides/minecraft-server-backups, /download
 -->
@@ -57,7 +57,7 @@ related: /guides/modded-minecraft-server-with-friends, /guides/playit-gg-minecra
 <p>Players need Fabric on their own launcher plus every both-sides mod. Sorting this out for a group, and sharing the client mods, is the subject of <a href="/guides/modded-minecraft-server-with-friends">hosting a modded server with friends</a>.</p>
 
 <h2 id="with-seedhost">The one-click route with Seed Hosting</h2>
-<p>Seed Hosting is a free, open source desktop app for Windows x64 and Linux x64 that runs a Minecraft Java server on your PC. Its setup guide creates an official Fabric server for you.</p>
+<p>Seed Hosting is a free, open source desktop app for Windows x64 and Linux x64 that runs a Minecraft Java server on your PC. Its setup guide creates a Fabric server for you from Fabric's own downloads.</p>
 <ol class="steps">
 <li>Install Seed Hosting from <a href="/download">the download page</a> and open the setup guide. Choose <strong>Create a new world</strong>.</li>
 <li>Pick <strong>Fabric</strong> and a Minecraft version. The latest release is selected; older ones are under <strong>Show older versions</strong>. Memory is a menu, with 2 GB recommended.</li>
@@ -70,7 +70,7 @@ related: /guides/modded-minecraft-server-with-friends, /guides/playit-gg-minecra
 <p>Later, <strong>Update all</strong> takes a world backup first and reports which updates failed. <strong>Optimize server</strong> sets memory flags and <code>server.properties</code> for your hardware, adds performance mods, and can be undone exactly.</p>
 
 <h2 id="limits">Honest limits</h2>
-<p>Seed Hosting's setup guide creates Vanilla and Fabric servers only, and it uses a Fabric Loader version it has checked, so it can trail the newest loader on fabricmc.net. Quilt, Forge, NeoForge and Paper servers come in through Import. It's a desktop app: the Linux build needs a desktop session with a secret store such as gnome-keyring, so a headless VPS is better served by the command-line steps above.</p>
+<p>Seed Hosting picks the newest stable Fabric Loader for your Minecraft version, so pinning an older loader is easier by hand. The setup guide also creates Vanilla, Paper, Purpur, Forge and NeoForge servers; Quilt servers come in through Import. It's a desktop app: the Linux build needs a desktop session with a secret store such as gnome-keyring, so a headless VPS is better served by the command-line steps above.</p>
 <p>It's unsigned software with no macOS build yet. Mods can run any code, so only install jars you trust, and keep your own backup before adding a large modpack.</p>
 
 <h2 id="faq">FAQ</h2>

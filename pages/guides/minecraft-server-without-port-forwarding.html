@@ -4,7 +4,7 @@ description: Run a Minecraft Java server without port forwarding. Why router set
 h1: How to run a Minecraft server without port forwarding
 lede: You do not need router access or a public IP to play Minecraft with friends. A tunnel like playit.gg gives your server an ordinary address that works from any network.
 kind: guide
-updated: 2026-12-13
+updated: 2026-12-25
 primary: minecraft server without port forwarding
 related: /guides/host-minecraft-server-with-friends, /guides/playit-gg-minecraft-server, /guides/play-minecraft-lan-over-internet, /download
 -->
@@ -73,7 +73,7 @@ related: /guides/host-minecraft-server-with-friends, /guides/playit-gg-minecraft
 <p>Install Seed Hosting from <a href="/download">seedhost.org/download</a>. Windows gets a portable ZIP with <code>SeedHost.exe</code>; Linux gets a <code>.tar.gz</code> with <code>./seedhost-launch.sh</code>. The builds are unsigned, so SmartScreen may ask you to confirm.</p>
 </li>
 <li>
-<p>Create a world in the setup guide, or import a server you already have. Vanilla is fine for a plain survival world, and Fabric if you want mods. The guide handles Java for you.</p>
+<p>Create a world in the setup guide, or import a server you already have. Vanilla is fine for a plain survival world. Pick Paper for plugins, or Fabric, Forge or NeoForge for mods. The guide handles Java for you.</p>
 </li>
 <li>
 <p>In the Public address step, press Sign in with playit.gg. A sign-in window opens inside the app. Sign in or create a free playit.gg account, then press Approve. You do this once per PC. Every world after that gets its own address without another sign-in.</p>
@@ -122,4 +122,4 @@ related: /guides/host-minecraft-server-with-friends, /guides/playit-gg-minecraft
 
 <details><summary>Is a free Minecraft server without port forwarding possible?</summary><p>Yes, with limits. You can run the server on your own PC and use a free tunnel, which costs electricity but no subscription. Free tunnel tiers are rate limited and have no uptime guarantee, so a group that plays a lot may eventually want a paid host.</p></details>
 
-<details><summary>Can I run a modded Minecraft server without port forwarding?</summary><p>Yes, the tunnel does not care about mods. Choose Fabric in Seed Hosting's setup guide, install mods from the Modrinth browser, and export the client pack so friends have the matching player-side mods.</p></details>
+<details><summary>Can I run a modded Minecraft server without port forwarding?</summary><p>Yes, the tunnel does not care about mods. Choose Fabric, Forge or NeoForge in Seed Hosting's setup guide, install mods from the Modrinth browser, and export the client pack so friends have the matching player-side mods.</p></details>

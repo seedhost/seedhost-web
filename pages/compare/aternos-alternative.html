@@ -4,7 +4,7 @@ description: Aternos is free but queues you, stops when empty and caps storage a
 h1: Aternos alternatives: what to use instead, and when Aternos wins
 lede: Aternos is a real free server, and for a quick game with no PC left on it is hard to beat. If you want no queue, no ads and your own modpack, running the server on a PC you own is the other way to do it.
 kind: compare
-updated: 2026-12-13
+updated: 2026-12-25
 primary: aternos alternative
 related: /download, /compare/minehut-alternative, /compare/exaroton-alternative, /tools/minecraft-ram-calculator, /guides/take-turns-hosting-minecraft-server
 -->
@@ -45,14 +45,14 @@ related: /download, /compare/minehut-alternative, /compare/exaroton-alternative,
 <tr><td>Who runs the server</td><td>Aternos hardware</td><td>A PC you own</td></tr>
 <tr><td>How you manage it</td><td>Web panel at aternos.org</td><td>Desktop app on the hosting PC</td></tr>
 <tr><td>Starting a server</td><td class="meh">Press Start, then possibly wait in a queue</td><td class="yes">Press Start, no queue</td></tr>
-<tr><td>Runs with nobody online</td><td class="no">No, it stops when the last player leaves</td><td class="meh">Only with an always-on device set to Keep this group online</td></tr>
+<tr><td>Runs with nobody online</td><td class="no">No, it stops when the last player leaves</td><td class="meh">Yes, as long as the hosting PC or an always-on device stays on</td></tr>
 <tr><td>Storage limit</td><td class="no">4 GB per server</td><td class="yes">Your own disk</td></tr>
 <tr><td>Memory</td><td class="meh">Assigned by Aternos per software and version</td><td class="yes">Your PC's RAM</td></tr>
 <tr><td>Mods and plugins</td><td class="yes">Large library, installed from the Content page</td><td class="yes">Modrinth browser with dependency handling</td></tr>
 <tr><td>Your own modpack</td><td class="meh">Modpacks from four launchers, one at a time; custom uploads are a paid exaroton feature</td><td class="yes">Import a .mrpack or an existing server folder</td></tr>
 <tr><td>Bedrock players</td><td class="yes">Separate Bedrock Edition server</td><td class="meh">Bedrock players join a Java server through Geyser and Floodgate, on Paper, Purpur, Fabric or NeoForge</td></tr>
 <tr><td>File access</td><td class="meh">Web file browser for world files</td><td class="yes">The whole server folder on your disk</td></tr>
-<tr><td>Backups</td><td class="meh">Manual and automatic, stored in a cloud account you link<sup>[14]</sup></td><td class="yes">SHA-256 snapshots on your disk, restore into a separate folder</td></tr>
+<tr><td>Backups</td><td class="meh">Manual and automatic, stored in a cloud account you link<sup>[14]</sup></td><td class="yes">Automatic on your disk, every 2 hours while you play and at each stop; optional paid cloud copies</td></tr>
 <tr><td>Taking turns hosting</td><td class="no">One owner, with shared access to start and stop<sup>[13]</sup></td><td class="yes">Multi-host group with handoffs</td></tr>
 <tr><td>Runs on</td><td class="yes">Any browser</td><td class="meh">Windows and Linux x64</td></tr>
 </tbody>
@@ -60,9 +60,9 @@ related: /download, /compare/minehut-alternative, /compare/exaroton-alternative,
 </div>
 
 <h2 id="where-seedhost-wins">Where Seed Hosting fits better</h2>
-<p>The biggest difference is whose hardware runs the game. On Seed Hosting the CPU, RAM and disk are yours, so a modpack is limited by your PC rather than by a shared allocation, and nobody puts you in a queue. The app creates a Vanilla or Fabric server for you, downloads Mojang's Java runtime if you do not have one, and can import an existing Paper, Purpur, Forge, NeoForge, Quilt or Fabric server folder.</p>
+<p>The biggest difference is whose hardware runs the game. On Seed Hosting the CPU, RAM and disk are yours, so a modpack is limited by your PC rather than by a shared allocation, and nobody puts you in a queue. The app creates a Vanilla, Fabric, Paper, Purpur, Forge or NeoForge server for you, downloads Mojang's Java runtime if you do not have one, and can install a Modrinth modpack or import a server folder you already have.</p>
 <p>Mods are handled in the app through Modrinth: search, install with dependencies, SHA-512 verified downloads and conflict detection. Server mods go into <code>mods/</code>, client-only mods go into a separate client pack you can export so friends install the same player-side mods. There is an Update all button, and it takes a backup first.</p>
-<p>Backups are content-addressed snapshots of the world on your own disk, with restore into a separate managed folder instead of overwriting the live world. You can pin one, set retention, copy a backup to another drive, or free up space.</p>
+<p>Backups are saved on your own disk every 2 hours while Minecraft runs and each time the server stops. Restoring builds a separate folder instead of overwriting the live world. You can pin one, choose how many to keep (5 at first, up to 20), copy a backup to another drive, or free up space.</p>
 <p>Then there is the part Aternos does not do at all: sharing the hosting itself. In a multi-host group, one PC runs the world at a time, the app shows who is hosting, and the host stops and sends the latest verified copy back to the group so the next friend can start it. Players who only join never install anything. The full flow is in <a href="/guides/take-turns-hosting-minecraft-server">take turns hosting a Minecraft server</a>.</p>
 
 <figure>
@@ -71,8 +71,8 @@ related: /download, /compare/minehut-alternative, /compare/exaroton-alternative,
 </figure>
 
 <h2 id="what-you-give-up">What you give up with Seed Hosting</h2>
-<p>Seed Hosting needs a PC that is on. While people play, the hosting PC has to be awake and connected, and between sessions the group's world sits on the group's home PC, which has to be reachable for the next handoff. If you want every friend's PC to be able to go offline, you need a machine that stays on, running Seed Hosting with Keep this group online turned on. That is a real requirement, not a detail.</p>
-<p>The app is free, open-source software for Windows and Linux x64, with no macOS build yet, and the installers are unsigned, so Windows may show a SmartScreen warning. Keep independent backups of worlds you care about. It runs Java servers; Bedrock players join through Geyser, which works on Paper, Purpur, Fabric and NeoForge but not Vanilla, Forge or Quilt.</p>
+<p>Seed Hosting needs a PC that is on. While people play, the hosting PC has to be awake and connected, and between sessions the group's world sits on the group's home PC, which has to be reachable for the next handoff. If you want every friend's PC to be able to go offline, you need a machine that stays on, running Seed Hosting with Keep this group online turned on. The other way is the paid <a href="/premium">Cloud Sync</a> add-on, which stores the group's world on our server; Minecraft still runs on whoever's PC presses Start.</p>
+<p>The app is free, open-source software for Windows and Linux x64, with no macOS build yet, and the installers are unsigned, so Windows may show a SmartScreen warning. Keep independent backups of worlds you care about. Its Minecraft servers are Java Edition; Bedrock players join through Geyser, which works on Paper, Purpur, Fabric and NeoForge but not Vanilla, Forge or Quilt.</p>
 <p>Setup also takes longer than pressing Start on a website. You install an app, create or import a world, and optionally connect a free playit.gg account for a public address. The address setup is one click and needs no port forwarding, but it is still more than Aternos asks of you.</p>
 
 <h2 id="moving-your-world">Moving an Aternos world to your own PC</h2>

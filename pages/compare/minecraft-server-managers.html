@@ -4,7 +4,7 @@ description: Minecraft server managers compared: Crafty Controller, MCSManager, 
 h1: Minecraft server managers compared: web panels and desktop apps
 lede: A Minecraft server manager starts, stops and configures your servers from a GUI instead of a terminal. Web panels like Crafty Controller, MCSManager, Pterodactyl, PufferPanel and AMP suit a dedicated machine or a community server. A desktop app like Seed Hosting suits friends hosting from their own PCs.
 kind: compare
-updated: 2026-12-15
+updated: 2026-12-25
 primary: minecraft server manager
 related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-minecraft-server, /compare/aternos-alternative, /download
 -->
@@ -30,7 +30,7 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 <tr><td>Pterodactyl</td><td class="yes">MIT, free<sup>[5]</sup></td><td>Web panel; each server in its own Docker container<sup>[4]</sup></td><td class="meh">Linux only for the server daemon (Wings)<sup>[6]</sup></td><td class="yes">Anything with an Egg, a recipe from a community library<sup>[4]</sup></td></tr>
 <tr><td>PufferPanel</td><td class="yes">Apache 2.0, free<sup>[9]</sup></td><td>Web panel<sup>[8]</sup></td><td class="meh">Listed Ubuntu, Debian and Raspbian versions, or Docker<sup>[8]</sup></td><td class="yes">Minecraft, Forge, NeoForge, Sponge and more<sup>[7]</sup></td></tr>
 <tr><td>AMP (CubeCoders)</td><td class="meh">Paid; lifetime licences listed at $20 and $40 USD<sup>[10]</sup></td><td>Self-hosted web panel<sup>[10]</sup></td><td>Windows, Linux<sup>[10]</sup></td><td class="yes">Minecraft Java and Bedrock, and dozens of other games<sup>[10]</sup></td></tr>
-<tr><td>Seed Hosting</td><td class="yes">MIT, free</td><td>Desktop app on the hosting PC</td><td class="meh">Windows x64, Linux x64 (no macOS yet)</td><td class="meh">Creates Vanilla and Fabric; imports Paper, Purpur, Fabric, Quilt, Forge, NeoForge</td></tr>
+<tr><td>Seed Hosting</td><td class="yes">MIT, free; optional paid add-ons</td><td>Desktop app on the hosting PC</td><td class="meh">Windows x64, Linux x64 (no macOS yet)</td><td class="yes">Creates Vanilla, Fabric, Paper, Purpur, Forge and NeoForge; imports those and Quilt. Also hosts Rust</td></tr>
 </tbody>
 </table>
 </div>
@@ -57,14 +57,14 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 
 <h2 id="seedhost">Where Seed Hosting differs</h2>
 <p>Seed Hosting isn't a web panel. It's a desktop app you install on the PC that will run the server, on Windows x64 or Linux x64. There's no browser login, no service to keep running and no Docker. You open it like any other program.</p>
-<p>The setup guide creates a Vanilla or Fabric server and downloads Mojang's official Java runtime if you need one. You can import an existing server folder, a <code>.zip</code>, or a <code>.mrpack</code> modpack, and keep several worlds on one PC. It has a console, a performance monitor, a Players tab, scheduled restarts, SHA-256 snapshot backups, and a built-in Modrinth browser that splits server mods from a client pack you can export for friends. A one-time sign-in with playit.gg gives each world a public address <a href="/guides/minecraft-server-without-port-forwarding">without port forwarding</a>. The full list is on <a href="/features">the features page</a>.</p>
+<p>The setup guide creates a Vanilla, Fabric, Paper, Purpur, Forge or NeoForge server and downloads Mojang's official Java runtime if you need one. You can install a Modrinth modpack, import an existing server folder or <code>.zip</code>, and keep several worlds on one PC. It has a console, a performance monitor, a Players tab, scheduled restarts, automatic backups while the server runs, and a built-in Modrinth browser that splits server mods from a client pack you can export for friends. A one-time sign-in with playit.gg gives each world a public address <a href="/guides/minecraft-server-without-port-forwarding">without port forwarding</a>. The full list is on <a href="/features">the features page</a>.</p>
 <p>The part none of the panels do is hosting that moves between friends' PCs. In a Multi-host group, one PC hosts at a time, the app shows who is hosting, and when the host stops, the next friend presses Start and gets the latest verified copy of the world. <a href="/guides/take-turns-hosting-minecraft-server">Taking turns hosting a server</a> explains the handoff.</p>
 
 <figure><img src="@@app2.webp@@" alt="Seed Hosting overview of a running Fabric server with CPU and memory graphs and tick health" width="1180" height="800"><figcaption>Seed Hosting's overview for a running Fabric server (sample world).</figcaption></figure>
 
 <h2 id="where-panels-win">Where a web panel is the better pick</h2>
 <p>If you have a dedicated machine, a web panel is the right tool, and Seed Hosting isn't trying to replace one. Panels run as background services on a box with no screen, you manage them from any browser, and several people can log in with their own permissions. That's what you want for a community server, a server that should run while you're away, or several servers on a home lab.</p>
-<p>Seed Hosting's Linux build needs a desktop session, so it doesn't fit a headless VPS. It has no web access and no per-user roles beyond the hosting group, and it runs Java servers only (Bedrock players can join through <a href="/guides/minecraft-java-bedrock-crossplay">Geyser</a> on Paper, Purpur, Fabric and NeoForge). Its desktop builds are also unsigned. If any of those matter, pick a panel.</p>
+<p>Seed Hosting's Linux build needs a desktop session, so it doesn't fit a headless VPS. It has no web access and no per-user roles beyond the hosting group, and its Minecraft servers are Java Edition only (Bedrock players can join through <a href="/guides/minecraft-java-bedrock-crossplay">Geyser</a> on Paper, Purpur, Fabric and NeoForge). Its desktop builds are also unsigned. If any of those matter, pick a panel.</p>
 
 <aside class="verdict">
 <p><strong>Pick Crafty Controller or PufferPanel</strong> for a free GUI on one home server or VPS that mostly runs Minecraft.</p>

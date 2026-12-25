@@ -2,9 +2,9 @@
 title: Minecraft Server Backup: How to Back Up Your World
 description: Minecraft server backup: where a server keeps its world, when to copy it, the mistakes that make backups useless, and how to restore without overwriting it.
 h1: How to back up a Minecraft server (and restore it)
-lede: A server backup is a copy of the world folder taken while the server is stopped. Here is where that folder lives, when to copy it, what usually goes wrong, and how Seed Hosting's snapshots work.
+lede: A server backup is a copy of the world taken while nothing is writing to it, so you stop the server first or pause its saving. Here is where that folder lives, when to copy it, what usually goes wrong, and how Seed Hosting's snapshots work.
 kind: guide
-updated: 2026-12-13
+updated: 2026-12-25
 primary: minecraft server backup
 related: /guides/take-turns-hosting-minecraft-server, /guides/keep-minecraft-server-online, /guides/modded-minecraft-server-with-friends, /download
 -->
@@ -12,10 +12,10 @@ related: /guides/take-turns-hosting-minecraft-server, /guides/keep-minecraft-ser
 <p>The short version:</p>
 <ul>
 <li>Back up the world folders, and the server config if you want a full restore.</li>
-<li>Stop the server first. A copy taken mid-save can lose chunks.</li>
+<li>When you copy by hand, stop the server first. A copy taken mid-save can lose chunks.</li>
 <li>Keep one copy on another drive, not just next to the original.</li>
 <li>Back up before updates, version changes and mod changes.</li>
-<li>Seed Hosting's snapshots are incremental, and restore goes into a separate folder.</li>
+<li>Seed Hosting backs up when the server stops and every 2 hours while Minecraft runs. Backups are incremental, and restore goes into a separate folder.</li>
 </ul>
 </aside>
 
@@ -59,16 +59,17 @@ related: /guides/take-turns-hosting-minecraft-server, /guides/keep-minecraft-ser
 <p><strong>Unlabeled copies.</strong> A folder called <code>world-backup</code> from three months ago is not a plan. Date, version and loader in the name costs five seconds.</p>
 
 <h2 id="how-snapshots-work">How snapshots work in Seed Hosting</h2>
-<p>Seed Hosting takes a different approach from a zip file. Each snapshot records every file in the world by its SHA-256 hash, and files whose contents haven't changed are reused rather than copied again. The first snapshot is roughly the size of the world. The next one is only the parts that moved.</p>
+<p>Seed Hosting takes a different approach from a zip file. Each snapshot covers the server folder: the world, settings, mods and plugins. It records every file by its SHA-256 hash, and files whose contents haven't changed are reused rather than copied again. The first snapshot is roughly the size of that folder. The next one is only the parts that moved.</p>
 <p>Because every file is identified by its hash, the app checks each file against it before a restored world is put in place. A truncated or altered file fails that check instead of being restored.</p>
 <ul>
 <li><strong>Pin</strong> a backup you want to keep, so cleanup won't remove it.</li>
-<li><strong>Keep backups</strong> sets how many old snapshots stay around.</li>
+<li><strong>Also back up while running</strong> is on by default. Every 2 hours the server writes its world to disk and holds further saving until the copy is done, so you don't have to stop playing.</li>
+<li><strong>Keep backups</strong> sets how many stay around: 5 to start with, up to 20.</li>
 <li><strong>Free up space</strong> removes snapshots you no longer need, without touching pinned ones.</li>
 <li><strong>Copy to another drive</strong> puts a full copy somewhere else, which is the part that survives a dead disk.</li>
 <li><strong>Restore</strong> goes into a separate managed folder after you confirm. The live world isn't overwritten blindly.</li>
 </ul>
-<p>There is also an automatic backup before risky actions. <strong>Update all</strong> for mods takes a world snapshot first, so an update that breaks something has something to go back to. When hosting moves to another PC, the snapshot goes with it, which is how <a href="/guides/take-turns-hosting-minecraft-server">taking turns hosting</a> keeps everyone on the same world.</p>
+<p>Every Stop saves a backup, and there is another one before risky actions. <strong>Update all</strong> for mods takes a world snapshot first, so an update that breaks something has something to go back to. When hosting moves to another PC, the snapshot goes with it, which is how <a href="/guides/take-turns-hosting-minecraft-server">taking turns hosting</a> keeps everyone on the same world.</p>
 
 <figure><img src="@@app0.webp@@" alt="Seed Hosting Backups tab listing snapshots with one pinned, retention settings and Copy to another drive" width="1180" height="800"><figcaption>The Backups tab: snapshot list, a pinned backup, retention, and Copy to another drive. (Sample world.)</figcaption></figure>
 
@@ -76,25 +77,25 @@ related: /guides/take-turns-hosting-minecraft-server, /guides/keep-minecraft-ser
 <ol class="steps">
 <li>Open the <strong>Backups</strong> tab for the server and pick the snapshot by date, before you do anything else.</li>
 <li>Choose restore and confirm. Seed Hosting writes the restored world into a separate managed folder rather than over the running world.</li>
-<li>Compare it with the current world if you're unsure, then start the restored copy and check the things you care about: spawn, your base, the nether hub.</li>
+<li>The world you had is backed up first, so you can go back to it. Start the server and check the things you care about: spawn, your base, the nether hub.</li>
 <li>Keep the broken world until the restored one has been played for a session. Deleting it first removes your only chance to salvage something.</li>
 </ol>
 <p>One catch worth knowing: a restore from an older snapshot rolls back everything after it, including other players' work. Tell the group which evening you're going back to before you do it.</p>
 
 <h2 id="off-the-machine">Keep one copy off the machine</h2>
-<p>Snapshots on the same PC protect you from bad updates and fat fingers. They don't protect you from a failed drive. Use <strong>Copy to another drive</strong> for the world you care about, or take a manual zip now and then and leave it on another computer or a cloud drive.</p>
+<p>Snapshots on the same PC protect you from bad updates and fat fingers. They don't protect you from a failed drive. Use <strong>Copy to another drive</strong> for the world you care about, or take a manual zip now and then and leave it on another computer or a cloud drive. The optional paid <a href="/premium">Cloud Sync</a> add-on does the off-site part for you: backups are encrypted on your PC before they are uploaded.</p>
 <p>Two copies in different places is enough for a friend server. Three, with one off site, is what people do when the world is years old.</p>
-<p>Seed Hosting is free and open source, and the snapshots are the part of it worth using even if you manage the server by hand otherwise. <a href="/download">Download Seed Hosting</a> if you want the automatic snapshot before Update all and a restore that doesn't overwrite the live world.</p>
+<p>Seed Hosting is free and open source, and the snapshots are the part of it worth using even if you manage the server by hand otherwise. <a href="/download">Download Seed Hosting</a> if you want automatic backups while you play and a restore that doesn't overwrite the live world.</p>
 
 <h2 id="faq">FAQ</h2>
 <details><summary>Where is the Minecraft server backup location?</summary><p>There isn't a default one: the world folder sits in the directory you started the server from, named by <code>level-name</code> in <code>server.properties</code>, and you choose where copies go. On a rented host it's usually the panel's file manager or backup tab.</p></details>
 
-<details><summary>Can I back up a Minecraft server while it is running?</summary><p>Not reliably. Region files are written in pieces, so a copy taken during a save can contain half-written chunks. Stop the server first, then copy. Seed Hosting's snapshots are taken with the server stopped too, so a restore starts from a clean save.</p></details>
+<details><summary>Can I back up a Minecraft server while it is running?</summary><p>Not by copying the folder. Region files are written in pieces, so a copy taken during a save can contain half-written chunks. The server has to write everything out and hold its saving first. Seed Hosting does that for you every 2 hours while a Minecraft server runs. By hand, stop the server, then copy.</p></details>
 
-<details><summary>How do I restore a Minecraft server backup?</summary><p>Stop the server, then put the saved world folders back in place of the current ones, keeping a copy of the current world until the restore works. In Seed Hosting, restore writes into a separate folder so the live world stays as it was.</p></details>
+<details><summary>How do I restore a Minecraft server backup?</summary><p>Stop the server, then put the saved world folders back in place of the current ones, keeping a copy of the current world until the restore works. In Seed Hosting, restore builds the old version in a separate folder and backs up the current world first.</p></details>
 
 <details><summary>How often should I back up a server?</summary><p>Before every update or mod change, and on a schedule the rest of the time. Daily is plenty for a group that plays in the evenings, and the cost is small because incremental snapshots only store what changed.</p></details>
 
-<details><summary>Do backups include mods and plugins?</summary><p>A world snapshot covers the world. A manual copy of the whole server folder also gets <code>mods/</code>, <code>plugins/</code> and their configs, which you need to rebuild the same setup on another PC.</p></details>
+<details><summary>Do backups include mods and plugins?</summary><p>Only if you copy the whole server folder. A copy of just <code>world</code> leaves out <code>mods/</code>, <code>plugins/</code> and their configs, which you need to rebuild the same setup. Seed Hosting's backups include them.</p></details>
 
-<details><summary>Does Seed Hosting back up automatically?</summary><p>It takes a snapshot before risky actions such as Update all, and a handoff sends a snapshot of the world to the next host. For everything else, press the backup button yourself, or set your own routine.</p></details>
+<details><summary>Does Seed Hosting back up automatically?</summary><p>Yes. It backs up every time you stop the server, every 2 hours while a Minecraft server runs, and before risky actions such as Update all. You can also press <strong>Save backup</strong> or set your own schedule under Automation. Rust servers are backed up when they stop.</p></details>

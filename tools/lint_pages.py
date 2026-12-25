@@ -18,7 +18,7 @@ COMPARE = ['aternos-alternative', 'realms-alternative', 'e4mc-essential-alternat
 TOOLS = ['minecraft-ram-calculator', 'jvm-flags-generator', 'server-properties-generator']
 PATHS = {'/', '/download', '/join', '/features', '/guides/', '/tools/', '/premium', '/terms', '/privacy', '/refunds'} | {f'/guides/{s}' for s in GUIDES} | {f'/compare/{s}' for s in COMPARE} | {f'/tools/{s}' for s in TOOLS}
 ASSETS = {'app0.webp', 'app1.webp', 'app2.webp', 'shot-group.webp', 'shot-waiting.webp', 'shot-sending.webp',
-          'shot-library.webp', 'shot-console.webp', 'home.webp', 'appearance.webp', 'storage.webp', 'seed.png'}
+          'shot-library.webp', 'shot-console.webp', 'home.webp', 'appearance.webp', 'setup.webp', 'backups.webp', 'seed.png'}
 META_KEYS = ['title', 'description', 'h1', 'lede', 'kind', 'updated', 'primary', 'related']
 TAGS = {'p', 'h2', 'h3', 'ul', 'ol', 'li', 'a', 'strong', 'em', 'code', 'kbd', 'br', 'table', 'thead', 'tbody', 'tr',
         'th', 'td', 'figure', 'img', 'figcaption', 'aside', 'details', 'summary', 'section', 'div', 'span', 'blockquote', 'small', 'sup'}

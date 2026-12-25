@@ -370,10 +370,10 @@ def finish(page, path, name):
 
 
 # Structured data for the home and download pages.
-SHOTS = [SITE + publish(n) for n in ('home.webp', 'appearance.webp', 'storage.webp')]
+SHOTS = [SITE + publish(n) for n in ('home.webp', 'setup.webp', 'backups.webp', 'appearance.webp')]
 APP = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'Seed Hosting',
        'alternateName': 'SeedHost', 'url': SITE + '/', 'downloadUrl': SITE + '/download',
-       'description': 'Free, open-source desktop app for running a Minecraft Java server on your own PC and taking turns hosting the same world with friends.',
+       'description': 'Free, open-source desktop app for running a Minecraft Java or Rust server on your own PC and taking turns hosting the same world with friends.',
        'applicationCategory': 'GameApplication', 'applicationSubCategory': 'Minecraft server manager',
        'operatingSystem': 'Windows 10, Windows 11, Linux (x64)', 'isAccessibleForFree': True,
        'license': 'https://opensource.org/licenses/MIT', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
@@ -433,12 +433,12 @@ urls = [p for p in order if p in built] + sorted(p for p in built if p not in or
 # llms.txt: a plain summary for AI search tools (ChatGPT search, Perplexity, Claude...).
 lines = ['# Seed Hosting', '',
          '> Seed Hosting is a free, open-source (MIT) desktop app for Windows x64 and Linux x64 that runs a Minecraft Java '
-         'Edition server on your own PC and lets friends take turns hosting the same world. When the host stops, the next '
+         'Edition or Rust server on your own PC and lets friends take turns hosting the same world. When the host stops, the next '
          'friend presses Start and gets the latest verified copy. It adds a public join address through playit.gg without '
-         'port forwarding, installs Modrinth mods, keeps backups and can let Bedrock players join through Geyser. It does not '
-         'sell cloud hosting: your own computers run the server.', '',
+         'port forwarding, installs Modrinth mods and modpacks, backs up while you play and can let Bedrock players join through Geyser. '
+         'It does not rent out servers: your own computers run the server.', '',
          f'- Current version: see {REPO}/releases/latest. macOS is not supported yet.',
-         '- Price: free. Source code: ' + REPO, '- Download: ' + SITE + '/download', '',
+         '- Price: free. Optional paid add-ons (cloud storage, AI helper): ' + SITE + '/premium', '- Source code: ' + REPO, '- Download: ' + SITE + '/download', '',
          '## Pages', '']
 for p in urls:
     if p in ('/',):

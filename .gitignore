@@ -18,3 +18,4 @@
 /studio/*.mp4
 /studio/*.pcm
 __pycache__/
+/studio/out/

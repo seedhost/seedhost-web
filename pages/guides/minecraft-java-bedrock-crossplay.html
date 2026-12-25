@@ -4,7 +4,7 @@ description: Set up Minecraft Java and Bedrock crossplay on one server with Geys
 h1: How to run a Minecraft server for Java and Bedrock players
 lede: Java and Bedrock are separate games on the network side, so a Java server can't accept Bedrock players on its own. Geyser translates between them and Floodgate handles the accounts.
 kind: guide
-updated: 2026-12-13
+updated: 2026-12-25
 primary: minecraft java and bedrock crossplay server
 related: /guides/take-turns-hosting-minecraft-server, /guides/host-minecraft-server-with-friends, /guides/playit-gg-minecraft-server, /download
 -->
@@ -60,7 +60,7 @@ related: /guides/take-turns-hosting-minecraft-server, /guides/host-minecraft-ser
 </table>
 </div>
 <p>Vanilla can't load plugins or mods, so there is nothing to install Geyser into. Forge and Quilt are left out too: Seed Hosting only installs Geyser on the four types above.</p>
-<p>Seed Hosting's setup guide creates Vanilla or Fabric servers. A Paper, Purpur or NeoForge server comes from importing one you already run, and the import keeps your original folder untouched.</p>
+<p>Seed Hosting's setup guide can create all four of those types, so for crossplay pick Paper, Purpur, Fabric or NeoForge when you make the world. You can also import a server you already run; the import keeps your original folder untouched.</p>
 <p>On Fabric and NeoForge, Geyser only supports the newest Minecraft versions. If no Geyser build fits your version, Seed Hosting refuses the switch and changes nothing, rather than installing something that won't start.</p>
 
 <h2 id="turn-it-on">Turning it on in Seed Hosting</h2>
@@ -81,8 +81,8 @@ related: /guides/take-turns-hosting-minecraft-server, /guides/host-minecraft-ser
 <p>On a console, you can only add a custom server where Minecraft's own server list allows it. Some platforms don't offer that at all, and there's no supported workaround, so check on the platform your friend actually plays on before promising them a slot. Phones, tablets and Windows Bedrock don't have that restriction and add servers by hand.</p>
 
 <h2 id="limits">Honest limits</h2>
-<p>Crossplay support is new in 1.0. Test it on a spare world before you switch it on for a world people care about, and keep an independent backup.</p>
-<p>Seed Hosting runs Java servers only. There's no Bedrock-only world to create here. Bedrock players either join your Java server through Geyser or they don't join at all.</p>
+<p>Test crossplay on a spare world before you switch it on for a world people care about, and keep an independent backup.</p>
+<p>For Minecraft, Seed Hosting runs Java servers only. There's no Bedrock-only world to create here. Bedrock players either join your Java server through Geyser or they don't join at all.</p>
 <p>If your group depends on a specific Java mod, check how it looks for a Bedrock player before you build a base around it. Some things translate well, some show as missing blocks, and the answer changes from mod to mod.</p>
 
 <h2 id="faq">FAQ</h2>

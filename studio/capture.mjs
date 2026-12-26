@@ -128,6 +128,8 @@ function fresh(f) {
 const shots = [
   ['home', library, null, 'home', [1440, 900]],
   ['setup', fresh, null, 'setup', [1440, 900]],
+  ['now-setup', fresh, null, 'setup', [1180, 760]],
+  ['now-run', 'Maya', 'running', 'overview', [1180, 760]],
   ['appearance', library, null, 'appearance', [1440, 900]],
   ['backups', 'Maya', 'offline', 'backups', [1440, 900]],
   ['app0', 'Maya', 'offline', 'backups'],
@@ -166,6 +168,7 @@ try {
     if (op === 'mods') { await q.tab('mods-tab'); await page.waitForFunction(() => document.querySelectorAll('.mod-card-icon.has-image').length === 4, null, { timeout: 3000 }).catch(() => {}); }
     else if (op === 'backups') { await q.tab('backups-tab'); await page.locator('#refresh-snapshots').evaluate(b => b.click()).catch(() => {}); }
     else if (op === 'console') await q.tab('console-tab');
+    else if (op === 'players') await q.tab('players-tab');
     else if (op === 'peers') { await q.tab('peers-tab'); await page.locator('#keep-online-card').scrollIntoViewIfNeeded({ timeout: 1400 }).catch(() => {}); }
     await page.mouse.move(20, 15);
     await page.waitForTimeout(700);

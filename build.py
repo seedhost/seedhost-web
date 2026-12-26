@@ -26,9 +26,10 @@ SITE = 'https://seedhost.org'
 REPO = 'https://github.com/seedhost/seedhost'
 INDEXNOW_KEY = '4e78e659520d9471f87377fe65610b67'
 DRAFT = '--draft' in sys.argv
-MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.mp4': 'video/mp4'}
+MIME = {'.webp': 'image/webp', '.avif': 'image/avif', '.json': 'application/json', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.mp4': 'video/mp4'}
 TEXT = {'.css', '.svg', '.js'}
-ASSET = r'@@([a-z0-9.-]+\.(?:webp|png|jpg|woff2|mp4))@@'
+# @@name.js:file@@ links a script as its own file; @@name.js@@ puts it in the page.
+ASSET = r'@@([a-z0-9.-]+\.(?:webp|avif|png|jpg|woff2|mp4|json|js(?=:file)))(?::file)?@@'
 PAGES = [('home.html', 'index.html', '/'), ('get.html', 'download.html', '/download')]
 GUIDE_ORDER = ['host-minecraft-server-with-friends', 'minecraft-server-without-port-forwarding',
                'take-turns-hosting-minecraft-server', 'keep-minecraft-server-online',
@@ -51,7 +52,14 @@ def include(match):
     if p.suffix not in TEXT:
         return match[0]
     text = p.read_text(encoding='utf8')
+    if p.suffix == '.js':
+        return re.sub(r'^\s*//.*\n', '', text, flags=re.M)
     return compact_css(text) if p.suffix == '.css' else text
+
+
+def used_icons(page):
+    """Drop the icons.svg symbols a page never shows."""
+    return re.sub(r'<symbol id="([^"]+)".*?</symbol>\n?', lambda m: m[0] if f'href="#{m[1]}"' in page else '', page, flags=re.S)
 
 
 def check(name, page):
@@ -144,12 +152,12 @@ DESCS = {'/download': 'Free for Windows x64 and Linux x64. Install in a minute a
          **{p: c['meta']['description'] for p, c in content.items()},
          **{p: t['meta']['description'] for p, t in tools_meta.items()}}
 
-HEADER = ('<div class="top"><header class="wrap"><a class="brand" href="/" aria-label="Seed Hosting home"><img src="@@seed.png@@" alt="" width="36" height="36"><svg class="brand-word" viewBox="0 0 244 36" aria-hidden="true"><use href="#seed-wordmark"/></svg></a>'
+HEADER = ('<div class="top"><header class="wrap"><a class="brand" href="/" aria-label="SeedHost home"><img src="@@seed.png@@" alt="" width="36" height="36"><svg class="brand-word" viewBox="0 0 180 32" aria-hidden="true"><use href="#seed-wordmark"/></svg></a>'
           '<nav id="nav" aria-label="Main"><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/features">Features</a><a href="/#faq">FAQ</a></nav>'
           '<div class="row actions"><a class="ghlink" href="https://github.com/seedhost/seedhost" aria-label="GitHub"><svg><use href="#gh"/></svg><span>Star on GitHub</span></a>'
           '<a class="btn small" href="/download"><svg><use href="#down"/></svg>Download</a>'
           '<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header></div>')
-FOOTER = ('<footer class="wrap bottom"><a class="brand" href="/" aria-label="Seed Hosting home"><img src="@@seed.png@@" alt="" width="36" height="36"><svg class="brand-word" viewBox="0 0 244 36" aria-hidden="true"><use href="#seed-wordmark"/></svg></a><div class="row">'
+FOOTER = ('<footer class="wrap bottom"><a class="brand" href="/" aria-label="SeedHost home"><img src="@@seed.png@@" alt="" width="36" height="36"><svg class="brand-word" viewBox="0 0 180 32" aria-hidden="true"><use href="#seed-wordmark"/></svg></a><div class="row">'
           '<a href="/download">Download</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/features">Features</a>'
           '<a href="https://github.com/seedhost/seedhost">GitHub</a><a href="https://github.com/seedhost/seedhost/issues">Get help</a>'
           '<a href="/premium">Premium</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></div>'
@@ -170,7 +178,7 @@ def head(title, desc, path, og_type, extra_ld, extra_css=''):
             '<meta name="theme-color" content="#07100c"><meta name="robots" content="max-image-preview:large">'
             f'<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}">'
             f'<meta property="og:type" content="{og_type}">\n<link rel="icon" href="@@seed.png@@"><link rel="apple-touch-icon" href="@@seed.png@@">\n'
-            f'<style>@@site.css@@\n@@article.css@@{extra_css}</style>' + ld(*extra_ld) + '</head><body>\n@@icons.svg@@\n')
+            f'<style>@@base.css@@ @@site.css@@\n@@article.css@@{extra_css}</style>' + ld(*extra_ld) + '</head><body>\n@@icons.svg@@\n')
 
 
 def human(d):
@@ -267,7 +275,7 @@ def render_hub():
 licence = (root / 'OFL.txt').read_text(encoding='utf8').replace('--', '—')
 embed = lambda m: 'data:' + MIME[(root / m[1]).suffix] + ';base64,' + base64.b64encode((root / m[1]).read_bytes()).decode()
 for source, target, _ in PAGES:
-    page = re.sub(r'@@([a-z0-9.-]+)@@', include, (root / source).read_text(encoding='utf8'))
+    page = used_icons(re.sub(r'@@([a-z0-9.-]+)@@', include, (root / source).read_text(encoding='utf8')))
     page = re.sub(ASSET, embed, page).replace('@@LICENSE@@', licence)
     check(source, page)
     (root / target).write_text(page, encoding='utf8')
@@ -311,8 +319,9 @@ with Image.open(root / 'seed.png') as icon:
 
 og = publish('og.jpg')
 font = publish('manrope.woff2')
-notice = f'<!-- Manrope font: SIL Open Font License 1.1, {publish("OFL.txt")} -->'
+notice = f'<!-- Manrope and Funnel Display fonts: SIL Open Font License 1.1, {publish("OFL.txt")} -->'
 FONT_HEAD = f'<link rel="preload" href="{font}" as="font" type="font/woff2" crossorigin>'
+HEADLINE_FONT = publish('funnel.woff2')  # only the home page uses it
 
 
 def social(path, title):
@@ -346,7 +355,7 @@ HEAD_VERIFY, BODY_ANALYTICS = analytics_tags()
 
 def finish(page, path, name):
     """Resolve includes and assets, add head tags, check and write a hosted page."""
-    page = re.sub(r'@@([a-z0-9.-]+)@@', include, page)
+    page = used_icons(re.sub(r'@@([a-z0-9.-]+)@@', include, page))
     page = page.replace('<link rel="icon" href="@@seed.png@@">',
                         f'<link rel="icon" href="{FAVICON}" type="image/png" sizes="256x256">')
     page = page.replace('<link rel="apple-touch-icon" href="@@seed.png@@">',
@@ -354,7 +363,7 @@ def finish(page, path, name):
     page = re.sub(ASSET, link, page).replace('<!-- Manrope license: @@LICENSE@@ -->', notice)
     page = (page.replace('href="download.html"', 'href="/download"')
                 .replace('href="index.html#', 'href="/#').replace('href="index.html"', 'href="/"'))
-    head_tags = FONT_HEAD + HEAD_VERIFY
+    head_tags = FONT_HEAD + (FONT_HEAD.replace(font, HEADLINE_FONT) if path == '/' else '') + HEAD_VERIFY
     if path:
         title = re.search(r'property="og:title" content="([^"]+)"', page)[1]
         head_tags += social(path, unescape(title))

@@ -5,6 +5,9 @@ ErrorDocument 404 /404.html
 
 AddType video/mp4 .mp4
 AddType image/webp .webp
+AddType image/avif .avif
+AddType text/javascript .js
+AddType application/json .json
 AddType font/woff2 .woff2
 AddType image/x-icon .ico
 AddCharset utf-8 .html .txt .xml
@@ -53,5 +56,5 @@ Header set Cache-Control "no-cache"
 </IfModule>
 
 <IfModule mod_deflate.c>
-AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml image/svg+xml image/x-icon
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json text/plain text/xml application/xml image/svg+xml image/x-icon
 </IfModule>

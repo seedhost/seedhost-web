@@ -120,6 +120,7 @@ App version described: **1.1.5** (released 25 Dec 2026). Never type a version nu
 
 ## Screenshots available for pages (Seed Hosting 1.1.5, retake with studio/capture.mjs, sample world "Mossy Hollow", sample players Maya and Theo)
 Use as `<img src="@@NAME@@" ...>`; always say in the caption it's a sample world.
+`crop-setup` and `crop-run` are parts of the 1.1.6 window at real size, for the homepage cards. `world-*` are Minecraft frames of the sample world.
 - `home.webp`       - Home screen (1440x900): Mossy Hollow, Sky Islands and Copper Canyon with pixel-art landscapes and join addresses.
 - `appearance.webp` - App settings -> Appearance (1440x900): dark/light/system themes, six accent colours, four backgrounds, sounds.
 - `setup.webp`      - First step of the setup guide (1440x900): new world, Rust server, modpack, existing server, join a friend.

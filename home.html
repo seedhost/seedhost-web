@@ -1,98 +1,81 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seed Hosting — Host a Minecraft server with friends</title>
+<title>SeedHost — Host a Minecraft server with friends</title>
 <meta name="description" content="Run a Minecraft or Rust server on your PC, share hosting with friends and manage mods and backups. Free, open-source desktop app for Windows and Linux x64.">
-<meta name="theme-color" content="#07100c"><meta property="og:title" content="Seed Hosting — One world. Multiple hosts."><meta property="og:description" content="Take turns hosting the same Minecraft world on your own PCs. Free and open source."><meta property="og:type" content="website">
+<meta name="theme-color" content="#16151f"><meta property="og:title" content="SeedHost: run a Minecraft server with friends"><meta property="og:description" content="Run a Minecraft server on your PC. When you log off, a friend takes over the same world. Free and open source."><meta property="og:type" content="website">
 <link rel="icon" href="@@seed.png@@">
 <link rel="apple-touch-icon" href="@@seed.png@@">
-<style>@@site.css@@</style></head><body id="top">
+<script>document.documentElement.classList.add('js')</script>
+<style>@@base.css@@ @@home.css@@</style></head><body id="top">
 @@icons.svg@@
-<main>
-<section class="hero">
-<div class="art" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
-<header class="wrap"><a class="brand" href="#top" aria-label="Seed Hosting home"><img src="@@seed.png@@" alt="" width="36" height="36"><svg class="brand-word" viewBox="0 0 244 36" aria-hidden="true"><use href="#seed-wordmark"/></svg></a>
+<div id="bar"><header class="wrap"><a class="brand" href="#top" aria-label="SeedHost home"><img src="@@seed.png@@" alt="" width="36" height="36"><svg class="brand-word" viewBox="0 0 180 32" aria-hidden="true"><use href="#seed-wordmark"/></svg></a>
 <nav id="nav" aria-label="Main"><a href="#setup">How it works</a><a href="#features">Features</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="#faq">FAQ</a></nav>
-<div class="actions"><a class="ghlink" href="https://github.com/seedhost/seedhost" aria-label="GitHub"><svg><use href="#gh"/></svg><span>Star on GitHub</span></a><a class="btn small" href="download.html"><svg><use href="#down"/></svg>Download</a><button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
-<div class="wrap hero-inner">
-<div class="hero-copy">
-<a class="tag" href="https://github.com/seedhost/seedhost/releases/latest"><span data-version>Latest</span><i></i>What’s new <svg><use href="#out"/></svg></a>
-<h1><small>Minecraft server hosting with friends</small>One world.<span>Multiple hosts.</span></h1>
-<p class="hero-lede">Host a Minecraft Java server on your PC. Stop for the night and a friend can pick up where you left off. Your group keeps the same address.</p>
-<div class="ctas"><a id="get" class="btn" href="download.html"><svg><use href="#down"/></svg>Download free</a><a class="btn ghost" href="#features">See what it does</a></div>
-<div class="os"><svg><use href="#pc"/></svg>Windows &amp; Linux x64<span class="dot">·</span><a href="https://github.com/seedhost/seedhost">Free &amp; open source</a></div>
+<div class="actions"><a class="ghlink" href="https://github.com/seedhost/seedhost" aria-label="GitHub"><svg><use href="#gh"/></svg><span>Star on GitHub</span></a><a class="btn small" href="download.html"><svg><use href="#down"/></svg>Download</a><button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header></div>
+<main>
+<section class="scene"><i class="mark" id="setup"></i><div class="stage">
+<div class="hero"><h1><span>Run a Minecraft server on your PC.</span> <span>When you log off, a&nbsp;friend takes over.</span></h1>
+<div class="under"><p class="lede">SeedHost is a free app for Windows and Linux. It sets up the server, runs it, and hands the same world to a friend’s PC when you’re done for the night.</p>
+<div class="ctas"><a id="get" class="btn" href="download.html"><svg><use href="#down"/></svg>Download free</a><a class="btn ghost" href="#setup">See how it works</a></div></div></div>
+<div class="worlds"><picture><source type="image/avif" srcset="@@world-dusk-s.avif@@ 1280w, @@world-dusk.avif@@ 2560w" sizes="100vw"><img class="dusk" srcset="@@world-dusk-s.webp@@ 1280w, @@world-dusk.webp@@ 2560w" sizes="100vw" src="@@world-dusk-s.webp@@" width="2560" height="1440" alt="Four friends on a pier at dusk, in front of a castle and a pirate ship they built in Minecraft" fetchpriority="high"></picture><picture><source type="image/avif" srcset="@@world-night-s.avif@@ 1280w, @@world-night.avif@@ 2560w" sizes="100vw"><img class="night" srcset="@@world-night-s.webp@@ 1280w, @@world-night.webp@@ 2560w" sizes="100vw" src="@@world-night-s.webp@@" width="2560" height="1440" alt=""></picture></div>
+<canvas class="blocks" aria-hidden="true"></canvas>
+<div class="beats">
+<div class="beat"><h2>Maya has the server running.</h2><p>It runs on her own PC, in the SeedHost app. Her friends join from Minecraft.</p></div>
+<div class="beat"><h2>She logs off for the night.</h2><p>Maya presses Stop. The app saves the world, makes a safety copy and sends it to the group.</p></div>
+<div class="beat"><h2>Theo takes over.</h2><p>He presses Start. His PC gets the latest world and starts the server, with no files to move.</p></div>
+<div class="beat"><h2>The game goes on.</h2><p>Same world, same builds. Only one PC can run it at a time, so you never end up with two versions.</p></div>
 </div>
-</div>
-</section>
-
-<section id="features" class="wrap zone split"><div>
-<div class="label">Inside Seed Hosting</div>
-<h2>One place to run your server.</h2>
-<div class="tabs" aria-label="App features">
-<button class="tab row" aria-expanded="true" aria-controls="hosting"><svg><use href="#friends"/></svg><span>Shared hosting</span><b aria-hidden="true">+</b></button><div class="panel open" id="hosting"><div><p>Create a world on your PC and invite friends to a multi-host group. One group address stays the same; whoever presses Start gets the latest verified copy, even if they have never set up a server before.</p></div></div>
-<button class="tab row" aria-expanded="false" aria-controls="servers"><svg><use href="#box"/></svg><span>Minecraft and Rust</span><b aria-hidden="true">+</b></button><div class="panel" id="servers" inert><div><p>Start a plain Minecraft world, a Paper server with plugins or a whole modpack. You can also host a Rust server or bring a server you already have.</p></div></div>
-<button class="tab row" aria-expanded="false" aria-controls="saves"><svg><use href="#backup"/></svg><span>Backups while you play</span><b aria-hidden="true">+</b></button><div class="panel" id="saves" inert><div><p>A running Minecraft server is backed up every 2 hours without stopping it, and again when you stop. Seed Hosting keeps the last 5 backups, or up to 20. Pin one to keep it for good.</p></div></div>
-<button class="tab row" aria-expanded="false" aria-controls="appearance"><svg><use href="#i-palette"/></svg><span>Make it yours</span><b aria-hidden="true">+</b></button><div class="panel" id="appearance" inert><div><p>Pick a light, dark or system theme, an accent colour and a background. Set sounds, density and motion, and move worlds and backups to any drive.</p></div></div>
-</div></div>
-<figure><button class="shot" aria-label="Enlarge app screenshot"><img id="capture" width="1440" height="900" src="@@home.webp@@" alt="Seed Hosting Home with three sample worlds, Mossy Hollow, Sky Islands and Copper Canyon, and their join addresses"><img class="ghost" alt="" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><figcaption>The Seed Hosting app with sample worlds and join addresses</figcaption></figure></section>
-
-<section id="more" class="wrap zone"><div class="more-head"><div><div class="label">Desktop features</div><h2>From setup to the next update.</h2></div><p>Start with a new seed or bring the server your friends already play on.</p></div>
-<div class="more-grid">
-<article class="more-card"><div class="more-icon"><svg><use href="#i-spark"/></svg></div><h3>Setup without guesswork</h3><p>Pick Vanilla, Fabric, Paper, Purpur, Forge or NeoForge and a Minecraft version. Seed Hosting fetches the server and the right Java, or imports a server folder or ZIP.</p></article>
-<article class="more-card"><div class="more-icon"><svg><use href="#box"/></svg></div><h3>Mods and modpacks</h3><p>Install a whole modpack from Modrinth, or browse mods and plugins one by one. Seed Hosting checks dependencies and exports a client pack for friends.</p></article>
-<article class="more-card"><div class="more-icon"><svg><use href="#pc"/></svg></div><h3>Rust servers</h3><p>Set up a Rust server from the same guide, with Oxide plugins if you want them. Wipe the map or start fresh, always with a backup first.</p></article>
-<article class="more-card"><div class="more-icon"><svg><use href="#i-globe"/></svg></div><h3>Public addresses &amp; Bedrock</h3><p>Add an optional playit.gg address without port forwarding, with live reachability checks. Let Bedrock players join through Geyser and Floodgate.</p></article>
-<article class="more-card"><div class="more-icon"><svg><use href="#i-device"/></svg></div><h3>Keep a group online</h3><p>Leave a spare PC on to store the world and hold the group’s address. No spare PC? SeedHost Cloud can do that job as a paid add-on.</p></article>
-<article class="more-card"><div class="more-icon"><svg><use href="#i-refresh"/></svg></div><h3>Automation and updates</h3><p>Schedule restarts, backups and announcements, or stop an empty server. App updates are downloaded, checked and installed in one step.</p></article>
+<div class="pcs" aria-hidden="true"><div class="pc" id="maya" data-is="running"><div class="pc-bar"><span>Maya’s PC</span><span class="led"><em>Running</em><i></i></span></div>
+<div class="screen"><p></p></div>
+<div class="pc-body"><span class="pc-cube"><svg><use href="#box"/></svg></span><div class="pc-name"><b>Mossy Hollow</b><small class="who">Maya’s PC</small><div class="slot"><span class="live"><i></i><code>mossy-hollow.example</code></span><span class="flow">Saving the world</span><span class="idle">Java server · Fabric 1.21.1</span></div></div><div class="power"><span class="go">Start server</span><span class="halt">Stop server</span><span class="busy">Stopping…</span><span class="wait">Start server</span></div></div></div>
+<div class="pc" id="theo" data-is="remote"><div class="pc-bar"><span>Theo’s PC</span><span class="led"><em>Ready</em><i></i></span></div>
+<div class="screen"><p>Maya is hosting this server</p></div>
+<div class="pc-body"><span class="pc-cube"><svg><use href="#box"/></svg></span><div class="pc-name"><b>Mossy Hollow</b><small class="who">Theo’s PC</small><div class="slot"><span class="live"><i></i><code>mossy-hollow.example</code></span><span class="flow">Preflight</span><span class="idle">Java server · Fabric 1.21.1</span></div></div><div class="power"><span class="go">Start server</span><span class="halt">Stop server</span><span class="busy">Starting…</span><span class="wait">Start server</span></div></div></div></div>
+<span class="kept" aria-hidden="true">Saved with the group</span><svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17l4.6-4.3 3 6.6 3-1.4-3-6.4 6.3-.4Z"/></svg>
 </div></section>
 
-<section class="wrap zone split" id="setup"><div><div class="label">How it works</div><h2>From your PC to theirs.</h2><p class="side-note">Shared hosting groups check ownership before every hand-off, so two PCs can’t host the same world at once. Free and open source on Windows and Linux x64.</p><a class="plain" href="https://github.com/seedhost/seedhost/blob/main/docs/always-on.md">Read the always-on guide <svg><use href="#out"/></svg></a></div><ol class="steps">
-<li><h3>Start with a world</h3><p>Install Seed Hosting on each PC that will host. Use the Setup guide to create a server or install a modpack, or import a stopped server folder or ZIP. Java is set up for you.</p></li>
-<li><h3>Invite a friend to host</h3><p>Make a group for the world and send someone you trust an invite link. One PC stores the world between sessions, and it has to be on for hand-offs.</p></li>
-<li><h3>Stop, sync and switch</h3><p>Stop the server and wait for the save to finish. Your friend presses Start to get the latest verified copy. Players reconnect to the same address once it’s ready.</p></li></ol></section>
+<section class="part wrap"><div class="intro rise"><h2>What happens when the host logs off?</h2><p>With most ways to play together, somebody pays every month or everybody waits for one person.</p></div>
+<table class="versus rise"><thead><tr><td></td><th scope="col">One friend hosts</th><th scope="col">Rented server</th><th scope="col">SeedHost</th></tr></thead><tbody>
+<tr><th scope="row">When the host logs off</th><td>Everyone is kicked out</td><td>It keeps running</td><td>Another friend starts the same world</td></tr>
+<tr><th scope="row">Price</th><td>Free</td><td>A bill every month</td><td>Free</td></tr>
+<tr><th scope="row">Where the world lives</th><td>On one person’s PC</td><td>With the hosting company</td><td>With your group, on your own PCs</td></tr>
+<tr><th scope="row">When nobody is around</th><td>Offline</td><td>Online</td><td>Offline, unless you leave a PC on</td></tr>
+</tbody></table></section>
 
-<section class="wrap zone split" id="faq"><div><div class="label">FAQ</div><h2>Before you play</h2></div><div class="faq">
-<details><summary>Is Seed Hosting really free?</summary><p>Yes. Seed Hosting is free, open-source software under the MIT license. Your computers supply the hardware, storage and internet connection. Two optional <a href="/premium">paid add-ons</a>, cloud storage and an AI helper, start at $2.50 a month; hosting doesn’t need them. Minecraft isn’t included, and Seed Hosting isn’t affiliated with Mojang or Microsoft.</p></details>
-<details><summary>Do I need an always-on device?</summary><p>No, not to host on your own. In a group, one PC stores the world between sessions, normally the one that created the group, and it has to be on when a friend wants to start. To avoid that, turn on “Keep this group online” on a spare PC, or keep the world in SeedHost Cloud with the paid <a href="/premium">Cloud Sync</a> add-on. Either way, a friend can start it while your PC is off. SeedHost Cloud stores the world; Minecraft still runs on a player’s PC.</p></details>
-<details><summary>Can we keep the same join address?</summary><p>Yes. With an always-on device, “Address + hand-offs” stores the world and forwards the group’s playit.gg address to the active host. In “Address + server,” that device also runs Minecraft when nobody else is hosting. SeedHost Cloud gives the group a fixed address too. <a href="https://github.com/seedhost/seedhost/blob/main/docs/always-on.md">Read the always-on guide</a>.</p></details>
-<details><summary>Does everyone need Seed Hosting?</summary><p>Only the people who manage or host the server need the app. Everyone else joins from Minecraft with the server address, a compatible game version and any required client mods.</p></details>
+<section class="part wrap" id="features"><div class="intro rise"><h2>One app runs the whole server.</h2><p>You don’t need to know how servers work. There are no config files to edit and no commands to learn.</p></div>
+<div class="deck">
+<article class="card " style="--i:0"><div class="card-text"><h3>Pick a world and press Create</h3><p>Start with plain Minecraft, or go for Fabric, Paper, Forge or a whole modpack from Modrinth. The app downloads the server and the right Java. If you already have a server, import it.</p></div><div class="view"><picture><source type="image/avif" srcset="@@crop-setup.avif@@"><img class="app" loading="lazy" width="796" height="590" src="@@crop-setup.webp@@" alt="Setup screen with Create a new world, Create a Rust server, Install a modpack and Use a server I already have"></picture></div></article>
+<article class="card join" style="--i:1"><div class="card-text"><h3>Friends just type the address</h3><p>Players don’t install SeedHost. Turn on a free playit.gg address and they can join from anywhere, without you opening ports on your router.</p></div><div class="view"><div class="fill"><picture><source type="image/avif" srcset="@@world-join-empty.avif@@"><img srcset="@@world-join-empty.webp@@" src="@@world-join-empty.webp@@" width="1488" height="1152" alt="" loading="lazy"></picture><picture><source type="image/avif" srcset="@@world-join.avif@@"><img class="typed" srcset="@@world-join.webp@@" src="@@world-join.webp@@" width="1488" height="1152" alt="Minecraft’s Direct Connection screen with the address mossy-hollow.joinmc.link typed in" loading="lazy"></picture></div></div></article>
+<article class="card mods" style="--i:2"><div class="card-text"><h3>Add mods without opening a folder</h3><p>Search Modrinth inside the app and install. It brings the other mods each one needs, warns you about conflicts, and exports a pack your friends can install.</p></div><div class="view"><div class="compare"><picture><source type="image/avif" srcset="@@world-plain.avif@@"><img srcset="@@world-plain.webp@@" src="@@world-plain.webp@@" width="1488" height="1152" alt="The castle and ship in Minecraft without mods" loading="lazy"></picture><div class="after"><picture><source type="image/avif" srcset="@@world-shaders.avif@@"><img srcset="@@world-shaders.webp@@" src="@@world-shaders.webp@@" width="1488" height="1152" alt="The same view with the Iris mod and a shader pack: real clouds, reflections and soft light" loading="lazy"></picture></div><b>Plain Minecraft</b><b>With Iris and shaders</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></i><input type="range" min="0" max="100" value="50" aria-label="Compare plain Minecraft with Iris and shaders"></div></div></article>
+<article class="card backup" style="--i:3"><div class="card-text"><h3>Backed up while you play</h3><p>The app copies your world every 2 hours without stopping the server, and again when you stop. If something blows up, restore an earlier backup.</p><button class="btn ghost" id="restore" type="button">Blow it up</button></div><div class="view"><div class="fill"><picture><source type="image/avif" srcset="@@world-intact.avif@@"><img class="intact" srcset="@@world-intact.webp@@" src="@@world-intact.webp@@" width="1488" height="1152" alt="The castle, whole again after restoring a backup" loading="lazy"></picture><picture><source type="image/avif" srcset="@@world-wrecked.avif@@"><img class="wrecked" srcset="@@world-wrecked.webp@@" src="@@world-wrecked.webp@@" width="1488" height="1152" alt="" loading="lazy"></picture><canvas aria-hidden="true" width="1488" height="1152"></canvas></div></div></article>
+<article class="card " style="--i:4"><div class="card-text"><h3>See if the server is struggling</h3><p>Watch memory, processor and tick speed while people play. One click tunes the server for your PC, and Undo puts everything back.</p></div><div class="view"><picture><source type="image/avif" srcset="@@crop-run.avif@@"><img class="app" loading="lazy" width="930" height="697" src="@@crop-run.webp@@" alt="Overview of a running server with players online, processor, memory, uptime and tick health"></picture></div></article>
+</div>
+<dl class="also">
+<div class="rise"><dt>Bedrock players</dt><dd>Friends on phones and consoles can join Paper, Purpur, Fabric and NeoForge servers through Geyser.</dd></div>
+<div class="rise"><dt>Rust servers</dt><dd>Set up a Rust server the same way, with Oxide plugins if you want them.</dd></div>
+<div class="rise"><dt>Automation</dt><dd>Schedule restarts, backups and announcements, or stop the server when it’s empty.</dd></div>
+<div class="rise"><dt>Leave a PC on</dt><dd>A spare PC can keep the group’s world ready and the join address the same, whoever hosts.</dd></div>
+<div class="rise"><dt>SeedHost Cloud</dt><dd>No spare PC? The cloud can store the world instead, <a href="/premium">from $2.50 a month</a>. Minecraft still runs on your PCs.</dd></div>
+<div class="rise"><dt>Open source</dt><dd>Every line is <a href="https://github.com/seedhost/seedhost">on GitHub</a> under the MIT license.</dd></div>
+</dl></section>
+
+<section class="part wrap ask"><div id="faq"><h2>Before you play</h2>
+<details><summary>Is SeedHost really free?</summary><p>Yes. SeedHost is free, open-source software under the MIT license. Your computers supply the hardware, storage and internet connection. Two optional <a href="/premium">paid add-ons</a>, cloud storage and an AI helper, start at $2.50 a month; hosting doesn’t need them. Minecraft isn’t included, and SeedHost isn’t affiliated with Mojang or Microsoft.</p></details>
+<details><summary>Do I need an always-on device?</summary><p>No, not to host on your own. In a group, one PC stores the world between sessions, normally the one that created the group, and it has to be on when a friend wants to start. To avoid that, turn on “Keep this group online” on a spare PC, or use the paid <a href="/premium">Cloud Sync</a> add-on.</p></details>
+<details><summary>Can we keep the same join address?</summary><p>Yes, with an always-on device or SeedHost Cloud. In “Address + hand-offs,” the device stores the world and forwards the group’s playit.gg address to the active host. In “Address + server,” it also runs Minecraft when nobody else is hosting. <a href="https://github.com/seedhost/seedhost/blob/main/docs/always-on.md">Read the always-on guide</a>.</p></details>
+<details><summary>Does everyone need SeedHost?</summary><p>Only the people who manage or host the server need the app. Everyone else joins from Minecraft with the server address, a compatible game version and any required client mods.</p></details>
 <details><summary>Can I use an existing server?</summary><p>Yes. Back up your files independently, stop the server and import the server folder or ZIP. Keep the original safe while you test. Only import server software and mods you trust.</p></details>
-<details><summary>What’s new in 1.1?</summary><p>Backups while you play, with the last 5 kept instead of 1. Friends can host a group’s world without setting up Java, including Forge and NeoForge worlds. You can host <strong>Rust</strong> servers, and more modpacks install without errors. <a href="/premium">SeedHost Premium</a> is optional and adds the Agentic Helper and Cloud Sync. <a href="https://github.com/seedhost/seedhost/releases">Read the release notes</a>.</p></details>
 <details><summary>Where can I get help?</summary><p>Check the <a href="https://github.com/seedhost/seedhost/releases/latest">release notes</a> or <a href="https://github.com/seedhost/seedhost/issues">report an issue on GitHub</a>. Include your operating system and app version, but remove private addresses, invite codes and keys.</p></details>
-</div></section>
+</div>
+<div class="guides" id="guides"><h2>Guides</h2>
+<a href="/guides/host-minecraft-server-with-friends"><b>How to host a Minecraft server with friends</b><span>Every option compared, then a step-by-step setup.</span></a>
+<a href="/guides/minecraft-server-without-port-forwarding"><b>Minecraft server without port forwarding</b><span>A public address without touching your router.</span></a>
+<a href="/guides/take-turns-hosting-minecraft-server"><b>Take turns hosting one world</b><span>Hand the server over without ending up with two copies.</span></a>
+<a href="/guides/">All guides</a></div></section>
 
-<section class="wrap zone split" id="guides"><div><div class="label">Guides</div><h2>Learn the setup.</h2><p>Plain walkthroughs for hosting Minecraft with friends on your own PCs.</p><a class="plain" href="/guides/">All guides <svg><use href="#out"/></svg></a></div>
-<div class="cards"><a href="/guides/host-minecraft-server-with-friends"><b>How to host a Minecraft server with friends</b><span>Every option compared, then a step-by-step setup on your own PC.</span></a>
-<a href="/guides/minecraft-server-without-port-forwarding"><b>Minecraft server without port forwarding</b><span>Give friends a public address without touching your router.</span></a>
-<a href="/guides/take-turns-hosting-minecraft-server"><b>Take turns hosting one world</b><span>Hand the server to a friend without ending up with two copies.</span></a>
-<a href="/guides/keep-minecraft-server-online"><b>Keep a Minecraft server online</b><span>What it takes to keep a world reachable when you log off.</span></a></div></section>
-<section class="wrap ghcta" aria-labelledby="gh-title"><div><div class="label">Open source</div><h2 id="gh-title">Free, open source, and on GitHub.</h2><p>Every line of Seed Hosting is public under the MIT license. If it saves your group a server bill, a star helps other players find it.</p></div><a class="btn" href="https://github.com/seedhost/seedhost"><svg><use href="#gh"/></svg>Star on GitHub</a></section>
+<section class="finale"><div class="wrap last rise"><h2>Get your world running tonight.</h2><div><p>Download the app, create a world and send a friend the invite.</p>
+<div class="ctas"><a class="btn" href="download.html"><svg><use href="#down"/></svg>Download free</a><a class="btn ghost" href="https://github.com/seedhost/seedhost"><svg><use href="#gh"/></svg>Star on GitHub</a></div></div></div>
+<div class="dawn"><picture><source type="image/avif" srcset="@@world-dawn-s.avif@@ 1280w, @@world-dawn.avif@@ 2560w" sizes="100vw"><img srcset="@@world-dawn-s.webp@@ 1280w, @@world-dawn.webp@@ 2560w" sizes="100vw" src="@@world-dawn-s.webp@@" width="2560" height="1300" alt="The four friends back on the pier, looking at the castle and the ship as the sky turns light" loading="lazy"></picture></div>
+<footer class="wrap bottom"><a class="brand" href="#top" aria-label="SeedHost home"><img src="@@seed.png@@" alt="" width="30" height="30"><svg class="brand-word" viewBox="0 0 180 32" aria-hidden="true"><use href="#seed-wordmark"/></svg></a><div class="row"><a href="download.html">Download</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/features">Features</a><a href="https://github.com/seedhost/seedhost">GitHub</a><a href="https://github.com/seedhost/seedhost/issues">Get help</a><a href="/premium">Premium</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></div><p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. SeedHost is free, open-source software under the MIT license.</p></footer></section>
 </main>
-<footer class="wrap bottom"><a class="brand" href="#top" aria-label="Seed Hosting home"><img src="@@seed.png@@" alt="" width="30" height="30"><svg class="brand-word" viewBox="0 0 244 36" aria-hidden="true"><use href="#seed-wordmark"/></svg></a><div class="row"><a href="download.html">Download</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/features">Features</a><a href="https://github.com/seedhost/seedhost">GitHub</a><a href="https://github.com/seedhost/seedhost/issues">Get help</a><a href="/premium">Premium</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></div><p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Seed Hosting is free, open-source software under the MIT license.</p></footer>
-<dialog id="zoom" aria-label="Desktop screenshot"><button class="close" aria-label="Close"><svg><use href="#x"/></svg></button><img alt=""></dialog>
-<noscript><p><a href="https://github.com/seedhost/seedhost/releases/latest">Windows and Linux downloads on GitHub</a></p></noscript>
-<script>
-const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
-const menu=value=>{$('#nav').classList.toggle('open',value);$('.menu').setAttribute('aria-expanded',String(value))};
-$('.menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
-document.addEventListener('click',e=>{if(!e.target.closest('.menu'))menu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('.menu').focus()}});
-all('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target!==d)return;const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()})});
-$('#zoom img').src=$('#capture').src;
-const shots=[[$('#capture').src,$('#capture').alt],['@@setup.webp@@','Setup guide with Create a new world, Create a Rust server, Install a modpack, Use a server I already have and Join a friend’s world'],['@@backups.webp@@','Backups tab with the last 5 backups kept, Also back up while running turned on, and one pinned backup'],['@@appearance.webp@@','Appearance settings showing dark, light and system themes, six accent colours and four backgrounds']];
-const tabs=Array.from(all('.tab')),list=$('.tabs'),cap=$('#capture'),ghost=$('.shot .ghost'),calm=matchMedia('(prefers-reduced-motion: reduce)');let shown=0,turn=0;ghost.src=cap.src;
-async function swap(i){if(i===shown)return;shown=i;const mine=++turn,[src,alt]=shots[i],next=new Image();next.src=src;ghost.src=cap.src;await Promise.all([next.decode(),ghost.decode()].map(p=>p.catch(()=>{})));if(mine!==turn)return;
- cap.src=src;cap.alt=alt;if(calm.matches)return;ghost.getAnimations().forEach(a=>a.cancel());ghost.animate([{opacity:1},{opacity:0}],{duration:750,easing:'cubic-bezier(.4,0,.2,1)'});cap.animate([{transform:'scale(1.018)'},{transform:'none'}],{duration:1300,easing:'cubic-bezier(.2,.7,.2,1)'})}
-function show(i){tabs.forEach((t,j)=>{const on=j===i,p=document.getElementById(t.getAttribute('aria-controls'));t.setAttribute('aria-expanded',String(on));p.classList.toggle('open',on);p.inert=!on});if(i!=null)swap(i)}
-tabs.forEach((b,i)=>b.onclick=()=>{list.classList.remove('auto');show(b.getAttribute('aria-expanded')==='true'?null:i)});
-// Cycle through the features until the visitor picks one. The progress line drives the timing, so pausing it pauses the cycle.
-list.addEventListener('animationend',e=>{if(e.animationName==='cycle'&&list.classList.contains('auto'))show((tabs.indexOf(e.target)+1)%tabs.length)});
-let seen=false,looking=false;const sync=()=>list.classList.toggle('paused',!seen||looking||document.hidden||!!document.querySelector('dialog[open]')||list.matches(':focus-within'));
-const shot=$('.shot');shot.addEventListener('pointermove',()=>{looking=true;sync()});shot.addEventListener('pointerleave',()=>{looking=false;sync()});
-['focusin','focusout'].forEach(n=>list.addEventListener(n,()=>setTimeout(sync)));document.addEventListener('visibilitychange',sync);all('dialog').forEach(d=>{new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['open']})});
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;sync()},{threshold:.35}).observe($('#features'));
-function reserve(){const panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));list.style.minHeight=(Math.ceil(tabs.reduce((h,t)=>h+t.offsetHeight,0)+Math.max(...panels.map(p=>p.firstElementChild.scrollHeight)))+2)+'px'}
-reserve();document.fonts.ready.then(reserve);addEventListener('resize',reserve);
-if(!calm.matches){list.classList.add('auto','paused')}calm.addEventListener('change',()=>{if(calm.matches)list.classList.remove('auto')});
-$('.shot').onclick=()=>{const big=$('#zoom img');big.src=$('#capture').src;big.alt=$('#capture').alt;$('#zoom').showModal();$('#zoom').scrollLeft=0};
-</script><!-- Manrope license: @@LICENSE@@ --><script>@@latest.js@@</script></body></html>
+<script defer src="@@blocks.js:file@@"></script><script defer src="@@home.js:file@@"></script><!-- Manrope license: @@LICENSE@@ --></body></html>

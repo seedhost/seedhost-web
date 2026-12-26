@@ -26,9 +26,9 @@ SITE = 'https://seedhost.org'
 REPO = 'https://github.com/seedhost/seedhost'
 INDEXNOW_KEY = '4e78e659520d9471f87377fe65610b67'
 DRAFT = '--draft' in sys.argv
-MIME = {'.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4'}
+MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.mp4': 'video/mp4'}
 TEXT = {'.css', '.svg', '.js'}
-ASSET = r'@@([a-z0-9.-]+\.(?:webp|png|woff2|mp4))@@'
+ASSET = r'@@([a-z0-9.-]+\.(?:webp|png|jpg|woff2|mp4))@@'
 PAGES = [('home.html', 'index.html', '/'), ('get.html', 'download.html', '/download')]
 GUIDE_ORDER = ['host-minecraft-server-with-friends', 'minecraft-server-without-port-forwarding',
                'take-turns-hosting-minecraft-server', 'keep-minecraft-server-online',
@@ -195,7 +195,7 @@ def render_content(c):
     article = {'@context': 'https://schema.org', '@type': 'Article' if m['kind'] != 'page' else 'WebPage',
                'headline': m['h1'], 'description': m['description'], 'url': SITE + path, 'mainEntityOfPage': SITE + path,
                'dateModified': m['updated'], 'datePublished': m.get('published', m['updated']),
-               'author': ORG, 'publisher': ORG, 'image': SITE + '@@og.png@@', 'inLanguage': 'en',
+               'author': ORG, 'publisher': ORG, 'image': SITE + '@@og.jpg@@', 'inLanguage': 'en',
                'about': {'@type': 'SoftwareApplication', 'name': 'Seed Hosting', 'url': SITE + '/'}}
     data = [article, crumbs_ld(trail)] + ([faq_ld(body)] if faq_ld(body) else [])
     related = [p.strip() for p in m['related'].split(',') if p.strip()]
@@ -309,7 +309,7 @@ shutil.copy(root / 'seed.png', dist / FAVICON[1:])
 with Image.open(root / 'seed.png') as icon:
     icon.resize((180, 180), Image.Resampling.NEAREST).save(dist / TOUCH_ICON[1:])
 
-og = publish('og.png')
+og = publish('og.jpg')
 font = publish('manrope.woff2')
 notice = f'<!-- Manrope font: SIL Open Font License 1.1, {publish("OFL.txt")} -->'
 FONT_HEAD = f'<link rel="preload" href="{font}" as="font" type="font/woff2" crossorigin>'

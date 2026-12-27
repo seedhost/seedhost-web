@@ -447,7 +447,7 @@ lines = ['# SeedHost', '',
          'port forwarding, installs Modrinth mods and modpacks, backs up while you play and can let Bedrock players join through Geyser. '
          'It does not rent out servers: your own computers run the server.', '',
          f'- Current version: see {REPO}/releases/latest. macOS is not supported yet.',
-         '- Price: free. Optional paid add-ons (cloud storage, AI helper): ' + SITE + '/premium', '- Source code: ' + REPO, '- Download: ' + SITE + '/download', '',
+         '- Price: free. Optional paid add-ons (cloud storage, Agentic Server Engineer): ' + SITE + '/premium', '- Source code: ' + REPO, '- Download: ' + SITE + '/download', '',
          '## Pages', '']
 for p in urls:
     if p in ('/',):

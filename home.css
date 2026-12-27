@@ -186,9 +186,8 @@ details a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
  .ask{grid-template-columns:minmax(0,1fr)}
  .under{align-items:center}
 }
-@media(max-width:1040px){#bar nav:not(.open){gap:16px}}
 @media(max-width:900px){#bar nav:not(.open){gap:12px;font-size:12.5px;left:52%}}
-@media(max-width:880px){#bar nav.open{background:var(--panel);border-color:var(--rule)}}
+@media(max-width:820px){#bar nav.open{background:var(--panel);border-color:var(--rule)}}
 @media(max-width:720px){
  .under,.last{flex-direction:column;align-items:flex-start}
  .versus,.versus tbody{display:block}.versus thead{display:grid;grid-template-columns:repeat(3,1fr)}

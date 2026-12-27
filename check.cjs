@@ -122,6 +122,10 @@ if(SITE){// Hosting rules: clean URL, redirects, 404 page, cacheable assets, not
  for(const u of urls.filter(u=>u!=='/'&&u!=='/download'))for(const width of [1440,390]){const p=await page({viewport:{width,height:900}});await p.goto(SITE+u);await p.evaluate(()=>document.fonts.ready);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,u+' overflow at '+width);assert.ok(await p.evaluate(()=>Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)),u+' images');
   if(width===390){await p.click('.menu');assert.ok(await p.locator('#nav a[href="/guides/"]').isVisible(),u+' menu')}await p.close()}
+ // The top menu, with its Community link, never runs into the logo or the buttons.
+ for(const u of ['/','/guides/','/download'])for(const width of [881,901,960,1041,1181,1440]){const p=await page({viewport:{width,height:800}});await p.goto(SITE+u);await p.evaluate(()=>document.fonts.ready);
+  assert.ok(await p.locator('#nav a[href="https://community.seedhost.org"]').isVisible(),u+' community link at '+width);
+  const gap=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),n=r('#nav');return Math.min(n.left-r('header .brand').right,r('.actions').left-n.right)});assert.ok(gap>=10,`${u} menu gap ${gap} at ${width}`);await p.close()}
  console.log('Content pages OK:',urls.length,'pages,',links.size,'internal links');
  console.log('Hosting rules OK')}
 assert.deepEqual(err,[])}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})

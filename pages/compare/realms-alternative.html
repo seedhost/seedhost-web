@@ -9,14 +9,14 @@ primary: minecraft realms alternative
 related: /download, /guides/host-minecraft-server-with-friends, /guides/modded-minecraft-server-with-friends, /compare/minecraft-server-managers
 -->
 <p>Minecraft Realms is Mojang's own subscription hosting. One person pays, everyone else joins for free, and the world stays online whether or not the owner is playing.[1] There is nothing to install, configure or keep running. That convenience is the product, and it is worth paying for in plenty of households.</p>
-<p>The alternatives are not one thing. You can run a server on a PC you own, rent from a game host, or use a free service like Aternos. This page focuses on the first option, Seed Hosting, because it is free and the comparison is mostly about what a subscription buys you that a home PC does not.</p>
+<p>The alternatives are not one thing. You can run a server on a PC you own, rent from a game host, or use a free service like Aternos. This page focuses on the first option, SeedHost, because it is free and the comparison is mostly about what a subscription buys you that a home PC does not.</p>
 
 <aside class="quick">
 <p><strong>Short answer</strong></p>
 <ul>
 <li>Realms is the simplest option for a Bedrock family on consoles. Java Realms is also vanilla only.</li>
 <li>Java Realms costs $7.99 a month in the US, with 10 players at once and three world slots.[3][4][1]</li>
-<li>Seed Hosting is free and runs modded Java servers on your own hardware, with no player cap beyond what the PC can handle.</li>
+<li>SeedHost is free and runs modded Java servers on your own hardware, with no player cap beyond what the PC can handle.</li>
 <li>The trade: somebody's PC must be on while people play, and you maintain it.</li>
 </ul>
 </aside>
@@ -32,10 +32,10 @@ related: /download, /guides/host-minecraft-server-with-friends, /guides/modded-m
 <p>It is also the right buy when nobody wants to be on call. With Realms, the world is up when the owner is asleep, at work or on holiday. There is no host to wait for, no handoff, no "my PC crashed", and no home upload speed to blame. Support comes from Mojang rather than from a friend who knows what a tick rate is.</p>
 <p>The price is also easy to split. $7.99 a month between four people is small, and it buys a server nobody has to maintain.[4]</p>
 
-<h2 id="how-they-compare">How Realms and Seed Hosting compare</h2>
+<h2 id="how-they-compare">How Realms and SeedHost compare</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th> </th><th>Minecraft Realms</th><th>Seed Hosting</th></tr></thead>
+<thead><tr><th> </th><th>Minecraft Realms</th><th>SeedHost</th></tr></thead>
 <tbody>
 <tr><td>Price</td><td class="meh">$7.99 a month for Java Realms or Realms Plus, $3.99 for Realms Core in the US</td><td class="yes">Free, open source (MIT)</td></tr>
 <tr><td>Who runs the server</td><td>Mojang's hardware</td><td>A PC you own</td></tr>
@@ -54,28 +54,28 @@ related: /download, /guides/host-minecraft-server-with-friends, /guides/modded-m
 </table>
 </div>
 
-<h2 id="where-seedhost-wins">When Seed Hosting fits better</h2>
-<p>The clearest case is mods. Seed Hosting has a Modrinth browser that installs mods with their dependencies, checks downloads with SHA-512, and spots conflicts. It keeps server mods in <code>mods/</code> and client-only mods in a separate client pack you can export, so friends install exactly the player-side mods they need. It also installs whole Modrinth modpacks and imports a modded server folder, which covers most packs people already play. The <a href="/guides/modded-minecraft-server-with-friends">modded server guide</a> covers the client side.</p>
+<h2 id="where-seedhost-wins">When SeedHost fits better</h2>
+<p>The clearest case is mods. SeedHost has a Modrinth browser that installs mods with their dependencies, checks downloads with SHA-512, and spots conflicts. It keeps server mods in <code>mods/</code> and client-only mods in a separate client pack you can export, so friends install exactly the player-side mods they need. It also installs whole Modrinth modpacks and imports a modded server folder, which covers most packs people already play. The <a href="/guides/modded-minecraft-server-with-friends">modded server guide</a> covers the client side.</p>
 <p>Cost is the second case, and it is not only the subscription. A Realm is a fixed box: 10 players and whatever hardware Mojang gives that tier.[1] A spare desktop with 16 GB of RAM can usually run a heavy modpack for a small group without a monthly fee, and you can see the tick health while it runs.</p>
 <p>Control is the third. You get a live console, the actual <code>server.properties</code>, the world folder, and snapshots you can restore into a separate folder rather than over the live world. If a mod update breaks something, you can roll back and read the log. None of that exists on a Realm.</p>
 <p>If your friends also want to host, the app's multi-host groups are the point: one PC hosts at a time, the app tracks ownership so two copies cannot run at once, and a handoff sends the latest verified world copy to the next host. <a href="/guides/host-minecraft-server-with-friends">Hosting with friends</a> walks through it.</p>
 
 <h2 id="what-you-give-up">What you give up without Realms</h2>
-<p>You give up always-on hosting unless you plan for it. With Seed Hosting, the hosting PC must be awake and online while people play, and between sessions the group's world sits on the group's home PC, which has to be reachable for the next handoff. A PC that stays on, running <a href="/guides/keep-minecraft-server-online">Keep this group online</a>, fixes both: it holds the world and one group address, and in Address + server mode it runs the server when nobody else is hosting. That is an extra machine and an extra setup step. The paid <a href="/premium">Cloud Sync</a> add-on stores the group's world and address on our server instead, but somebody's PC still runs Minecraft while you play.</p>
+<p>You give up always-on hosting unless you plan for it. With SeedHost, the hosting PC must be awake and online while people play, and between sessions the group's world sits on the group's home PC, which has to be reachable for the next handoff. A PC that stays on, running <a href="/guides/keep-minecraft-server-online">Keep this group online</a>, fixes both: it holds the world and one group address, and in Address + server mode it runs the server when nobody else is hosting. That is an extra machine and an extra setup step. The paid <a href="/premium">Cloud Sync</a> add-on stores the group's world and address on our server instead, but somebody's PC still runs Minecraft while you play.</p>
 <p>You also take on maintenance. The app is free and open-source, for Windows and Linux x64 only, with no macOS build, and builds are unsigned. The app backs up for you, but on your own disk, so a second copy elsewhere is up to you. You are the person who notices when a mod update goes wrong.</p>
-<p>Finally, Seed Hosting's Minecraft servers are Java Edition. Bedrock players can join through Geyser and Floodgate, but only on Paper, Purpur, Fabric and NeoForge; the switch is disabled on Vanilla, Forge and Quilt. A Bedrock Realm world will not open in a Java server, so a Bedrock family switching over starts a new world.</p>
+<p>Finally, SeedHost's Minecraft servers are Java Edition. Bedrock players can join through Geyser and Floodgate, but only on Paper, Purpur, Fabric and NeoForge; the switch is disabled on Vanilla, Forge and Quilt. A Bedrock Realm world will not open in a Java server, so a Bedrock family switching over starts a new world.</p>
 
 <h2 id="moving-a-realm">Moving a Realm world to your own server</h2>
-<p>Java Realms lets you download the world, and after a subscription lapses you keep 18 months to do it.[1] Download it while the subscription is active if you can, then unzip it and import the folder into Seed Hosting. Start it on the same Minecraft version the Realm was running, or the world may be upgraded in ways you cannot undo. If the Realm used data packs, copy them into the new world's <code>datapacks</code> folder before the first start.</p>
-<p>On Bedrock, the Realm Hub lets you download any save, and Realms Pro adds manual saves you can restore later.[2] That world stays a Bedrock world. Seed Hosting runs Java, so it is not a destination for it unless you convert it with a third-party tool, which we would not recommend doing without a backup.</p>
+<p>Java Realms lets you download the world, and after a subscription lapses you keep 18 months to do it.[1] Download it while the subscription is active if you can, then unzip it and import the folder into SeedHost. Start it on the same Minecraft version the Realm was running, or the world may be upgraded in ways you cannot undo. If the Realm used data packs, copy them into the new world's <code>datapacks</code> folder before the first start.</p>
+<p>On Bedrock, the Realm Hub lets you download any save, and Realms Pro adds manual saves you can restore later.[2] That world stays a Bedrock world. SeedHost runs Java, so it is not a destination for it unless you convert it with a third-party tool, which we would not recommend doing without a backup.</p>
 
 <aside class="verdict">
 <p><strong>Buy Realms if</strong> your group is on consoles or phones, you want the world online around the clock, and vanilla survival is all you need.</p>
-<p><strong>Use Seed Hosting if</strong> you want mods, you already have a PC that can stay on while you play, and you would rather own the world files than rent a slot. It is free to try, and <a href="/download">the download page</a> has the Windows and Linux builds.</p>
+<p><strong>Use SeedHost if</strong> you want mods, you already have a PC that can stay on while you play, and you would rather own the world files than rent a slot. It is free to try, and <a href="/download">the download page</a> has the Windows and Linux builds.</p>
 </aside>
 
 <h2 id="faq">FAQ</h2>
-<details><summary>Is there a free Minecraft Realms alternative?</summary><p>Yes. Aternos is a free hosted service, and Seed Hosting is a free app that runs the server on your own PC. Both have limits: Aternos queues you at busy times and stops a server when the last player leaves, and Seed Hosting needs a computer that stays on while people play.[7][8]</p></details>
+<details><summary>Is there a free Minecraft Realms alternative?</summary><p>Yes. Aternos is a free hosted service, and SeedHost is a free app that runs the server on your own PC. Both have limits: Aternos queues you at busy times and stops a server when the last player leaves, and SeedHost needs a computer that stays on while people play.[7][8]</p></details>
 <details><summary>Can you play Minecraft without Realms?</summary><p>Yes, and most people do. You can open a world to LAN on the same network, use a tunnel or a mod for friends further away, run your own server, or rent from a host. Realms is one option among several, not a requirement for multiplayer.</p></details>
 <details><summary>Do Minecraft Realms support mods?</summary><p>Java Realms run vanilla Minecraft with data pack support, so Forge, Fabric and NeoForge modpacks will not load. Bedrock Realms accept Marketplace packs and your own uploaded packs. For mods, you need your own server or a host that allows them.</p></details>
 <details><summary>How many players can join a Realm?</summary><p>Java Realms allow 10 players at once, with up to 10,000 invited. Bedrock Realms allow 2 on Core, 10 on Plus and up to 50 on Pro, and the people you invite never pay.[1]</p></details>

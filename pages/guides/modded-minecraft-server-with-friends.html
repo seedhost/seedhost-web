@@ -15,7 +15,7 @@ related: /guides/fabric-server-setup, /guides/take-turns-hosting-minecraft-serve
 <li>Server mods go in <code>mods/</code>. Client mods go on each player's launcher.</li>
 <li>Everyone needs the same Minecraft version and the same client mods.</li>
 <li>Send a client pack, or send the pack file you started from.</li>
-<li>Seed Hosting creates a Fabric, Forge or NeoForge server or installs a whole Modrinth modpack, and exports the client pack.</li>
+<li>SeedHost creates a Fabric, Forge or NeoForge server or installs a whole Modrinth modpack, and exports the client pack.</li>
 </ul>
 </aside>
 
@@ -52,17 +52,17 @@ related: /guides/fabric-server-setup, /guides/take-turns-hosting-minecraft-serve
 <p>Client performance is a separate problem. Sodium raises frames per second on the player's machine and does nothing for the server's ticks. If your friends stutter while the server's tick health looks fine, the bottleneck is on their end.</p>
 <p>A common split for a Fabric server: Lithium and Fabric API on the server, Sodium and Iris in the client pack. That gives the server cleaner ticks and the players a smoother picture.</p>
 
-<figure><img src="@@app1.webp@@" alt="Seed Hosting Mods tab showing Lithium and Fabric API in server mods, and Sodium and Iris Shaders in the client pack" width="1180" height="800"><figcaption>Server mods on one side, client pack on the other. Export client pack hands players only the player-side files. (Sample world.)</figcaption></figure>
+<figure><img src="@@app1.webp@@" alt="SeedHost Mods tab showing Lithium and Fabric API in server mods, and Sodium and Iris Shaders in the client pack" width="1180" height="800"><figcaption>Server mods on one side, client pack on the other. Export client pack hands players only the player-side files. (Sample world.)</figcaption></figure>
 
 <h2 id="import-a-modpack">Importing a modpack instead of building one</h2>
 <p>Assembling a pack mod by mod is fine for five mods and miserable for two hundred. If someone already built the pack you want, import it.</p>
-<p>Modrinth modpacks come as <code>.mrpack</code> files. In Seed Hosting, choose <strong>Install a modpack</strong> in the setup guide and search Modrinth, or open a <code>.mrpack</code> file you already have. The app sets up the loader, Java and the server's mods. If you already run a modded server somewhere else, import its folder or a <code>.zip</code> of it. Your original download or folder is left exactly as it was.</p>
+<p>Modrinth modpacks come as <code>.mrpack</code> files. In SeedHost, choose <strong>Install a modpack</strong> in the setup guide and search Modrinth, or open a <code>.mrpack</code> file you already have. The app sets up the loader, Java and the server's mods. If you already run a modded server somewhere else, import its folder or a <code>.zip</code> of it. Your original download or folder is left exactly as it was.</p>
 <p>Importing a pack doesn't mean everyone else needs the same import. Players still install the pack in their own launcher, and the server still has to be on the same version.</p>
 <p>If two of you take turns hosting the world, everyone who hosts needs the same server mods as well as the same world. <a href="/guides/take-turns-hosting-minecraft-server">Taking turns hosting a Minecraft server</a> covers how the world moves between PCs without the mods getting out of step.</p>
 
-<h2 id="setup-in-seedhost">Setting it up in Seed Hosting</h2>
+<h2 id="setup-in-seedhost">Setting it up in SeedHost</h2>
 <ol class="steps">
-<li><a href="/download">Download Seed Hosting</a> for Windows x64 or Linux x64 and run it. You don't need Java up front: the setup guide downloads Mojang's official runtime if you don't have a compatible one.</li>
+<li><a href="/download">Download SeedHost</a> for Windows x64 or Linux x64 and run it. You don't need Java up front: the setup guide downloads Mojang's official runtime if you don't have a compatible one.</li>
 <li>In the setup guide, create a <strong>Fabric</strong>, <strong>Forge</strong> or <strong>NeoForge</strong> server, whichever your mods are built for, and pick the Minecraft version your mods support. (To set up Fabric by hand instead, see <a href="/guides/fabric-server-setup">setting up a Fabric server</a>.)</li>
 <li>Open <strong>Mods</strong> and browse Modrinth. Search, install, and let the dependency step pull in what each mod needs. Fabric API is the usual one.</li>
 <li>Check where files landed. Server mods go to <code>mods/</code>, client-only mods to a separate client pack, and both-sides mods to both.</li>
@@ -82,7 +82,7 @@ related: /guides/fabric-server-setup, /guides/take-turns-hosting-minecraft-serve
 </ul>
 
 <h2 id="limits">Honest limits</h2>
-<p>Seed Hosting builds are unsigned, and modpacks vary. <a href="/guides/minecraft-server-backups">Back up the world</a> before you drop a two-hundred-mod pack on it.</p>
+<p>SeedHost builds are unsigned, and modpacks vary. <a href="/guides/minecraft-server-backups">Back up the world</a> before you drop a two-hundred-mod pack on it.</p>
 <p>The setup guide creates Fabric, Forge and NeoForge servers for mods, and Paper and Purpur for plugins. Quilt servers come from importing an existing folder. Mod browsing detects the loader on a best-effort basis, and mod jars you import from elsewhere aren't classified for you, so you place those yourself.</p>
 <p>Windows and Linux x64 only, with no macOS build yet. Mods can run arbitrary code, so only install jars you trust.</p>
 
@@ -93,7 +93,7 @@ related: /guides/fabric-server-setup, /guides/take-turns-hosting-minecraft-serve
 
 <details><summary>What is a server-side mod?</summary><p>A mod that runs in the server process and changes server behavior, like tick optimization or chunk pre-generation. Players don't install it and usually can't tell it's there.</p></details>
 
-<details><summary>How much RAM does a modded Minecraft server need?</summary><p>More than vanilla, and it depends on the pack. A light Fabric setup runs in a few gigabytes, while a large pack wants several times that. Seed Hosting's Performance tab shows memory use and tick health, and Optimize server sizes the JVM flags to the RAM on your PC.</p></details>
+<details><summary>How much RAM does a modded Minecraft server need?</summary><p>More than vanilla, and it depends on the pack. A light Fabric setup runs in a few gigabytes, while a large pack wants several times that. SeedHost's Performance tab shows memory use and tick health, and Optimize server sizes the JVM flags to the RAM on your PC.</p></details>
 
 <details><summary>How do I give my friends the client mods?</summary><p>Export the client pack from the Mods tab and send the file. It contains the player-side mods for your loader and version, and nothing that only belongs on the server.</p></details>
 

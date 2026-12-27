@@ -1,6 +1,6 @@
 <!--meta
 title: e4mc and Essential Alternatives: When You Need a Server
-description: e4mc and Essential share a world while your game is open. Seed Hosting runs a separate Java server with backups and handoffs. Compare all three here.
+description: e4mc and Essential share a world while your game is open. SeedHost runs a separate Java server with backups and handoffs. Compare all three here.
 h1: e4mc and Essential alternatives: LAN sharing vs a real server
 lede: e4mc and Essential are the fastest way to play a world with friends, because the world lives in your game and there is no server to set up. A dedicated server is slower to start and better to live in.
 kind: compare
@@ -9,7 +9,7 @@ primary: e4mc alternative
 related: /download, /guides/play-minecraft-lan-over-internet, /guides/take-turns-hosting-minecraft-server, /guides/modded-minecraft-server-with-friends
 -->
 <p>e4mc and Essential solve the same problem in different ways. Both let friends join a world that is running inside your Minecraft client, without port forwarding and without renting anything. For a Tuesday evening session, that is often all you need.</p>
-<p>Seed Hosting solves the next problem: a world that outlives the session, with backups, a console, and friends who can host it on their own PCs. This page explains what each tool actually does, when the mods are the better call, and when a real server earns the extra setup.</p>
+<p>SeedHost solves the next problem: a world that outlives the session, with backups, a console, and friends who can host it on their own PCs. This page explains what each tool actually does, when the mods are the better call, and when a real server earns the extra setup.</p>
 
 <aside class="quick">
 <p><strong>Short answer</strong></p>
@@ -17,7 +17,7 @@ related: /download, /guides/play-minecraft-lan-over-internet, /guides/take-turns
 <li>e4mc is a small mod that gives your Open to LAN world a public address. Only the host installs it, and vanilla clients can join.[1]</li>
 <li>Essential hosts a world through its own friends list, with up to 8 players at once. Everyone joining needs Essential, and the host must stay online.[5][7]</li>
 <li>Both end when the host closes the game. Neither is a server that keeps running after everyone logs off.</li>
-<li>Seed Hosting runs a separate Java server on a PC, with Modrinth mods, snapshots and handoffs between hosts.</li>
+<li>SeedHost runs a separate Java server on a PC, with Modrinth mods, snapshots and handoffs between hosts.</li>
 </ul>
 </aside>
 
@@ -36,10 +36,10 @@ related: /download, /guides/play-minecraft-lan-over-internet, /guides/take-turns
 <p>Essential is the better pick when the group already uses it. The friends list, chat, voice chat and cosmetics are in the same place as the hosting button, and the host panel gives you member management, game rules and resource packs without leaving the game.[7][9] If your friends are already on Essential, hosting a world there is genuinely a few clicks.</p>
 <p>Both are also kinder to a group where one person always hosts and nobody else wants to. There is no second machine to keep running, no address to renew, and no server bill. The world is a save file on the host's PC, which is exactly where a single-player world already lives.</p>
 
-<h2 id="how-they-compare">How e4mc, Essential and Seed Hosting compare</h2>
+<h2 id="how-they-compare">How e4mc, Essential and SeedHost compare</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th> </th><th>e4mc</th><th>Essential</th><th>Seed Hosting</th></tr></thead>
+<thead><tr><th> </th><th>e4mc</th><th>Essential</th><th>SeedHost</th></tr></thead>
 <tbody>
 <tr><td>What it is</td><td>A mod that tunnels your LAN world</td><td>A mod with world hosting and social features</td><td>A desktop app that runs a Java server</td></tr>
 <tr><td>Who installs something</td><td class="yes">Host only</td><td class="meh">Everyone who joins</td><td class="yes">Host only; players just need the address and mods</td></tr>
@@ -60,32 +60,32 @@ related: /download, /guides/play-minecraft-lan-over-internet, /guides/take-turns
 
 <h2 id="where-seedhost-wins">When a real server fits better</h2>
 <p>A dedicated server changes what the world is. It is not a save inside somebody's game session, so the host can log off and the server keeps running while players stay. You get a console for commands and gamerules, scheduled restarts with countdown warnings, and a performance tab that shows tick health instead of guessing why the world stutters.</p>
-<p>Mods are the other reason. Seed Hosting browses Modrinth inside the app, installs mods with their dependencies, verifies downloads with SHA-512 and flags conflicts. Server mods go in <code>mods/</code>, client-only mods go into a separate client pack you export and send to friends, so nobody has to match a mods folder by hand. That is a different level of bookkeeping from "everyone install the same list".</p>
-<p>Backups are built in. Seed Hosting saves one every 2 hours while Minecraft runs and each time the server stops, and restores into a separate folder. You can pin one before a risky mod update, choose how many to keep, and copy a backup to another drive. On a LAN-style session, the only backup is whatever you remember to copy.</p>
-<p>And then there is the handoff. If two or three friends all want to host, a Seed Hosting group lets them: one PC hosts at a time, the app records who owns the session, and stopping sends the latest verified world copy back to the group so the next person can start it. Readers who want that flow in detail should read <a href="/guides/take-turns-hosting-minecraft-server">take turns hosting a Minecraft server</a>.</p>
+<p>Mods are the other reason. SeedHost browses Modrinth inside the app, installs mods with their dependencies, verifies downloads with SHA-512 and flags conflicts. Server mods go in <code>mods/</code>, client-only mods go into a separate client pack you export and send to friends, so nobody has to match a mods folder by hand. That is a different level of bookkeeping from "everyone install the same list".</p>
+<p>Backups are built in. SeedHost saves one every 2 hours while Minecraft runs and each time the server stops, and restores into a separate folder. You can pin one before a risky mod update, choose how many to keep, and copy a backup to another drive. On a LAN-style session, the only backup is whatever you remember to copy.</p>
+<p>And then there is the handoff. If two or three friends all want to host, a SeedHost group lets them: one PC hosts at a time, the app records who owns the session, and stopping sends the latest verified world copy back to the group so the next person can start it. Readers who want that flow in detail should read <a href="/guides/take-turns-hosting-minecraft-server">take turns hosting a Minecraft server</a>.</p>
 
 <figure>
-<img src="@@shot-console.webp@@" alt="Seed Hosting console tab showing live server log output and a command box" width="1180" height="800">
-<figcaption>The console in Seed Hosting, which a LAN world inside the game does not give you (sample world).</figcaption>
+<img src="@@shot-console.webp@@" alt="SeedHost console tab showing live server log output and a command box" width="1180" height="800">
+<figcaption>The console in SeedHost, which a LAN world inside the game does not give you (sample world).</figcaption>
 </figure>
 
 <h2 id="what-you-give-up">The honest limits</h2>
-<p>Seed Hosting needs a PC that is on while people play. During a session, the hosting PC has to be awake and connected. The server can run with nobody in the game, but not with the PC asleep. Between sessions the group's world sits on the group's home PC, which must be reachable for handoffs; a machine that stays on with Keep this group online removes that dependency and can run the server itself when nobody else is hosting.</p>
+<p>SeedHost needs a PC that is on while people play. During a session, the hosting PC has to be awake and connected. The server can run with nobody in the game, but not with the PC asleep. Between sessions the group's world sits on the group's home PC, which must be reachable for handoffs; a machine that stays on with Keep this group online removes that dependency and can run the server itself when nobody else is hosting.</p>
 <p>It is free, open-source software for Windows and Linux x64, with no macOS build, and the installers are unsigned. e4mc and Essential have years of use behind them and no install step beyond a mod loader. If your only goal is tonight's session and everyone is already in the game, the mods are less work.</p>
-<p>Finally, a Seed Hosting Minecraft server is Java Edition. Bedrock players join through Geyser and Floodgate, which works on Paper, Purpur, Fabric and NeoForge but not Vanilla, Forge or Quilt. A phone-only group is better served by a Bedrock server or Realms than by any of these three.</p>
+<p>Finally, a SeedHost Minecraft server is Java Edition. Bedrock players join through Geyser and Floodgate, which works on Paper, Purpur, Fabric and NeoForge but not Vanilla, Forge or Quilt. A phone-only group is better served by a Bedrock server or Realms than by any of these three.</p>
 
 <aside class="verdict">
 <p><strong>Use e4mc if</strong> you want the least setup possible for a session and your friends should not have to install anything.</p>
 <p><strong>Use Essential if</strong> your group already uses it for friends, chat and cosmetics, and 8 players at a time is enough.</p>
-<p><strong>Use Seed Hosting if</strong> you want a world that keeps running, real mod management, backups, and the option for friends to take over hosting. It is free at <a href="/download">/download</a>, and <a href="/guides/modded-minecraft-server-with-friends">the modded server guide</a> covers the client side.</p>
+<p><strong>Use SeedHost if</strong> you want a world that keeps running, real mod management, backups, and the option for friends to take over hosting. It is free at <a href="/download">/download</a>, and <a href="/guides/modded-minecraft-server-with-friends">the modded server guide</a> covers the client side.</p>
 </aside>
 
 <h2 id="faq">FAQ</h2>
 <details><summary>What is the difference between e4mc and Essential?</summary><p>e4mc is a single-purpose tunnel: it gives your Open to LAN world a public domain, and only the host installs it. Essential is a larger mod that hosts a world through its own friends list, so everyone joining uses Essential, and it also adds chat, voice chat and cosmetics.[1][5]</p></details>
 <details><summary>Do my friends need the mod to join?</summary><p>With e4mc, no. Friends connect to the domain with a normal Minecraft client. With Essential, yes: joining happens through the Social menu or the Friends tab, so each player needs Essential installed and signed in to an official Minecraft account.[1][7][8]</p></details>
-<details><summary>Is there an e4mc alternative that stays online?</summary><p>Not as a mod, because a mod-hosted world runs inside the host's game. To keep a world reachable after the host logs off you need a real server, either on a PC you own or from a host. Seed Hosting is the free, self-hosted option, and it needs a PC that stays on.</p></details>
+<details><summary>Is there an e4mc alternative that stays online?</summary><p>Not as a mod, because a mod-hosted world runs inside the host's game. To keep a world reachable after the host logs off you need a real server, either on a PC you own or from a host. SeedHost is the free, self-hosted option, and it needs a PC that stays on.</p></details>
 <details><summary>Can you play modded Minecraft with friends without a server?</summary><p>Yes. e4mc and Essential both host a modded world from one player's game, as long as everyone has the same mods installed. The catch is that the host has to be in the game, and the world is only up while they are.</p></details>
-<details><summary>Can Bedrock players join an e4mc or Essential world?</summary><p>No. Both are Java Edition mods, and a Java LAN world is not reachable from Bedrock. For crossplay you need a Java server with Geyser and Floodgate, which Seed Hosting can set up on supported server types, or a Bedrock server such as Realms.</p></details>
+<details><summary>Can Bedrock players join an e4mc or Essential world?</summary><p>No. Both are Java Edition mods, and a Java LAN world is not reachable from Bedrock. For crossplay you need a Java server with Geyser and Floodgate, which SeedHost can set up on supported server types, or a Bedrock server such as Realms.</p></details>
 <details><summary>Is Essential's world hosting really free?</summary><p>Yes. Hosting a world is free, and the paid parts are cosmetic items bought with Essential Coins. There is no subscription needed to invite friends to a hosted world.[4][5][6]</p></details>
 
 <ol class="sources">

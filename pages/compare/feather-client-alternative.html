@@ -1,23 +1,23 @@
 <!--meta
 title: Feather Client Server Alternative: Open Source & Shared
-description: Compare Feather Client's built-in Minecraft hosting with Seed Hosting: open-source MIT, any launcher, verified backups and friends taking turns hosting.
+description: Compare Feather Client's built-in Minecraft hosting with SeedHost: open-source MIT, any launcher, verified backups and friends taking turns hosting.
 h1: Feather Client server alternatives: host without locking into one launcher
-lede: Feather Client includes a free built-in server host with proxy IP protection, which is handy if you already play inside Feather. If you want an open-source manager, your normal launcher and shared hosting with friends, Seed Hosting takes a different approach.
+lede: Feather Client includes a free built-in server host with proxy IP protection, which is handy if you already play inside Feather. If you want an open-source manager, your normal launcher and shared hosting with friends, SeedHost takes a different approach.
 kind: compare
 updated: 2026-12-25
 primary: feather client server alternative
 related: /download, /compare/e4mc-essential-alternative, /guides/take-turns-hosting-minecraft-server, /guides/minecraft-server-without-port-forwarding
 -->
 <p>Feather Client (part of the InPvP/Dawn ecosystem) bundles a free local Minecraft server host directly inside its desktop launcher, complete with a built-in proxy to hide the host's IP address and tight integration with Feather's client features.<sup>[1]</sup> For players who already live in Feather Client and only ever want one person to host, that integration is convenient.</p>
-<p>The catch is coupling your world to a proprietary game launcher on a single person's PC. If that host is away, nobody can start the server; if you prefer Prism Launcher, Modrinth App or the official Minecraft Launcher, running a second custom client just to host feels heavy. This page compares Feather's self-hosting feature with Seed Hosting, a dedicated open-source server manager built for groups who want to share one world across their own computers.</p>
+<p>The catch is coupling your world to a proprietary game launcher on a single person's PC. If that host is away, nobody can start the server; if you prefer Prism Launcher, Modrinth App or the official Minecraft Launcher, running a second custom client just to host feels heavy. This page compares Feather's self-hosting feature with SeedHost, a dedicated open-source server manager built for groups who want to share one world across their own computers.</p>
 
 <aside class="quick">
 <p><strong>Short answer</strong></p>
 <ul>
 <li>Feather Client bundles free local hosting, proxy routing and in-game HUD/voice extras inside a closed-source Minecraft launcher.<sup>[1][2]</sup></li>
-<li>Seed Hosting is a standalone, MIT-licensed desktop server manager for Windows and Linux x64 that works with any Minecraft launcher.</li>
-<li>With Feather, the world lives on one host's machine. With Seed Hosting, friends in a Multi-host group can take turns hosting the same verified world.</li>
-<li>Seed Hosting also adds content-addressed SHA-256 backups, one-click hardware optimization with Undo, and optional always-on device support.</li>
+<li>SeedHost is a standalone, MIT-licensed desktop server manager for Windows and Linux x64 that works with any Minecraft launcher.</li>
+<li>With Feather, the world lives on one host's machine. With SeedHost, friends in a Multi-host group can take turns hosting the same verified world.</li>
+<li>SeedHost also adds content-addressed SHA-256 backups, one-click hardware optimization with Undo, and optional always-on device support.</li>
 </ul>
 </aside>
 
@@ -29,10 +29,10 @@ related: /download, /compare/e4mc-essential-alternative, /guides/take-turns-host
 <p>Feather makes sense if your entire friend group already uses Feather Client every day and actively wants Feather's client-side overlays, proximity voice chat and launcher ecosystem.<sup>[1]</sup> You already have it installed, and spinning up a quick session takes only a few clicks.</p>
 <p>It is also fine when one person is always the dedicated host and nobody else ever needs to start the world, restore a snapshot or manage server schedules independently.</p>
 
-<h2 id="comparison">How Feather Client hosting and Seed Hosting compare</h2>
+<h2 id="comparison">How Feather Client hosting and SeedHost compare</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Feature</th><th>Feather Client Hosting</th><th>Seed Hosting</th></tr></thead>
+<thead><tr><th>Feature</th><th>Feather Client Hosting</th><th>SeedHost</th></tr></thead>
 <tbody>
 <tr><th>License &amp; code</th><td class="no">Closed source (InPvP / Dawn ecosystem)<sup>[1]</sup></td><td class="yes">Open source (MIT) on GitHub</td></tr>
 <tr><th>Minecraft launcher required</th><td class="no">Host runs inside Feather Client<sup>[1]</sup></td><td class="yes">Works with any launcher (Official, Prism, Modrinth)</td></tr>
@@ -47,32 +47,32 @@ related: /download, /compare/e4mc-essential-alternative, /guides/take-turns-host
 </table>
 </div>
 
-<h2 id="where-seedhost-fits">Where Seed Hosting fits better</h2>
-<p>Seed Hosting separates running the server from playing the game. Everyone keeps whatever Minecraft launcher they already like (official launcher, Prism Launcher, Modrinth App or MultiMC), and players who only join to play never install Seed Hosting at all.</p>
-<p>When your host has to log off early, Seed Hosting's Multi-host group lets another friend take over without zipping files over Discord or risking two diverged copies of the world. Only one PC holds hosting ownership at a time; stopping sends the latest SHA-256 verified snapshot back to the group, and the next host presses Start. See <a href="/guides/take-turns-hosting-minecraft-server">how taking turns hosting works</a> for the exact handoff flow.</p>
-<p>Seed Hosting also treats your server like real infrastructure rather than a launcher side feature: incremental backups that restore into a separate folder instead of overwriting your live world, a live console shared with group members, scheduled restarts with countdown warnings, and one-click optimization backed by the same formulas in our <a href="/tools/minecraft-ram-calculator">RAM calculator</a> and <a href="/tools/jvm-flags-generator">JVM flags generator</a>.</p>
+<h2 id="where-seedhost-fits">Where SeedHost fits better</h2>
+<p>SeedHost separates running the server from playing the game. Everyone keeps whatever Minecraft launcher they already like (official launcher, Prism Launcher, Modrinth App or MultiMC), and players who only join to play never install SeedHost at all.</p>
+<p>When your host has to log off early, SeedHost's Multi-host group lets another friend take over without zipping files over Discord or risking two diverged copies of the world. Only one PC holds hosting ownership at a time; stopping sends the latest SHA-256 verified snapshot back to the group, and the next host presses Start. See <a href="/guides/take-turns-hosting-minecraft-server">how taking turns hosting works</a> for the exact handoff flow.</p>
+<p>SeedHost also treats your server like real infrastructure rather than a launcher side feature: incremental backups that restore into a separate folder instead of overwriting your live world, a live console shared with group members, scheduled restarts with countdown warnings, and one-click optimization backed by the same formulas in our <a href="/tools/minecraft-ram-calculator">RAM calculator</a> and <a href="/tools/jvm-flags-generator">JVM flags generator</a>.</p>
 
-<h2 id="switching-from-feather">Moving a Feather self-hosted world to Seed Hosting</h2>
+<h2 id="switching-from-feather">Moving a Feather self-hosted world to SeedHost</h2>
 <ol class="steps">
 <li><strong>Stop the server and locate its folder.</strong> Make sure the Feather server is fully stopped, then copy the server folder (containing <code>world</code>, <code>server.properties</code>, <code>mods</code> or <code>plugins</code>) to a safe backup spot.</li>
-<li><strong>Import into Seed Hosting.</strong> <a href="/download">Download Seed Hosting</a>, open the Setup guide and choose <strong>Import</strong>. Select your copied server folder or ZIP. Seed Hosting detects Paper, Purpur, Fabric, Quilt, Forge or NeoForge automatically and leaves your original folder untouched.</li>
+<li><strong>Import into SeedHost.</strong> <a href="/download">Download SeedHost</a>, open the Setup guide and choose <strong>Import</strong>. Select your copied server folder or ZIP. SeedHost detects Paper, Purpur, Fabric, Quilt, Forge or NeoForge automatically and leaves your original folder untouched.</li>
 <li><strong>Add your public address and group.</strong> Enable a free playit.gg address in one click (no port forwarding), then create a Multi-host group if you want friends to take turns hosting.</li>
 </ol>
 <p>If you are also comparing LAN-tunnel mods like e4mc or Essential Mod, see our dedicated <a href="/compare/e4mc-essential-alternative">e4mc and Essential Mod comparison</a>.</p>
 
 <aside class="verdict">
-<p><strong>Stay on Feather Client</strong> if everyone in your group already plays on Feather and you only need one person to host quick sessions with Feather's HUD and voice tools. <strong>Switch to Seed Hosting</strong> if you want an open-source standalone server manager, any launcher, real snapshot backups and friends who can take over hosting when you go offline.</p>
+<p><strong>Stay on Feather Client</strong> if everyone in your group already plays on Feather and you only need one person to host quick sessions with Feather's HUD and voice tools. <strong>Switch to SeedHost</strong> if you want an open-source standalone server manager, any launcher, real snapshot backups and friends who can take over hosting when you go offline.</p>
 </aside>
 
 <h2 id="faq">Frequently asked questions</h2>
-<details><summary>Can friends using Feather Client join a Seed Hosting server?</summary><p>Yes. Seed Hosting runs a standard Minecraft Java Edition server, so friends can join from Feather Client, Lunar, Prism Launcher, Modrinth App or the official Minecraft Launcher using your server address.</p></details>
-<details><summary>Does Seed Hosting hide my home IP address like Feather's proxy?</summary><p>Yes, when you turn on the optional playit.gg integration. Players connect to a playit.gg address (such as a <code>.joinmc.link</code> hostname) rather than your direct home IP, with no port forwarding required.</p></details>
-<details><summary>Why does Seed Hosting not require everyone to install a special game client?</summary><p>Seed Hosting manages the server process rather than modifying the Minecraft client. That keeps your server independent of any commercial launcher and lets players keep their own client setup.</p></details>
-<details><summary>Can I run Seed Hosting on a Linux mini PC or spare laptop?</summary><p>Yes. Seed Hosting ships native portable builds for both Windows x64 and Linux x64, and its <strong>Keep this group online</strong> switch turns a spare PC into an always-on address keeper or fallback host.</p></details>
+<details><summary>Can friends using Feather Client join a SeedHost server?</summary><p>Yes. SeedHost runs a standard Minecraft Java Edition server, so friends can join from Feather Client, Lunar, Prism Launcher, Modrinth App or the official Minecraft Launcher using your server address.</p></details>
+<details><summary>Does SeedHost hide my home IP address like Feather's proxy?</summary><p>Yes, when you turn on the optional playit.gg integration. Players connect to a playit.gg address (such as a <code>.joinmc.link</code> hostname) rather than your direct home IP, with no port forwarding required.</p></details>
+<details><summary>Why does SeedHost not require everyone to install a special game client?</summary><p>SeedHost manages the server process rather than modifying the Minecraft client. That keeps your server independent of any commercial launcher and lets players keep their own client setup.</p></details>
+<details><summary>Can I run SeedHost on a Linux mini PC or spare laptop?</summary><p>Yes. SeedHost ships native portable builds for both Windows x64 and Linux x64, and its <strong>Keep this group online</strong> switch turns a spare PC into an always-on address keeper or fallback host.</p></details>
 
 <h2 id="sources">Sources</h2>
 <ol class="sources">
 <li>Feather Client / Dawn official site (self-hosted servers, proxy IP protection, launcher ecosystem): <a href="https://feathermc.com/">feathermc.com</a> (checked Dec 2026).</li>
 <li>Feather Server API documentation (plugin integration, HUD and custom UI API): <a href="https://feathermc.com/">feathermc.com</a> (checked Dec 2026).</li>
-<li>Seed Hosting public address and hosting group documentation: <a href="/guides/minecraft-server-without-port-forwarding">Minecraft server without port forwarding</a> and <a href="/features">Seed Hosting features</a>.</li>
+<li>SeedHost public address and hosting group documentation: <a href="/guides/minecraft-server-without-port-forwarding">Minecraft server without port forwarding</a> and <a href="/features">SeedHost features</a>.</li>
 </ol>

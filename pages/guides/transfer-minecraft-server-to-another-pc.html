@@ -67,20 +67,20 @@ related: /guides/take-turns-hosting-minecraft-server, /guides/minecraft-server-b
 <p>To turn a single-player world into a server world, copy its folder into the server folder and set <code>level-name</code> in <code>server.properties</code> to that folder's name, or rename the folder to <code>world</code>.</p>
 <p>The catch with sending copies is that you now have two worlds. If you both keep playing, they drift apart and there is no clean way to merge them. That's fine for a one-time gift. It doesn't work for a world you share week after week, which is the problem <a href="/guides/take-turns-hosting-minecraft-server">taking turns hosting</a> is about.</p>
 
-<h2 id="with-seedhost">Moving a server into Seed Hosting</h2>
-<p>Seed Hosting is a free, open source desktop app for running a Minecraft Java server on your own PC. On the new PC it can import the server you already have.</p>
+<h2 id="with-seedhost">Moving a server into SeedHost</h2>
+<p>SeedHost is a free, open source desktop app for running a Minecraft Java server on your own PC. On the new PC it can import the server you already have.</p>
 <ol class="steps">
-<li>Install Seed Hosting from <a href="/download">the download page</a> (Windows x64 or Linux x64).</li>
+<li>Install SeedHost from <a href="/download">the download page</a> (Windows x64 or Linux x64).</li>
 <li>Stop the original server, then press <strong>Import</strong>. Pick the server's <code>.zip</code>, or any file inside the server folder, and the app finds the server's root folder itself. A <code>.mrpack</code> modpack also works.</li>
-<li>Seed Hosting copies the server into its own managed folder. Your original folder is never modified, so it stays as your fallback.</li>
+<li>SeedHost copies the server into its own managed folder. Your original folder is never modified, so it stays as your fallback.</li>
 <li>Check the detected setup. Paper, Purpur, Fabric, Quilt, Forge and NeoForge layouts are recognized on a best-effort basis. Servers started by a custom script or with several candidate jars need <strong>Advanced launch settings</strong>.</li>
 <li>Press Start and give friends the new address. Signing in with playit.gg once gives the world a public address without port forwarding.</li>
 </ol>
-<figure><img src="@@shot-sending.webp@@" alt="Seed Hosting showing Sending the world to the group after the host presses Stop" width="1180" height="800"><figcaption>In a hosting group, Stop sends the latest world back to the group so the next friend can start it (sample world).</figcaption></figure>
-<p>If the move is part of an ongoing arrangement, where your friend hosts this week and you host next week, put the world in a <strong>Multi-host group</strong> instead of copying folders. Only one PC can host at a time. When the host presses Stop, the world is sent back to the group, and the next friend presses Start and gets the latest copy, checked against SHA-256 hashes. Players who only play don't need Seed Hosting at all.</p>
+<figure><img src="@@shot-sending.webp@@" alt="SeedHost showing Sending the world to the group after the host presses Stop" width="1180" height="800"><figcaption>In a hosting group, Stop sends the latest world back to the group so the next friend can start it (sample world).</figcaption></figure>
+<p>If the move is part of an ongoing arrangement, where your friend hosts this week and you host next week, put the world in a <strong>Multi-host group</strong> instead of copying folders. Only one PC can host at a time. When the host presses Stop, the world is sent back to the group, and the next friend presses Start and gets the latest copy, checked against SHA-256 hashes. Players who only play don't need SeedHost at all.</p>
 
 <h2 id="limits">Honest limits</h2>
-<p>For Minecraft, Seed Hosting runs Java Edition servers only, and its builds are unsigned, so keep an independent backup of any world you care about, and test the import with a copy first. Server type detection is best effort, and it can't prove every modpack runs. Imported mod jars aren't classified for the client pack automatically.</p>
+<p>For Minecraft, SeedHost runs Java Edition servers only, and its builds are unsigned, so keep an independent backup of any world you care about, and test the import with a copy first. Server type detection is best effort, and it can't prove every modpack runs. Imported mod jars aren't classified for the client pack automatically.</p>
 <p>In a hosting group, the world is stored on the group's home PC between sessions, by default the owner's. That PC has to be reachable for a handoff, unless a PC that stays on runs <strong>Keep this group online</strong> or the group is kept in SeedHost Cloud (part of the paid <a href="/premium">Cloud Sync</a> add-on). There's no macOS build yet.</p>
 
 <h2 id="faq">FAQ</h2>

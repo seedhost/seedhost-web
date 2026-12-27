@@ -10,13 +10,13 @@ related: /guides/host-minecraft-server-with-friends, /guides/playit-gg-minecraft
 -->
 <p>Port forwarding is the part of self-hosting that makes people give up and rent a server instead. You need the router password, you need to find the right screen, and often the ISP has put you behind something you cannot forward through at all.</p>
 
-<p>None of that is required to play with friends. A tunnel gives your PC a public address through a connection you open outward, and Seed Hosting sets one up in a single sign-in.</p>
+<p>None of that is required to play with friends. A tunnel gives your PC a public address through a connection you open outward, and SeedHost sets one up in a single sign-in.</p>
 
 <aside class="quick">
 <p>Ways to skip port forwarding, simplest player side first:</p>
 <ul>
 <li>A tunnel service such as playit.gg. Players only need the address.</li>
-<li>An app that runs the tunnel for you, which is what Seed Hosting does with playit.gg.</li>
+<li>An app that runs the tunnel for you, which is what SeedHost does with playit.gg.</li>
 <li>A mesh VPN such as Tailscale or ZeroTier, if every player will install it.</li>
 <li>A LAN mod such as e4mc or Essential, if you are fine hosting from inside the game.</li>
 <li>A rented server, where the port forwarding was never your problem.</li>
@@ -54,7 +54,7 @@ related: /guides/host-minecraft-server-with-friends, /guides/playit-gg-minecraft
 
 <p>Each one trades a different annoyance. Tunnels keep the player side empty, which is why they win for friend groups. VPNs keep traffic private but every player has to install software, sign in, and remember to connect before launching Minecraft. That last step is where most "it says can't connect" evenings die.</p>
 
-<p>LAN mods are good for a quick session in a single-player world. The catch is that the world only exists while you are in it, both sides need matching mods, and a crash takes the server with it. If you are comparing that route, <a href="/compare/e4mc-essential-alternative">e4mc and Essential compared with Seed Hosting</a> covers where each one fits.</p>
+<p>LAN mods are good for a quick session in a single-player world. The catch is that the world only exists while you are in it, both sides need matching mods, and a crash takes the server with it. If you are comparing that route, <a href="/compare/e4mc-essential-alternative">e4mc and Essential compared with SeedHost</a> covers where each one fits.</p>
 
 <h2 id="how-a-tunnel-works">How a tunnel actually works</h2>
 
@@ -64,13 +64,13 @@ related: /guides/host-minecraft-server-with-friends, /guides/playit-gg-minecraft
 
 <p>The trade is that the address belongs to the tunnel service, and the service has to be up. Free tunnels are usually rate limited and come with no uptime promise. That is fine for a group of friends and not fine for a public community server.</p>
 
-<h2 id="seedhost-setup">Setting it up with Seed Hosting</h2>
+<h2 id="seedhost-setup">Setting it up with SeedHost</h2>
 
-<p>Seed Hosting uses playit.gg, a tunnel service built for game servers (to set it up by hand or fix a tunnel that won't connect, see <a href="/guides/playit-gg-minecraft-server">the playit.gg guide</a>). The app downloads playit's official agent into its own folder, checks it against a pinned version and SHA-256 hash, and runs it. Nothing is installed system-wide, no admin rights are needed, and your router, firewall and startup entries stay exactly as they were.</p>
+<p>SeedHost uses playit.gg, a tunnel service built for game servers (to set it up by hand or fix a tunnel that won't connect, see <a href="/guides/playit-gg-minecraft-server">the playit.gg guide</a>). The app downloads playit's official agent into its own folder, checks it against a pinned version and SHA-256 hash, and runs it. Nothing is installed system-wide, no admin rights are needed, and your router, firewall and startup entries stay exactly as they were.</p>
 
 <ol class="steps">
 <li>
-<p>Install Seed Hosting from <a href="/download">seedhost.org/download</a>. Windows gets a portable ZIP with <code>SeedHost.exe</code>; Linux gets a <code>.tar.gz</code> with <code>./seedhost-launch.sh</code>. The builds are unsigned, so SmartScreen may ask you to confirm.</p>
+<p>Install SeedHost from <a href="/download">seedhost.org/download</a>. Windows gets a portable ZIP with <code>SeedHost.exe</code>; Linux gets a <code>.tar.gz</code> with <code>./seedhost-launch.sh</code>. The builds are unsigned, so SmartScreen may ask you to confirm.</p>
 </li>
 <li>
 <p>Create a world in the setup guide, or import a server you already have. Vanilla is fine for a plain survival world. Pick Paper for plugins, or Fabric, Forge or NeoForge for mods. The guide handles Java for you.</p>
@@ -79,28 +79,28 @@ related: /guides/host-minecraft-server-with-friends, /guides/playit-gg-minecraft
 <p>In the Public address step, press Sign in with playit.gg. A sign-in window opens inside the app. Sign in or create a free playit.gg account, then press Approve. You do this once per PC. Every world after that gets its own address without another sign-in.</p>
 </li>
 <li>
-<p>Copy the address. It looks like <code>name.tun.ply.gg</code> or similar. Seed Hosting checks that Minecraft actually answers through it before calling it ready, so you are not guessing whether the tunnel works.</p>
+<p>Copy the address. It looks like <code>name.tun.ply.gg</code> or similar. SeedHost checks that Minecraft actually answers through it before calling it ready, so you are not guessing whether the tunnel works.</p>
 </li>
 <li>
 <p>Start the server, then send the address. Friends use Multiplayer, Add Server, paste, Join.</p>
 </li>
 </ol>
 
-<figure><img src="@@shot-console.webp@@" alt="Seed Hosting console tab showing a running Minecraft server log and command box" width="1180" height="800"><figcaption>The console shows the server starting and any player connections, which is the first place to look when a friend cannot join (sample world).</figcaption></figure>
+<figure><img src="@@shot-console.webp@@" alt="SeedHost console tab showing a running Minecraft server log and command box" width="1180" height="800"><figcaption>The console shows the server starting and any player connections, which is the first place to look when a friend cannot join (sample world).</figcaption></figure>
 
-<p>Minecraft's <code>online-mode</code> stays on through the tunnel, so logins still go through Mojang and nobody can join under someone else's name. The tunnel runs while Seed Hosting runs. Close the app or let the PC sleep and the address stops answering until it is back.</p>
+<p>Minecraft's <code>online-mode</code> stays on through the tunnel, so logins still go through Mojang and nobody can join under someone else's name. The tunnel runs while SeedHost runs. Close the app or let the PC sleep and the address stops answering until it is back.</p>
 
 <h2 id="is-it-safe">Is a tunnel safe?</h2>
 
 <p>It is safer than forwarding a port, in one clear way: your network is not accepting inbound connections from strangers. The only path in is a connection your own PC opened, and you never hand out your home IP.</p>
 
-<p>It is not private, though. An address is an address. Anyone who learns it can attempt to join, so keep online-mode on, add a whitelist for a friends-only world, and do not post the address in public channels. The Players tab in Seed Hosting handles whitelist, OP and bans.</p>
+<p>It is not private, though. An address is an address. Anyone who learns it can attempt to join, so keep online-mode on, add a whitelist for a friends-only world, and do not post the address in public channels. The Players tab in SeedHost handles whitelist, OP and bans.</p>
 
-<p>One more honest limit: playit.gg is a third-party service with its own account and terms, and free tunnels are rate limited with no uptime guarantee. Seed Hosting cannot promise the tunnel stays up, and neither can anyone else who is not charging you for it.</p>
+<p>One more honest limit: playit.gg is a third-party service with its own account and terms, and free tunnels are rate limited with no uptime guarantee. SeedHost cannot promise the tunnel stays up, and neither can anyone else who is not charging you for it.</p>
 
 <h2 id="modded">Does this work for a modded server?</h2>
 
-<p>Yes. A tunnel does not inspect what is inside the connection, so a Fabric server with fifty mods gets the same address and the same one-click setup. What changes is the player side: everyone needs the same mods and the same Minecraft version. Seed Hosting can export a client pack containing exactly the client-side mods, which removes most of the guesswork.</p>
+<p>Yes. A tunnel does not inspect what is inside the connection, so a Fabric server with fifty mods gets the same address and the same one-click setup. What changes is the player side: everyone needs the same mods and the same Minecraft version. SeedHost can export a client pack containing exactly the client-side mods, which removes most of the guesswork.</p>
 
 <p>The full process is in <a href="/guides/modded-minecraft-server-with-friends">hosting a modded Minecraft server with friends</a>.</p>
 
@@ -122,4 +122,4 @@ related: /guides/host-minecraft-server-with-friends, /guides/playit-gg-minecraft
 
 <details><summary>Is a free Minecraft server without port forwarding possible?</summary><p>Yes, with limits. You can run the server on your own PC and use a free tunnel, which costs electricity but no subscription. Free tunnel tiers are rate limited and have no uptime guarantee, so a group that plays a lot may eventually want a paid host.</p></details>
 
-<details><summary>Can I run a modded Minecraft server without port forwarding?</summary><p>Yes, the tunnel does not care about mods. Choose Fabric, Forge or NeoForge in Seed Hosting's setup guide, install mods from the Modrinth browser, and export the client pack so friends have the matching player-side mods.</p></details>
+<details><summary>Can I run a modded Minecraft server without port forwarding?</summary><p>Yes, the tunnel does not care about mods. Choose Fabric, Forge or NeoForge in SeedHost's setup guide, install mods from the Modrinth browser, and export the client pack so friends have the matching player-side mods.</p></details>

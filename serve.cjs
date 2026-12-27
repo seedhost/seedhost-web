@@ -3,7 +3,7 @@
 // node serve.cjs [port]  -> prints the base URL
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const dist=path.join(__dirname,'dist'),port=+(process.argv[2]||0);
-const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2','.mp4':'video/mp4','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.ico':'image/x-icon','.svg':'image/svg+xml'};
+const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css','.webp':'image/webp','.avif':'image/avif','.js':'text/javascript','.json':'application/json','.png':'image/png','.woff2':'font/woff2','.mp4':'video/mp4','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.ico':'image/x-icon','.svg':'image/svg+xml'};
 const isFile=f=>f.startsWith(dist)&&fs.existsSync(f)&&fs.statSync(f).isFile(),isDir=f=>f.startsWith(dist)&&fs.existsSync(f)&&fs.statSync(f).isDirectory();
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://x'),p=decodeURIComponent(url.pathname),go=to=>res.writeHead(301,{Location:to+url.search}).end();

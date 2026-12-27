@@ -1,6 +1,6 @@
 # seedhost.org
 
-Source for the Seed Hosting (SeedHost) website, <https://seedhost.org>. The app itself lives in
+Source for the SeedHost website, <https://seedhost.org>. The app itself lives in
 [seedhost/seedhost](https://github.com/seedhost/seedhost).
 
 ## Making a change
@@ -20,20 +20,27 @@ Pull requests can't reach the web host: the upload key sits in the `production` 
 | `home.html` | homepage, built to `/` |
 | `get.html` | download page, built to `/download` |
 | `missing.html` | "Page not found", built to `/404.html` |
-| `site.css`, `icons.svg` | shared styles and icons, pulled into pages with `@@site.css@@` |
-| `*.webp`, `*.png`, `seed.ico`, `manrope.woff2` | images, icons and the font, referenced as `@@name.ext@@` |
+| `base.css`, `icons.svg` | tokens, header, buttons, footer and icons for every page, pulled in with `@@base.css@@` |
+| `site.css` | styles for every page except the homepage |
+| `home.css`, `home.js` | homepage only: the hand-off scene, the stacked feature cards and the rest of the page |
+| `blocks.js`, `world-*` | the homepage's Minecraft pictures, and the small WebGL renderer that breaks one into blocks and rebuilds the next |
+| `*.avif`, `*.webp`, `*.png`, `seed.ico`, `*.woff2` | images, icons and the font, referenced as `@@name.ext@@` |
 | `htaccess.txt` | the host's `.htaccess`: HTTPS and clean-URL redirects, cache and security headers |
 | `build.py` | builds `dist/` (what goes live) and standalone `index.html` / `download.html` previews |
-| `check.cjs` | page checks (Playwright): layout at six widths, links, feature cycle, hosting rules |
+| `check.cjs` | page checks (Playwright): layout at seven sizes, every step of the hand-off, links, pages without WebGL or JavaScript, hosting rules |
 | `serve.cjs` | local web server that copies the host's rules |
 | `review.cjs` | screenshots both pages at five widths for a visual review |
-| `studio/` | screenshot capture helper and Modrinth fixture icons for 1.0 app screenshots |
+| `studio/` | app screenshots (`capture.mjs`, then `shots.py`) and the homepage's Minecraft pictures (frames in `out/castle/`, then `shots.py home`) |
 | `server/seedhost-web-deploy.sh` | the script on the web host that publishes an upload or rolls back |
 | `deploy.sh` | owner-only manual publish from their PC |
 
 Rules for the pages (keep these when editing):
 
 - Every Download button goes to the download page. The homepage has no video.
+- The logo reads SeedHost, one word, without an outline. The homepage text says SeedHost too.
+- Homepage pictures are real Minecraft frames, all from one world and, for the hand-off, one camera. No generated or rendered look-alikes.
+- The homepage says what the app does in its headline, and the hand-off uses the app's own words and states. When the app's
+  Stop or Start steps change, change them in `home.html` and `home.js` too.
 - The download page offers Windows and Linux x64. macOS stays "Coming soon" until a real build exists.
 - When a new SeedHost release comes out, update the download links in `get.html` and `REL` in `check.cjs` together.
 - Call the machine that keeps a group online "an always-on device".

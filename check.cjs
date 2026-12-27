@@ -7,9 +7,8 @@ const version='9.8.7', REL=`https://github.com/seedhost/seedhost/releases/downlo
 const files=[`SeedHost-${version}-win32-x64.zip`,`SeedHost-${version}-linux-x64.tar.gz`,'SHA256SUMS.txt'];
 const release={tag_name:'v'+version,draft:false,prerelease:false,assets:files.map((name,i)=>({name,state:'uploaded',size:[160000000,120000000,193][i]}))};
 const MINE={win32:'win',linux:'linux',darwin:'mac'}[process.platform];
-const opened=p=>p.evaluate(()=>Array.from(document.querySelectorAll('.tab')).findIndex(t=>t.getAttribute('aria-expanded')==='true'));
 const LOCAL=!SITE||/^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(SITE),EXT_ANALYTICS=/^https:\/\/(static\.cloudflareinsights\.com|cloudflareinsights\.com|gc\.zgo\.at|[a-z0-9-]+\.goatcounter\.com)\//;
-(async()=>{const b=await chromium.launch(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{});const err=[];const page=async o=>{const p=await b.newPage(o);p.on('pageerror',e=>err.push(e.message));p.on('response',r=>{if(r.status()>=400&&!(LOCAL&&EXT_ANALYTICS.test(r.url())))err.push(r.status()+' '+r.url())});p.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText)&&!(LOCAL&&EXT_ANALYTICS.test(r.url())))err.push('failed '+r.url())});await p.route(API,r=>r.fulfill({json:release}));p.setDefaultTimeout(4000);return p};try{
+(async()=>{const b=await chromium.launch({args:['--enable-unsafe-swiftshader',...(process.env.PW_ARGS||'').split(' ').filter(Boolean)],...(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{})});const err=[];const page=async o=>{const p=await b.newPage(o);p.on('pageerror',e=>err.push(e.message));p.on('response',r=>{if(r.status()>=400&&!(LOCAL&&EXT_ANALYTICS.test(r.url())))err.push(r.status()+' '+r.url())});p.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText)&&!(LOCAL&&EXT_ANALYTICS.test(r.url())))err.push('failed '+r.url())});await p.route(API,r=>r.fulfill({json:release}));p.setDefaultTimeout(4000);return p};try{
 // ---------- Download page ----------
 assert.ok(SITE||fs.existsSync(__dirname+'/download.html'),'download.html missing');
 {const p=await page({viewport:{width:1440,height:900}});await p.goto(get);
@@ -27,58 +26,71 @@ assert.ok(SITE||fs.existsSync(__dirname+'/download.html'),'download.html missing
  if(MINE)assert.equal(await p.locator(`#${MINE}.mine`).count(),1,`this computer's system (${MINE}) should be recommended`);
  assert.equal(await p.locator('video').count(),0,'download page uses a still showcase, not the old video');
  assert.equal(await p.locator('#demo, #walk, [data-demo]').count(),0);
- assert.ok(await p.locator('.dl-art img').isVisible(),'download showcase missing');
- await p.waitForFunction(()=>document.querySelector('.dl-art img').naturalWidth>0);
- assert.ok(await p.locator('.dl-chip').isVisible(),'showcase caption missing');
+ assert.ok(await p.locator('.dl-art .hero-window img').isVisible(),'download showcase missing');
+ await p.waitForFunction(()=>[...document.querySelectorAll('.dl-art img')].every(i=>i.naturalWidth>0));
  await p.close();console.log('Download page OK')}
 {const p=await page({viewport:{width:1280,height:900},reducedMotion:'reduce'});await p.goto(get);await p.waitForTimeout(400);
- assert.equal(await p.locator('video').count(),0);assert.ok(await p.locator('.dl-art img').isVisible());await p.close()}
+ assert.equal(await p.locator('video').count(),0);assert.ok(await p.locator('.dl-art .hero-window img').isVisible());await p.close()}
 for(const width of [1440,1024,780,560,390,320]){const p=await page({viewport:{width,height:900}});await p.goto(get);await p.evaluate(()=>document.fonts.ready);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,'download overflow '+width);
  assert.ok(await p.locator('h1').isVisible());for(const id of ['#win','#linux','#mac'])assert.ok(await p.locator(id).isVisible(),id+' hidden at '+width);
  assert.ok(await p.locator('.dl-art').isVisible(),'showcase hidden at '+width);
- await p.waitForFunction(()=>document.querySelector('.dl-art img').naturalWidth>0);
+ await p.waitForFunction(()=>[...document.querySelectorAll('.dl-art img')].every(i=>i.naturalWidth>0));
  const fit=await p.evaluate(()=>{const r=document.querySelector('.dl-art').getBoundingClientRect();return {left:r.left,right:r.right}});
  assert.ok(fit.left>=-1&&fit.right<=width+1,`showcase spills sideways at ${width}: ${JSON.stringify(fit)}`);
  assert.ok(await p.evaluate(()=>Array.from(document.images).every(i=>i.naturalWidth>0)));
  await p.close()}
 console.log('Download widths OK');
 // ---------- Home page ----------
-{const p=await page({reducedMotion:'reduce'});await p.goto(home);
- assert.equal(await p.locator('#demo, #walk, #downloads, [data-demo]').count(),0,'video and download dialog moved to download.html');
+// Scroll to a step of the hand-off the way home.js counts them (0 is the hero, 5.4 the end), then let it settle.
+const step=async(p,n)=>{await p.evaluate(n=>{const s=document.querySelector('.scene');window.scrollTo({top:s.offsetTop+n*(s.offsetHeight-innerHeight)/5.85,behavior:'instant'})},n);await p.waitForTimeout(500);
+ // Machines without a graphics card draw slowly: go on once nothing has changed for a while.
+ const now=()=>p.evaluate(()=>JSON.stringify([...document.querySelectorAll('.hero,.beat,.pc')].map(e=>[e.style.opacity,e.dataset.is,e.matches('.pc')&&e.style.transform])));
+ for(let i=0,a,b=await now();i<40&&a!==b;i++){a=b;await p.waitForTimeout(350);b=await now()}};
+const seen=(p,sel)=>p.evaluate(sel=>[...document.querySelectorAll(sel)].map((e,i)=>+getComputedStyle(e).opacity>.9&&getComputedStyle(e).visibility==='visible'?i:-1).filter(i=>i>=0),sel);
+const STEPS=[[1.3,0,'running','remote'],[2.3,1,'stopping','remote'],[3.4,2,'stopped','ready'],[4.2,2,'stopped','starting'],[5.4,3,'remote','running']];
+for(const reducedMotion of ['no-preference','reduce']){const p=await page({reducedMotion});p.setDefaultTimeout(15000);await p.goto(home);
  assert.equal(await p.locator('video').count(),0);
  assert.ok(await p.locator(`a[href="${DL}"]`).count()>=3,'header, hero and footer should link to the download page');
- for(const width of [1440,1024,780,560,390,320]){
-  await p.setViewportSize({width,height:900});await p.evaluate(()=>document.fonts.ready);
+ for(const [width,height] of [[1920,1080],[1366,650],[1024,768],[844,390],[780,1000],[390,844],[320,568]]){
+  await p.setViewportSize({width,height});await p.evaluate(()=>window.scrollTo(0,0));await p.reload({waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);await step(p,0);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,'overflow '+width);
-  assert.ok(await p.locator('h1').isVisible(),'hero missing');
-  const item=p.locator('.tab').first();await item.click();assert.equal(await item.getAttribute('aria-expanded'),'false','open feature must collapse');await item.click();assert.equal(await item.getAttribute('aria-expanded'),'true');
-  await p.locator('#faq summary').first().click();assert.ok(await p.locator('#faq details[open]').count());await p.locator('#faq summary').first().click();
-  assert.ok(await p.evaluate(()=>Array.from(document.images).every(i=>i.naturalWidth>0)&&Array.from(document.querySelectorAll('a[href^="#"]')).every(a=>document.getElementById(a.hash.slice(1)))));
-  console.log(width,'OK');await p.reload()}
- await p.locator('#get').click();await p.waitForURL(/\/download(\.html)?$/);await p.close()}
-{// Inside SeedHost cycles on its own, crossfades, pauses while inspected, and stops once the visitor takes over.
- const m=await page({viewport:{width:1280,height:900}});await m.goto(home);
- await m.locator('.tabs').evaluate(l=>l.style.setProperty('--cycle','1200ms'));await m.locator('#features').scrollIntoViewIfNeeded();
- const first=await m.locator('#capture').getAttribute('src');assert.equal(await opened(m),0);
- await m.waitForFunction(()=>document.querySelectorAll('.tab')[1].getAttribute('aria-expanded')==='true');
- await m.waitForFunction(s=>document.querySelector('#capture').getAttribute('src')!==s&&document.querySelector('#capture').alt.startsWith('Setup guide'),first,{timeout:1500});
- assert.ok(await m.locator('.shot .ghost').count(),'crossfade layer missing');
- for(const i of [2,3])await m.waitForFunction(i=>document.querySelectorAll('.tab')[i].getAttribute('aria-expanded')==='true',i);
- await m.waitForFunction(()=>document.querySelectorAll('.tab')[0].getAttribute('aria-expanded')==='true');
- assert.equal(await m.locator('.tabs [id][inert]').count(),3,'closed panels must leave the accessibility tree');
- const box=await m.locator('.shot').boundingBox();await m.mouse.move(box.x+box.width/2,box.y+box.height/2);await m.mouse.move(box.x+box.width/2+5,box.y+box.height/2);
- const held=await opened(m);await m.waitForTimeout(2600);assert.equal(await opened(m),held,'must pause while the screenshot is inspected');
- await m.mouse.move(5,5);await m.waitForFunction(h=>Array.from(document.querySelectorAll('.tab')).findIndex(t=>t.getAttribute('aria-expanded')==='true')!==h,held);
- await m.locator('.tab').nth(2).click();assert.equal(await opened(m),2);await m.waitForTimeout(2600);assert.equal(await opened(m),2,'a visitor click stops the cycle');
- await m.waitForFunction(()=>document.querySelector('#capture').alt.startsWith('Backups tab'));
- await m.close();console.log('Feature cycle OK')}
-{// On phones the screenshot sits under the list; cycling must not push it around.
- const m=await page({viewport:{width:390,height:844}});await m.goto(home);await m.evaluate(()=>document.fonts.ready);
- await m.locator('.tabs').evaluate(l=>l.style.setProperty('--cycle','900ms'));await m.locator('#features').scrollIntoViewIfNeeded();
- const tops=new Set(),seen=new Set();const t0=Date.now();while(Date.now()-t0<5400){tops.add(Math.round(await m.locator('#features figure').evaluate(f=>f.getBoundingClientRect().top+scrollY)));seen.add(await opened(m));await m.waitForTimeout(60)}
- assert.equal(seen.size,4,'mobile cycle should reach every feature');assert.equal(tops.size,1,'screenshot moved while cycling: '+[...tops]);
- await m.close();console.log('Mobile cycle steady')}
+  assert.deepEqual(await seen(p,'.hero'),[0],'hero hidden at '+width);
+  // Headline below the header, both buttons above the fold, nothing on top of each other.
+  const box=await p.evaluate(()=>['#bar header','.hero h1','.hero .ctas'].map(s=>document.querySelector(s).getBoundingClientRect()).map(r=>[r.top,r.bottom]));
+  assert.ok(box[1][0]>=box[0][1]-6&&box[1][1]<=box[2][0]&&box[2][1]<=height,`hero does not fit ${width}x${height}: ${JSON.stringify(box)}`);
+  for(const [n,caption,maya,theo] of STEPS){await step(p,n);assert.deepEqual(await seen(p,'.beat'),[caption],`caption at step ${n}, ${width}`);
+   assert.deepEqual(await p.evaluate(()=>['#maya','#theo'].map(s=>document.querySelector(s).dataset.is)),[maya,theo],`app windows at step ${n}`);
+   assert.deepEqual(await seen(p,'.hero'),[],'hero must be gone');
+   const fit=await p.evaluate(i=>{const r=s=>document.querySelector(s).getBoundingClientRect(),a=r('#maya'),b=r('#theo'),c=document.querySelectorAll('.beat')[i].getBoundingClientRect();return {left:a.left>=0,right:b.right<=innerWidth,apart:a.right<=b.left||a.bottom<=b.top,below:c.bottom<=a.top,bottom:Math.max(a.bottom,b.bottom)<=innerHeight,header:c.top>=r('#bar header').bottom-8}},caption);
+   for(const [k,ok] of Object.entries(fit))assert.ok(ok,`step ${n} at ${width}x${height}: ${k}`)}
+  const end=await p.evaluate(()=>document.documentElement.scrollHeight);for(let y=0;y<end;y+=height*.6)await p.evaluate(y=>{window.scrollTo({top:y,behavior:'instant'});return new Promise(r=>setTimeout(r,60))},y);await p.waitForTimeout(1000);
+  assert.equal(await p.evaluate(()=>[...document.querySelectorAll('.rise')].filter(e=>+getComputedStyle(e).opacity<.9).length),0,'something never appeared at '+width);
+  assert.ok(await p.evaluate(()=>[...document.images].every(i=>i.naturalWidth>0)&&[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))),'image or anchor missing at '+width);
+  await p.locator('#faq summary').first().click();assert.equal(await p.locator('#faq details[open]').count(),1);
+  if(width<=820){await p.click('.menu');assert.ok(await p.locator('#nav a[href="/guides/"]').isVisible(),'menu at '+width);await p.keyboard.press('Escape');assert.ok(!await p.locator('#nav a[href="/guides/"]').isVisible())}
+  console.log(reducedMotion,width,'OK')}
+ await step(p,0);await p.locator('#get').click();await p.waitForURL(/\/download(\.html)?$/);await p.close()}
+{// The world is really drawn, breaks into blocks and comes back; browsers without WebGL2 get the plain pictures in the same places.
+ const detail=async(p,s)=>{const r=await p.locator(s).boundingBox();return (await p.screenshot({clip:{x:r.x+8,y:r.y+8,width:r.width-16,height:r.height-16}})).length};
+ const p=await page({viewport:{width:1280,height:900}});await p.goto(home);await p.waitForFunction(()=>getComputedStyle(document.querySelector('.day')).visibility==='hidden',null,{timeout:15000});
+ await step(p,1.3);assert.ok(await detail(p,'#maya .screen')>90000&&await detail(p,'#theo .screen')<20000,'the world should be on Maya\'s PC');
+ await step(p,5.4);assert.ok(await detail(p,'#maya .screen')<20000&&await detail(p,'#theo .screen')>90000,'the world should be on Theo\'s PC');
+ // Feature cards: the comparison slider and the castle
+ await p.locator('.compare').evaluate(e=>e.closest('.card').scrollIntoView({block:'center',behavior:'instant'}));await p.waitForTimeout(2200);
+ const x=()=>p.evaluate(()=>parseFloat(document.querySelector('.compare').style.getPropertyValue('--x')));const middle=await x();await p.locator('.compare input').press('ArrowLeft');assert.ok(await x()<middle,'slider does not move');
+ await p.locator('.backup').evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));const says=s=>p.waitForFunction(s=>document.querySelector('#restore').textContent===s,s,{timeout:15000});
+ await says('Blow it up');await p.locator('#restore').evaluate(e=>e.click());await says('Restore backup');assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('.wrecked')).visibility),'visible');await p.close();
+ const q=await page({viewport:{width:1280,height:900}});await q.addInitScript(()=>{const real=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){return k==='webgl2'?null:real.call(this,k,...a)}});
+ await q.goto(home);await q.waitForTimeout(800);assert.ok(await q.locator('.day').isVisible(),'no picture without WebGL2');
+ await step(q,5.4);assert.ok(!await q.locator('.day').isVisible());const [n,s]=[await q.locator('.night').boundingBox(),await q.locator('#theo .screen').boundingBox()];
+ for(const k of ['x','y','width','height'])assert.ok(Math.abs(n[k]-s[k])<1.5,'without WebGL2 the night picture must fill Theo\'s screen: '+JSON.stringify([n,s]));await q.close();console.log('World and feature pictures OK')}
+{// The name beside the icon is SeedHost, without an outline, on every kind of page.
+ const p=await page();for(const u of SITE?[home,SITE+DL,SITE+'/guides/']:[home]){await p.goto(u);for(const e of await p.locator('.brand-word').all())assert.deepEqual(await e.evaluate(e=>[getComputedStyle(e).stroke,e.closest('a').getAttribute('aria-label'),e.getAttribute('viewBox')]),['none','SeedHost home','0 0 180 32'])}await p.close();console.log('Name OK')}
+{// Without JavaScript the whole page is still there to read.
+ const c=await b.newContext({javaScriptEnabled:false,viewport:{width:1280,height:900}}),p=await c.newPage();await p.goto(home);
+ for(const s of ['.hero h1','.hero .btn','.beat','.pc','.day','.versus td','.intact','.typed','.card h3','.also dt','.finale h2'])for(const e of await p.locator(s).all())assert.ok(await e.evaluate(e=>e.getClientRects().length>0||e.matches('.versus thead td')),s+' needs JavaScript');
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),1280);await c.close();console.log('No-JavaScript page OK')}
 if(SITE){// Hosting rules: clean URL, redirects, 404 page, cacheable assets, nothing embedded.
  const head=async(u,o)=>fetch(SITE+u,{redirect:'manual',...o});
  for(const [u,to] of [['/download.html','/download'],['/index.html','/']]){const r=await head(u);assert.equal(r.status,301,u);assert.ok(new URL(r.headers.get('location'),SITE).pathname===to,u+' -> '+r.headers.get('location'))}

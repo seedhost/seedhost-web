@@ -1,12 +1,12 @@
 # SeedHost facts sheet (source of truth for website copy)
 
-Only state things about SeedHost (Seed Hosting) that are on this sheet or in the app repo docs at v1.1.5.
+Only state things about SeedHost that are on this sheet or in the app repo docs at v1.1.5.
 If a claim is not here, leave it out.
 App version described: **1.1.5** (released 25 Dec 2026). Never type a version number into a page. After an app release, compare this sheet with the app's CHANGELOG.md, then the pages with this sheet. Website: https://seedhost.org.
 
 ## What it is
 - SeedHost is a free, open-source (MIT) desktop app for running a Minecraft **Java Edition** or **Rust** server on your own PC and
-  sharing hosting with friends. The window title / app name is "Seed Hosting"; the project, website and downloads use "SeedHost".
+  sharing hosting with friends. The name is "SeedHost" everywhere, one word (app versions up to 1.1.7 still show "Seed Hosting").
 - Platforms: **Windows x64** (portable ZIP, run `SeedHost.exe`) and **Linux x64** (`.tar.gz`, run `./seedhost-launch.sh`
   or `./install-launcher.sh` to add it to the app menu; needs a desktop Secret Service such as gnome-keyring/libsecret).
   **No macOS build yet** ("coming soon"). Builds are unsigned (Windows SmartScreen may warn).
@@ -118,8 +118,9 @@ App version described: **1.1.5** (released 25 Dec 2026). Never type a version nu
 - Automated verification covers core logic, transfers, Modrinth installs and real Vanilla/Fabric servers; it does NOT prove
   every modpack works or cross-household networking in every setup. Keep backups; only run server jars/mods you trust.
 
-## Screenshots available for pages (Seed Hosting 1.1.5, retake with studio/capture.mjs, sample world "Mossy Hollow", sample players Maya and Theo)
+## Screenshots available for pages (SeedHost 1.1.5, retake with studio/capture.mjs, sample world "Mossy Hollow", sample players Maya and Theo)
 Use as `<img src="@@NAME@@" ...>`; always say in the caption it's a sample world.
+`crop-setup` and `crop-run` are parts of the 1.1.6 window at real size, for the homepage cards. `world-*` are Minecraft frames of the sample world.
 - `home.webp`       - Home screen (1440x900): Mossy Hollow, Sky Islands and Copper Canyon with pixel-art landscapes and join addresses.
 - `appearance.webp` - App settings -> Appearance (1440x900): dark/light/system themes, six accent colours, four backgrounds, sounds.
 - `setup.webp`      - First step of the setup guide (1440x900): new world, Rust server, modpack, existing server, join a friend.

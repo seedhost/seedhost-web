@@ -1,0 +1,228 @@
+/* Home page, loaded after base.css. The pictures carry the colour: one castle in real Minecraft, by day and at sunset.
+   Everything around them is the dark of that evening sky, with the logo's green kept for things you can press. */
+:root{--ground:#16151f;--panel:#201f2c;--ink:#f6f3ef;--dim:#b9b6c6;--rule:#ffffff1c;--rule-strong:#ffffff4d;--green:#67e8ac;--accent-text:var(--green);--display:Funnel,Manrope,system-ui,sans-serif}
+html{scroll-padding-top:96px;background:var(--ground)}
+body{background:var(--ground);color:var(--ink)}
+.wrap{width:min(88%,1280px)}
+h1,h2,h3{font-family:var(--display);font-weight:650;letter-spacing:-.022em}
+h2{font-size:clamp(32px,4vw,56px);line-height:1.06}
+p{text-wrap:pretty}
+.btn{border-radius:9px;box-shadow:none;font-weight:750}
+.btn:hover{box-shadow:none;transform:none}
+.btn.ghost{background:none;border:1px solid var(--rule-strong);backdrop-filter:none;-webkit-backdrop-filter:none}
+.btn.ghost:hover{background:#ffffff14;border-color:#fff}
+picture{display:contents}
+img,canvas{display:block}
+
+/* ---------- Header ---------- */
+#bar{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s ease,box-shadow .3s ease}
+#bar header{min-height:76px}
+#bar nav,#bar .actions{color:var(--ink)}
+#bar .menu{border-color:var(--rule-strong)}
+#bar.solid{background:var(--ground);box-shadow:0 1px 0 var(--rule)}
+
+/* ---------- First screen and hand-off ---------- */
+.scene{position:relative}
+.stage{position:relative;overflow:hidden;background:var(--ground)}
+.hero h1{font-size:clamp(33px,4.35vw,66px);line-height:1.08;text-wrap:initial}
+.hero h1 span{display:block}
+.under{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-top:22px}
+.lede{max-width:35em;font-size:clamp(16px,1.25vw,18.5px);line-height:1.55;color:var(--dim)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;flex:none}
+.beat h2{font-size:clamp(28px,3.3vw,48px)}
+.beat p{max-width:38em;margin:10px auto 0;font-size:clamp(16px,1.25vw,18.5px);line-height:1.5;color:var(--dim);text-wrap:balance}
+.worlds img{width:100%;height:100%;object-fit:cover;object-position:42% 32%}
+
+/* A PC running the app: its own server card, buttons, states and colours */
+.pc{color:#f4f7f6;font:500 13px/1.4 'Segoe UI Variable Text','Segoe UI',Manrope,system-ui,sans-serif}
+.pc-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:40px;padding:0 16px;border-radius:12px 12px 0 0;background:#2a2938;font-size:14px;font-weight:650}
+.led{display:flex;align-items:center;gap:7px;font-size:13px;color:#a9a6b8}
+.led em{font-style:normal}
+.led i,.live i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.screen{display:grid;place-items:center;height:var(--sh,220px);background:#1b1a26;color:#c9c6d6;font-size:clamp(14px,1.15vw,17px);font-weight:600;text-align:center}
+.pc-body{display:flex;align-items:center;gap:13px;min-height:84px;padding:14px 16px;border-radius:0 0 12px 12px;background:#101416}
+.pc-cube{display:grid;place-items:center;width:46px;height:46px;border-radius:11px;background:#3dd68c1f;border:1px solid #3dd68c47;color:#67e8ac;flex:none}
+.pc-cube svg{width:25px;height:25px}
+.pc-name{flex:none}
+.pc-name small{display:block;font-size:12.5px;color:#9ca9ae;white-space:nowrap}
+.pc-name b{display:block;font-size:19px;line-height:1.25;font-weight:650;white-space:nowrap}
+.pc-name .who{display:none}
+.power{display:grid;min-width:128px;font-weight:650;font-size:14px;text-align:center;flex:none;transition:transform .12s ease}
+.power span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 14px;border:1px solid transparent;border-radius:9px;opacity:0;transition:opacity .2s ease;white-space:nowrap}
+.power.down{transform:scale(.94)}
+.power .go{background:#67e8ac;color:#052014}.power .halt{background:#ee626e24;border-color:#ee626e80;color:#ffb3b8}.power .halt i{width:7px;height:7px;border-radius:1.5px;background:#ff7f89}.power .busy{background:#f2b84b1f;border-color:#f2b84b59;color:#f2b84b}.power .wait{background:#20262a;color:#808d92}
+.slot{display:grid;margin-left:auto;font-size:13px;color:#9ca9ae}
+.slot>*{grid-area:1/1;display:flex;align-items:center;justify-content:flex-end;gap:8px;opacity:0;transition:opacity .2s ease;white-space:nowrap}
+.live{padding:9px 13px;border:1px solid #3dd68c4d;border-radius:9px;background:#3dd68c0f;color:#3dd68c}.live code{font:600 13px 'Cascadia Mono',Consolas,ui-monospace,monospace;color:#e6efec}.live em{font-style:normal;font-weight:650}
+.stage:not(.wide) .live em{display:none}
+.flow{color:#f2b84b}
+[data-is=running] .led{color:#3dd68c}:is([data-is=stopping],[data-is=starting]) .led{color:#f2b84b}
+[data-is=running] :is(.halt,.live),:is([data-is=stopping],[data-is=starting]) :is(.busy,.flow),[data-is=ready] .go,:is([data-is=remote],[data-is=stopped]) .wait{opacity:1}
+.kept{font-size:13.5px;line-height:1.3;font-weight:650;text-align:center}
+.hand{width:26px;height:26px;fill:#fff;stroke:#16151f;stroke-width:1.6;filter:drop-shadow(0 3px 5px #0006)}
+
+/* Without the script: the same story as a plain page */
+html:not(.js) .stage{padding-top:110px}
+html:not(.js) :is(.hero,.beats,.pcs){width:min(88%,1280px);margin-inline:auto}
+html:not(.js) .worlds .day{height:auto;margin-top:36px;aspect-ratio:2/1}
+html:not(.js) :is(.beats,.pcs){display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;margin-block:44px}
+html:not(.js) .pcs{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+html:not(.js) .beat p{margin-inline:0}
+html:not(.js) :is(canvas,.kept,.hand,.night,.screen,#restore,.wrecked,.compare>:is(b,i,input)){display:none!important}
+html:not(.js) .after{clip-path:none}
+
+/* With it: one pinned screen, moved by the scroll position */
+.js .scene{height:600svh}
+.js .stage{position:sticky;top:0;height:100svh}
+.js .hero{position:absolute;z-index:5;left:50%;margin-left:calc(min(88%,1280px)/-2);width:min(88%,1280px);top:clamp(88px,12.5svh,122px)}
+.js .worlds img{position:absolute;left:0;top:0;z-index:4;visibility:hidden}
+.js .worlds .day{visibility:visible;top:46svh;height:54svh}
+.js .worlds.placed .day{top:0}
+.js .blocks{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+.js .beats{position:absolute;z-index:5;inset:0 0 auto;top:clamp(88px,11.5svh,116px);display:grid;justify-items:center;text-align:center;pointer-events:none}
+.js .beat{grid-area:1/1;width:min(90%,860px);opacity:0}
+.js :is(.pc,.kept,.hand){position:absolute;left:0;top:0;visibility:hidden}
+.js :is(#theo,.kept,.hand){will-change:transform}
+.js .pc{width:var(--cw,540px)}.js #theo{z-index:3}
+.js .pc-body{position:relative;will-change:transform}
+.js #maya .pc-body{z-index:5}
+.js .kept{z-index:5;opacity:0}.js .hand{z-index:6;opacity:0;pointer-events:none}
+.mark{position:absolute;top:104svh}
+@media(prefers-reduced-motion:no-preference){
+ .js .hero>*{animation:rise .8s var(--ease) both}.hero .under{animation-delay:.1s!important}
+ @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+}
+
+/* ---------- Page ---------- */
+.part{padding-top:clamp(92px,10vw,152px)}
+.intro{max-width:820px}
+.intro p{margin-top:16px;max-width:36em;font-size:clamp(17px,1.3vw,19.5px);line-height:1.55;color:var(--dim)}
+
+.versus{width:100%;margin-top:44px;border-collapse:separate;border-spacing:0;font-size:17px;line-height:1.4;text-align:left}
+.versus th,.versus td{padding:20px 24px;border-top:1px solid var(--rule);vertical-align:top;width:25%;color:var(--dim)}
+.versus thead :is(td,th){border:0;color:var(--ink)}
+.versus thead th{font-family:var(--display);font-size:21px;font-weight:650;letter-spacing:-.015em}
+.versus tbody th{padding-left:0;font-weight:600;color:var(--ink)}
+.versus :is(th,td):last-child{background:var(--panel);color:var(--ink);font-weight:700}
+.versus thead th:last-child{border-radius:12px 12px 0 0;color:var(--green)}.versus tbody tr:last-child td:last-child{border-radius:0 0 12px 12px}
+
+/* The app: cards that stack as you scroll */
+.deck{display:grid;gap:26px;margin-top:48px}
+.card{position:sticky;top:calc(92px + var(--i)*12px);display:grid;grid-template-columns:minmax(0,.58fr) minmax(0,1fr);height:min(600px,calc(100svh - 170px));min-height:460px;border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 0 0 1px #ffffff12,0 -18px 40px -10px #0b0a12b3;transform-origin:50% 0;will-change:transform}
+.card-text{align-self:center;padding:clamp(28px,3.2vw,52px)}
+.card h3{font-size:clamp(27px,2.6vw,38px);line-height:1.1;text-wrap:balance}
+.card p{margin-top:14px;font-size:17px;line-height:1.6;color:var(--dim)}
+.card .btn{margin-top:26px;min-width:158px}
+.view{position:relative;overflow:hidden;container-type:size;background:#0b0d0c}
+.view .app{position:absolute;left:0;top:0;max-width:none;width:100%;height:auto}
+/* Pictures of 1488x1152 that fill the card, with layers that stay lined up */
+:is(.fill,.compare){position:absolute;left:50%;top:50%;width:max(100cqw,100cqh*1.2917);aspect-ratio:1488/1152;transform:translate(-50%,-50%)}
+:is(.fill,.compare,.after) :is(img,canvas){position:absolute;inset:0;width:100%;height:100%}
+/* The address appears letter by letter in Minecraft's own text box */
+.typed{clip-path:inset(49.2% calc(100% - var(--typed,100%)) 44.2% 18%)}
+.typed.done{clip-path:none}
+.compare{--x:50%;--l:calc(50% - 50cqw)}
+.after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.compare>i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff}
+.compare>i svg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;padding:10px;border-radius:50%;background:#fff;color:#16151f;stroke-width:2.4}
+.compare>b{position:absolute;bottom:calc(50% - 50cqh + 18px);left:calc(50% - 50cqw + 18px);padding:6px 11px;border-radius:7px;background:#16151fe0;font-size:14px;font-weight:650;line-height:1.35}
+.compare>b+b{left:auto;right:calc(50% - 50cqw + 18px)}
+.compare input{position:absolute;top:0;bottom:0;left:calc(50% - 50cqw);width:100cqw;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:has(input:focus-visible)>i svg{outline:3px solid var(--green);outline-offset:3px}
+.backup canvas{display:none}
+.js .wrecked{visibility:hidden}
+
+.also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(28px,4vw,64px);margin:56px 0 0}
+.also dt{font-size:18px;font-weight:750;letter-spacing:-.015em}
+.also dd{margin:6px 0 0;font-size:16px;line-height:1.6;color:var(--dim)}
+.also a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+.ask{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(48px,7vw,110px);align-items:start}
+.ask h2{font-size:clamp(29px,2.9vw,40px);margin-bottom:24px}
+details{border-top:1px solid var(--rule)}details:last-child{border-bottom:1px solid var(--rule)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:66px;padding:16px 0;list-style:none;font-size:18px;font-weight:700;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:23px;font-weight:500;line-height:1;color:var(--dim);transition:transform .25s var(--ease)}
+[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 40px 24px 0;font-size:16.5px;line-height:1.62;color:var(--dim)}
+details a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.guides a{display:block;padding:18px 0;border-top:1px solid var(--rule)}
+.guides a:last-child{border-bottom:1px solid var(--rule);color:var(--green);font-weight:700}
+.guides a:hover b{color:var(--green)}
+.guides b{display:block;font-size:17px;line-height:1.35;letter-spacing:-.015em}
+.guides span{font-size:15px;line-height:1.5;color:var(--dim)}
+@supports selector(::details-content){
+ :root{interpolate-size:allow-keywords}
+ details::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}
+ details[open]::details-content{height:auto}
+}
+
+/* ---------- Last screen ---------- */
+.finale{padding-top:clamp(92px,10vw,152px)}
+.last{display:flex;align-items:flex-end;justify-content:space-between;gap:28px 60px}
+.last h2{font-size:clamp(36px,4.8vw,70px);max-width:10.5em}
+.last p{max-width:26em;margin-bottom:20px;font-size:clamp(16.5px,1.25vw,18.5px);line-height:1.55;color:var(--dim)}
+.dawn{height:clamp(300px,54vw,82svh);margin-top:44px;overflow:hidden}
+.dawn img{width:100%;height:112%;object-fit:cover;object-position:50% 70%}
+@media(max-aspect-ratio:1/1){.dawn img{object-position:37% 70%}}
+.finale .bottom .row{color:var(--dim)}
+
+@media(prefers-reduced-motion:no-preference){
+ .js .rise{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .8s var(--ease)}
+ .js .rise.in{opacity:1;transform:none}
+}
+
+/* ---------- Smaller screens ---------- */
+.narrow .pc-cube,.narrow .live em,.narrow .pc-name small:first-child{display:none}
+.narrow .pc-body{display:grid;grid-template-columns:1fr auto;gap:0 12px;min-height:66px;padding:10px 14px}
+.narrow .pc-name{grid-area:1/1}.narrow .slot{grid-area:2/1;margin:0}.narrow .slot>*{justify-content:flex-start}.narrow .power{grid-area:1/2/3/3;min-width:118px}
+.narrow .live{padding:0;border:0;background:none}
+.tiny .live code{font-size:11.5px}.tiny .power{min-width:104px;font-size:13px}.tiny .power span{padding:8px}.tiny .pc-name b{font-size:17px}
+@media(max-width:1020px){
+ .card{position:static;grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
+ .view{height:clamp(270px,62vw,560px)}
+ .view .app{width:max(100%,560px)}
+ .also{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ask{grid-template-columns:minmax(0,1fr)}
+ .under{align-items:center}
+}
+@media(max-width:900px){#bar nav:not(.open){gap:12px;font-size:12.5px;left:52%}}
+@media(max-width:820px){#bar nav.open{background:var(--panel);border-color:var(--rule)}}
+@media(max-width:720px){
+ .under,.last{flex-direction:column;align-items:flex-start}
+ .versus,.versus tbody{display:block}.versus thead{display:grid;grid-template-columns:repeat(3,1fr)}
+ .versus tr{display:contents}.versus tbody{display:grid;grid-template-columns:repeat(3,1fr)}
+ .versus :is(th,td){width:auto;padding:10px 10px 18px;border:0;font-size:14.5px;line-height:1.35}
+ .versus thead th{font-size:15.5px;padding:14px 10px}.versus thead td{display:none}
+ .versus tbody th{grid-column:1/-1;padding:16px 0 4px;border-top:1px solid var(--rule);font-size:14.5px}
+ .versus tbody th:last-child{background:none}
+ .versus tbody td:last-child{border-radius:8px!important;margin-bottom:12px}.versus thead th:last-child{border-radius:8px}
+ .compare>b{font-size:12.5px;padding:5px 9px}
+}
+/* Upright phones and tablets: the two PCs stand on top of each other */
+@media(max-width:900px) and (max-aspect-ratio:6/5),(max-aspect-ratio:19/20){
+ .hero h1{font-size:clamp(31px,8.3vw,60px)}.under{flex-direction:column;align-items:flex-start;gap:18px;margin-top:14px}
+ .js .pc-bar{display:none}.screen{border-radius:12px 12px 0 0}.pc-name .who{display:block}.js .pc-name :is(b,small:first-child){display:none}.pc-name .who{font-size:16px;font-weight:650;color:#f4f7f6}
+ .js .beats{top:82px}
+}
+@media(max-width:560px){
+ #bar header{min-height:66px}
+ .also{grid-template-columns:minmax(0,1fr);gap:24px}
+ .lede,.beat p{font-size:15.5px;line-height:1.48}.beat p{margin-top:6px}.js .beats{top:74px}
+ .ctas .btn{padding:0 18px}
+ .card p{font-size:16.5px}
+ details p{padding-right:8px}
+}
+@media(max-width:400px){.hero .ctas svg{display:none}.ctas{gap:9px}.ctas .btn{padding:0 13px;font-size:14.5px}.hero h1{font-size:28px}}
+/* Short windows: small laptops, then phones held sideways */
+@media(max-height:760px) and (min-aspect-ratio:1/1){
+ .js .hero{top:82px}.hero h1{font-size:clamp(28px,3.8vw,50px)}.under{margin-top:14px}.lede{font-size:16px}
+ .js .beats{top:82px}.beat h2{font-size:clamp(26px,5.4svh,40px)}.beat p{max-width:none;margin-top:5px;font-size:16px}.js .beat{width:min(92%,980px)}
+ .pc-bar{height:34px}.pc-body{min-height:66px;padding:9px 14px}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+ #bar header{min-height:58px}
+ .js .hero{top:62px}.hero h1{font-size:clamp(21px,3.3vw,32px)}.under{margin-top:8px}.lede{font-size:14px;line-height:1.4}.ctas .btn{min-height:42px;padding:0 14px;font-size:14px}
+ .beat p,.js .pc-bar{display:none}.js .beats{top:62px}.beat h2{font-size:22px}.screen{border-radius:12px 12px 0 0}
+ .js .pc-name :is(b,small:first-child){display:none}.pc-name .who{display:block;font-size:15px;font-weight:650;color:#f4f7f6}.pc-body{min-height:56px;padding:6px 12px}
+}

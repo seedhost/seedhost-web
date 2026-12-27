@@ -1,6 +1,6 @@
 # seedhost.org
 
-Source for the Seed Hosting (SeedHost) website, <https://seedhost.org>. The app itself lives in
+Source for the SeedHost website, <https://seedhost.org>. The app itself lives in
 [seedhost/seedhost](https://github.com/seedhost/seedhost).
 
 ## Making a change
@@ -30,7 +30,7 @@ Pull requests can't reach the web host: the upload key sits in the `production` 
 | `check.cjs` | page checks (Playwright): layout at seven sizes, every step of the hand-off, links, pages without WebGL or JavaScript, hosting rules |
 | `serve.cjs` | local web server that copies the host's rules |
 | `review.cjs` | screenshots both pages at five widths for a visual review |
-| `studio/` | app screenshots (`capture.mjs`, then `shots.py`) and the homepage's Minecraft pictures (frames in `out/game/`, then `shots.py home`) |
+| `studio/` | app screenshots (`capture.mjs`, then `shots.py`) and the homepage's Minecraft pictures (frames in `out/castle/`, then `shots.py home`) |
 | `server/seedhost-web-deploy.sh` | the script on the web host that publishes an upload or rolls back |
 | `deploy.sh` | owner-only manual publish from their PC |
 

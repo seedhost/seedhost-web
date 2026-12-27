@@ -1,46 +1,37 @@
 /* Every page except the home page (home.css) loads this after base.css */
 /* ---------- Shared section pieces ---------- */
 .zone{padding-block:clamp(68px,7vw,104px);border-bottom:1px solid var(--rule)}
-.label{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;color:var(--mint);font:600 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.label:before{content:'';width:20px;height:2px;border-radius:2px;background:currentColor}
-h2{font-size:clamp(34px,3.35vw,52px);line-height:1.04}
+.label{margin-bottom:12px;color:var(--mint);font-size:15px;font-weight:650}
+h2{font-size:clamp(32px,3.2vw,48px);line-height:1.08}
 .zone p{color:var(--dim);text-wrap:pretty}
 .split{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(34px,5vw,68px);align-items:start}
 
-/* Angled app showcase (used on download page) */
-.hero-window{position:relative;border-radius:18px;overflow:hidden;background:#0b130f;border:1px solid #ffffff28;box-shadow:0 46px 100px -30px #000000e6,0 18px 44px -20px #000000b3,0 0 92px #3cc89621;transform:rotateY(-15deg) rotateX(3.4deg) rotateZ(-1.15deg);transform-origin:44% 46%}
-.hero-window img{display:block;width:100%;height:auto;aspect-ratio:1440/680;object-fit:cover;object-position:top;filter:saturate(1.05) contrast(1.02) brightness(1.04)}
-.hero-window:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,#ffffff24 0%,#ffffff08 22%,#ffffff00 44%);box-shadow:inset 0 1px 0 #ffffff30,inset 0 0 0 1px #00000040}
-
 /* ---------- Disclosure rows (FAQ, contents) ---------- */
 summary{border-top:1px solid var(--rule);width:100%;font-size:17px;font-weight:750;letter-spacing:-.02em}
-summary:after{font-size:21px;font-weight:500;line-height:1;content:'+';transition:transform .25s var(--ease);color:var(--dim)}
+summary:after{margin-left:auto;font-size:21px;font-weight:500;line-height:1;content:'+';transition:transform .25s var(--ease);color:var(--dim)}
 details[open] summary:after{transform:rotate(45deg);color:var(--mint)}
 
 /* ---------- More features grid ---------- */
 .more-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,5vw,60px);align-items:end;margin-bottom:34px}
 .more-head p{font-size:16.5px;line-height:1.62;max-width:34em}
 .more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.more-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid var(--rule);border-radius:16px;background:linear-gradient(160deg,#0f1b15 0%,#0b1410 100%);transition:border-color .2s,transform .25s var(--ease),background .2s}
-.more-card:hover{border-color:var(--mint-line);transform:translateY(-2px);background:linear-gradient(160deg,#112018 0%,#0c1612 100%)}
-.more-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--mint-soft);border:1px solid #67e8ac2b;color:var(--mint);margin-bottom:4px}
-.more-icon svg{width:20px;height:20px}
-.more-card h3{font-size:19px;letter-spacing:-.03em;line-height:1.2;color:#f4faf7}
-.more-card p{font-size:14.5px;line-height:1.6;color:var(--dim)}
+.more-card{padding:26px;border-radius:12px;background:var(--surface)}
+.more-card h3{font-size:22px;line-height:1.2}
+.more-card p{margin-top:9px;font-size:16px;line-height:1.6;color:var(--dim)}
 
 /* ---------- How it works ---------- */
 .steps{list-style:none;padding:0;margin:0;counter-reset:step}
 .steps li{counter-increment:step;position:relative;padding:0 0 32px 62px}
 .steps li:last-child{padding-bottom:0}
-.steps li:before{content:'0' counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;border:1px solid #234a38;background:#0e2319;color:var(--mint);font:700 13.5px var(--mono)}
-.steps h3{font-size:21px;letter-spacing:-.03em;margin-bottom:7px;color:#f4faf7}
+.steps li:before{content:'0' counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--surface-2);color:var(--mint);font:700 13.5px var(--mono)}
+.steps h3{font-size:21px;letter-spacing:-.03em;margin-bottom:7px;color:#f5f4f8}
 .steps p{font-size:15.5px;line-height:1.64;max-width:44em}
 
 /* ---------- Cards (guides / hubs / related) ---------- */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.cards a{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:21px 22px;border:1px solid var(--rule);border-radius:14px;background:linear-gradient(165deg,#0f1a14 0%,#0b1410 100%);transition:border-color .2s,transform .25s var(--ease),background .2s}
-.cards a:hover{border-color:var(--mint-line);background:linear-gradient(165deg,#12201800 0%,#0d1813 100%);transform:translateY(-2px);color:inherit}
-.cards b{font-size:16.5px;line-height:1.32;letter-spacing:-.02em;color:#f4faf7}
+.cards a{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px 24px;border-radius:12px;background:var(--surface);transition:background .2s}
+.cards a:hover{background:var(--surface-2);color:inherit}
+.cards b{font-size:16.5px;line-height:1.32;letter-spacing:-.02em;color:#f5f4f8}
 .cards span{font-size:14px;line-height:1.55;color:var(--dim)}
 .cards a:hover b{color:var(--mint)}
 
@@ -53,12 +44,10 @@ details[open] summary:after{transform:rotate(45deg);color:var(--mint)}
   .more-card{padding:21px}
 }
 @media(max-width:1020px){
-  .hero-window{transform:rotateY(-10deg) rotateX(2.4deg) rotateZ(-.7deg)}
   .split,.more-head{grid-template-columns:minmax(0,1fr);gap:30px}
   .more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:720px){
-  .hero-window{transform:rotateY(-7deg) rotateX(1.5deg) rotateZ(-.4deg);border-radius:14px}
   .zone{padding-block:56px}
   h2{font-size:clamp(30px,8.2vw,40px)}
   summary{font-size:16px}
@@ -71,6 +60,5 @@ details[open] summary:after{transform:rotate(45deg);color:var(--mint)}
   .cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 }
 @media(max-width:420px){
-  .hero-window{transform:none;border-radius:13px}
   .cards{grid-template-columns:minmax(0,1fr)}
 }

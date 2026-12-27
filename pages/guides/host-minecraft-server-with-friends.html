@@ -2,7 +2,7 @@
 title: How to Host a Minecraft Server with Friends (Free)
 description: Host a Minecraft Java server on your own PC and give friends a public address with no port forwarding. The real options, what you need, and the steps.
 h1: How to host a Minecraft server with friends
-lede: You can host a Minecraft Java server on your own PC for free. Install Seed Hosting, let the setup guide create a world, turn on the public address, and send friends the address to type into Multiplayer.
+lede: You can host a Minecraft Java server on your own PC for free. Install SeedHost, let the setup guide create a world, turn on the public address, and send friends the address to type into Multiplayer.
 kind: guide
 updated: 2026-12-25
 primary: how to host a minecraft server with friends
@@ -13,7 +13,7 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/play-minecraf
 <aside class="quick">
 <p>If you want to play tonight and you have a PC that can stay on while you play:</p>
 <ul>
-<li>Install <a href="/download">Seed Hosting</a> on the PC that will host. It is free, open source, and runs on Windows or Linux.</li>
+<li>Install <a href="/download">SeedHost</a> on the PC that will host. It is free, open source, and runs on Windows or Linux.</li>
 <li>The setup guide creates a Vanilla, Fabric, Paper, Purpur, Forge or NeoForge server for you. You do not need to install Java first.</li>
 <li>In the Public address step, sign in to playit.gg once. Your world gets an address like <code>something.tun.ply.gg</code>.</li>
 <li>Friends open Minecraft Java, go to Multiplayer, add the server, and paste the address. They install nothing.</li>
@@ -32,18 +32,18 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/play-minecraf
 <tr><td>Minecraft Realms</td><td>Mojang runs a small server for you and you invite friends</td><td>Vanilla play with almost no setup</td><td class="meh">A paid subscription, and no real mod, plugin or file access</td></tr>
 <tr><td>Rented host</td><td>A company runs the server in a data center and you upload the world</td><td>Uptime without owning hardware</td><td class="meh">Monthly cost, and free tiers stop the server when it is empty</td></tr>
 <tr><td>Mojang's server jar on your PC</td><td>You run the official server and forward a port on your router</td><td>Full control, no bill</td><td class="no">Router setup, CGNAT, exposing your home IP</td></tr>
-<tr><td>Seed Hosting on your PC</td><td>An app runs the server, gives it a public address, and handles mods and backups</td><td>Free hosting on hardware you already own</td><td class="meh">Your PC has to be on while people play</td></tr>
+<tr><td>SeedHost on your PC</td><td>An app runs the server, gives it a public address, and handles mods and backups</td><td>Free hosting on hardware you already own</td><td class="meh">Your PC has to be on while people play</td></tr>
 </tbody>
 </table>
 </div>
 
-<p>Realms is the least work and the most money. Running the jar yourself is the most control and the most homework. Seed Hosting sits in between: your hardware, no bill, but Java, the files, the address and backups handled for you. The <a href="/compare/realms-alternative">Realms alternative</a> and <a href="/compare/aternos-alternative">Aternos alternative</a> pages go through those two trades in detail.</p>
+<p>Realms is the least work and the most money. Running the jar yourself is the most control and the most homework. SeedHost sits in between: your hardware, no bill, but Java, the files, the address and backups handled for you. The <a href="/compare/realms-alternative">Realms alternative</a> and <a href="/compare/aternos-alternative">Aternos alternative</a> pages go through those two trades in detail.</p>
 
 <h2 id="what-you-need">What you need</h2>
 
 <h3>Java Edition on every PC</h3>
 
-<p>Minecraft Java Edition is the version that runs on Windows, Mac and Linux and supports servers and mods. Bedrock Edition (phones, consoles, the Windows Store build) cannot join a Java server by default. Seed Hosting has an optional switch that adds Geyser and Floodgate so Bedrock players can join, but for a first server, plan on everyone owning Java Edition.</p>
+<p>Minecraft Java Edition is the version that runs on Windows, Mac and Linux and supports servers and mods. Bedrock Edition (phones, consoles, the Windows Store build) cannot join a Java server by default. SeedHost has an optional switch that adds Geyser and Floodgate so Bedrock players can join, but for a first server, plan on everyone owning Java Edition.</p>
 
 <p>The host and the players need the same game version. A 1.21.1 server turns away a 1.20.1 client, so check that before you send the address.</p>
 
@@ -57,17 +57,17 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/play-minecraf
 
 <p>Download speed barely matters here. Upload does, because every chunk a friend loads travels from your PC to theirs. A few megabits of upload covers two or three players at a render distance of 8 to 12. On a slow asymmetric line, lower the view distance in <code>server.properties</code> and keep the group small.</p>
 
-<h2 id="step-by-step">Step by step with Seed Hosting</h2>
+<h2 id="step-by-step">Step by step with SeedHost</h2>
 
 <ol class="steps">
 <li>
-<p>Download Seed Hosting from <a href="/download">seedhost.org/download</a>. On Windows, unzip the portable build and run <code>SeedHost.exe</code>. On Linux, unpack the <code>.tar.gz</code> and run <code>./seedhost-launch.sh</code>. The builds are unsigned, so Windows SmartScreen may ask you to confirm: choose More info, then Run anyway.</p>
+<p>Download SeedHost from <a href="/download">seedhost.org/download</a>. On Windows, unzip the portable build and run <code>SeedHost.exe</code>. On Linux, unpack the <code>.tar.gz</code> and run <code>./seedhost-launch.sh</code>. The builds are unsigned, so Windows SmartScreen may ask you to confirm: choose More info, then Run anyway.</p>
 </li>
 <li>
-<p>Let the setup guide create a world. Choose Create a new world, then Vanilla for plain survival, Paper for plugins, or Fabric, Forge or NeoForge for mods. Not sure? Vanilla is fine. Pick the Minecraft version your friends run, and set memory. 2 GB is the recommended starting point for a small server; go to 4 GB if you plan on mods. Seed Hosting downloads Mojang's official Java runtime into its own folder if your PC does not already have a compatible one, so Java is not a separate install.</p>
+<p>Let the setup guide create a world. Choose Create a new world, then Vanilla for plain survival, Paper for plugins, or Fabric, Forge or NeoForge for mods. Not sure? Vanilla is fine. Pick the Minecraft version your friends run, and set memory. 2 GB is the recommended starting point for a small server; go to 4 GB if you plan on mods. SeedHost downloads Mojang's official Java runtime into its own folder if your PC does not already have a compatible one, so Java is not a separate install.</p>
 </li>
 <li>
-<p>Turn on the public address. In the Public address step, press Sign in with playit.gg. A sign-in window opens inside the app. Sign in or create a free playit.gg account, then press Approve. Seed Hosting downloads playit's official agent into its own folder and checks its checksum, installs nothing system-wide, and does not touch your router, firewall or startup entries. You do this once per PC, not once per world.</p>
+<p>Turn on the public address. In the Public address step, press Sign in with playit.gg. A sign-in window opens inside the app. Sign in or create a free playit.gg account, then press Approve. SeedHost downloads playit's official agent into its own folder and checks its checksum, installs nothing system-wide, and does not touch your router, firewall or startup entries. You do this once per PC, not once per world.</p>
 </li>
 <li>
 <p>Start the server. Press Start and watch the Console tab until the server reports that it is done loading. The Performance tab shows CPU, memory and tick health if something feels laggy.</p>
@@ -82,7 +82,7 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/play-minecraf
 
 <h2 id="what-your-friends-do">What your friends do</h2>
 
-<p>Friends who only play do not install Seed Hosting. They need Minecraft Java Edition, the right version, the address, and any client mods your world requires.</p>
+<p>Friends who only play do not install SeedHost. They need Minecraft Java Edition, the right version, the address, and any client mods your world requires.</p>
 
 <ol>
 <li>Open Minecraft and choose Multiplayer.</li>
@@ -92,23 +92,23 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/play-minecraf
 
 <p>The address only answers while the server is running on your PC. If a friend gets a connection timeout, check that the server is started and that your PC has not gone to sleep. A version mismatch shows up as an outdated server or client in the server list.</p>
 
-<figure><img src="@@shot-library.webp@@" alt="Seed Hosting home screen showing the Mossy Hollow world running with its join address" width="1180" height="800"><figcaption>Each world on the home screen shows its join address, ready to copy for a friend (sample world).</figcaption></figure>
+<figure><img src="@@shot-library.webp@@" alt="SeedHost home screen showing the Mossy Hollow world running with its join address" width="1180" height="800"><figcaption>Each world on the home screen shows its join address, ready to copy for a friend (sample world).</figcaption></figure>
 
 <h2 id="taking-turns">Let friends host the same world too</h2>
 
-<p>If two or more of you have a PC that can host, you do not have to pick one forever. Seed Hosting can keep a single world in a Multi-host group, and hosting can move between PCs without anyone losing progress.</p>
+<p>If two or more of you have a PC that can host, you do not have to pick one forever. SeedHost can keep a single world in a Multi-host group, and hosting can move between PCs without anyone losing progress.</p>
 
-<p>Make a group for the world in Sharing, then invite friends by username or with a single-use invite link. Everyone who wants to host installs Seed Hosting, on the same version. Only one PC hosts at a time, and the app enforces it: if Maya is hosting, your Start waits and the app tells you who has the world.</p>
+<p>Make a group for the world in Sharing, then invite friends by username or with a single-use invite link. Everyone who wants to host installs SeedHost, on the same version. Only one PC hosts at a time, and the app enforces it: if Maya is hosting, your Start waits and the app tells you who has the world.</p>
 
 <p>When the host presses Stop, the save finishes and the world goes back to the group. The next friend presses Start, gets the verified copy, and the server comes up on their PC. Players reconnect once it is ready. Transfers are encrypted and each snapshot is checked by SHA-256, so a half-copied world cannot quietly become the live one.</p>
 
 <p>One catch worth knowing up front: between sessions the world sits on the group owner's PC, so that PC has to be online and reachable for a handoff. If that is a problem, there are two fixes: <a href="/guides/keep-minecraft-server-online">Keep this group online</a> on a PC that stays on, or the optional paid <a href="/premium">Cloud Sync</a> add-on, which stores the group's world on our server instead. There is a longer walkthrough in <a href="/guides/take-turns-hosting-minecraft-server">taking turns hosting a Minecraft server</a>.</p>
 
-<figure><img src="@@shot-sending.webp@@" alt="Seed Hosting stopping a server and sending the world back to the group" width="1180" height="800"><figcaption>Stop waits for the save and hands the world back to the group before anyone else can start it (sample world).</figcaption></figure>
+<figure><img src="@@shot-sending.webp@@" alt="SeedHost stopping a server and sending the world back to the group" width="1180" height="800"><figcaption>Stop waits for the save and hands the world back to the group before anyone else can start it (sample world).</figcaption></figure>
 
 <h2 id="mods">If you want a modded server</h2>
 
-<p>Choose Fabric, Forge or NeoForge in the setup guide, or pick <strong>Install a modpack</strong> to start from a finished Modrinth pack. To add mods one by one, open the Mods tab. You can search Modrinth, install mods with their dependencies, and Seed Hosting checks downloads against Modrinth's hashes and flags known conflicts. Server mods go in <code>mods/</code>. Client-only mods such as shaders and minimaps go into a separate client pack, which you export and send to friends so their game matches the server.</p>
+<p>Choose Fabric, Forge or NeoForge in the setup guide, or pick <strong>Install a modpack</strong> to start from a finished Modrinth pack. To add mods one by one, open the Mods tab. You can search Modrinth, install mods with their dependencies, and SeedHost checks downloads against Modrinth's hashes and flags known conflicts. Server mods go in <code>mods/</code>. Client-only mods such as shaders and minimaps go into a separate client pack, which you export and send to friends so their game matches the server.</p>
 
 <p>Everyone joining a modded world needs the same client mods and the same Minecraft version, and modpacks want more memory than a vanilla server. The full process is in <a href="/guides/modded-minecraft-server-with-friends">hosting a modded Minecraft server with friends</a>.</p>
 
@@ -118,15 +118,15 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/play-minecraf
 <li>Your PC has to be on. If it sleeps, shuts down or drops off the network, the server is unreachable until it comes back. The world itself stays safe on disk.</li>
 <li>Java Edition, plus the optional Bedrock switch. Phones and consoles cannot join a plain Java server.</li>
 <li>Windows x64 and Linux x64 only. There is no macOS build yet.</li>
-<li>Seed Hosting builds are unsigned. Keep your own backup copies of any world you care about, and test a new setup with a spare world first.</li>
+<li>SeedHost builds are unsigned. Keep your own backup copies of any world you care about, and test a new setup with a spare world first.</li>
 <li>Nobody is paying for a data center here. Someone's PC has to run Minecraft while people play. If your group needs the server up while every PC is off, rent a host or leave a PC on at home.</li>
 </ul>
 
 <h2 id="faq">FAQ</h2>
 
-<details><summary>Can I host a Minecraft server on my PC for free?</summary><p>Yes. The server software is free and Seed Hosting is free and open source, so the only costs are electricity and the use of your own PC while people play. A rented host is the option that costs money.</p></details>
+<details><summary>Can I host a Minecraft server on my PC for free?</summary><p>Yes. The server software is free and SeedHost is free and open source, so the only costs are electricity and the use of your own PC while people play. A rented host is the option that costs money.</p></details>
 
-<details><summary>Do my friends need to install anything to join?</summary><p>No. They need Minecraft Java Edition, the right version and the address. They only install Seed Hosting if they want to take a turn hosting the world.</p></details>
+<details><summary>Do my friends need to install anything to join?</summary><p>No. They need Minecraft Java Edition, the right version and the address. They only install SeedHost if they want to take a turn hosting the world.</p></details>
 
 <details><summary>How much RAM does a Minecraft server need for a few friends?</summary><p>2 GB for the server is a reasonable floor for two to five players, and 4 GB is comfortable with mods. Leave room for the operating system and your own game, so an 8 GB PC works and 16 GB is better.</p></details>
 

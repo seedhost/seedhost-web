@@ -1,84 +1,61 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Download Seed Hosting — Windows and Linux</title>
-<meta name="description" content="Download Seed Hosting for Windows x64 or Linux x64. Free, open-source Minecraft and Rust server manager for taking turns hosting with friends. macOS coming soon.">
-<meta name="theme-color" content="#07100c"><meta property="og:title" content="Download Seed Hosting"><meta property="og:description" content="Free for Windows and Linux x64. Take turns hosting the same Minecraft world on your own PCs."><meta property="og:type" content="website">
+<title>Download SeedHost — Windows and Linux</title>
+<meta name="description" content="Download SeedHost for Windows x64 or Linux x64. Free, open-source Minecraft and Rust server manager for taking turns hosting with friends. macOS coming soon.">
+<meta name="theme-color" content="#16151f"><meta property="og:title" content="Download SeedHost"><meta property="og:description" content="Free for Windows and Linux x64. Take turns hosting the same Minecraft world on your own PCs."><meta property="og:type" content="website">
 <link rel="icon" href="@@seed.png@@">
 <link rel="apple-touch-icon" href="@@seed.png@@">
 <style>@@base.css@@ @@site.css@@
 /* ---------- Download page ---------- */
-.dl{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--rule);background:
- radial-gradient(ellipse 52% 78% at 82% 40%, #30c48d2b, transparent 62%),
- radial-gradient(ellipse 42% 64% at 2% 100%, #1c705023, transparent 68%),
- linear-gradient(118deg,#040b08 0%,#08140e 48%,#040b08 100%)}
-.dl:before{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(#ffffff0d 1px,transparent 1.15px);background-size:26px 26px;-webkit-mask-image:linear-gradient(118deg,#000 0%,#0006 34%,transparent 56%);mask-image:linear-gradient(118deg,#000 0%,#0006 34%,transparent 56%)}
-.dl-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(26px,4vw,58px);align-items:center;padding:clamp(24px,3.4vw,48px) 0 clamp(58px,6vw,88px)}
-.pitch{max-width:540px;position:relative;z-index:2}
-.pitch h1{font-size:clamp(46px,5.4vw,78px);line-height:.99;letter-spacing:-.052em;margin:14px 0 16px}
-.pitch>p{color:#d4e1da;font-size:clamp(16px,1.22vw,18.5px);line-height:1.6;max-width:29em;text-wrap:pretty}
-.platforms{display:grid;gap:11px;margin-top:28px}
-.osc{position:relative;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:14px 14px 14px 16px;border:1px solid #24362d;border-radius:14px;background:#0b1712d4;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .2s,background .2s,transform .22s var(--ease)}
-.osc>svg{width:42px;height:42px;padding:10px;border-radius:11px;background:#11241b;color:#cfe2da}
-.osc h2{font-size:17px;letter-spacing:-.022em;margin:0;line-height:1.25}
-.osc .meta{display:block;color:var(--dim);font:12.5px/1.5 var(--mono);margin-top:2px}
-.osc .btn{min-height:44px;padding:0 16px;font-size:14px;border-radius:10px;box-shadow:none}
-.osc .btn svg{width:17px;height:17px}
-.osc.mine{border-color:#67e8ac66;background:#0f2019ea;box-shadow:0 0 0 1px #67e8ac24,0 20px 50px -22px #000c}
-.osc.mine>svg{background:#143023;color:var(--mint)}
-.osc .you{display:none;position:absolute;top:-9px;left:64px;padding:1px 8px;border-radius:20px;background:var(--mint);color:var(--mint-ink);font:700 10px/1.7 var(--mono);letter-spacing:.07em;text-transform:uppercase}
-.osc.mine .you{display:block}
-.osc:not(.mine) .btn{color:#f2f8f5;background:#ffffff0c;border:1px solid var(--rule-strong)}
-.osc:not(.mine) .btn:hover{background:#ffffff18;color:#fff}
-.osc.soon h2{color:#c4d3cc}
-.osc.soon .follow{display:inline-flex;align-items:center;gap:6px;color:var(--mint);font-size:14px;font-weight:700;min-height:44px;padding:0 6px}
+.dl{border-bottom:1px solid var(--rule);overflow-x:clip}
+.dl-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center;padding:clamp(24px,3vw,44px) 0 clamp(56px,6vw,88px)}
+.pitch h1{font-size:clamp(42px,5vw,72px);line-height:1.02;margin:0 0 18px}
+.pitch>p{color:var(--dim);font-size:clamp(16.5px,1.25vw,18.5px);line-height:1.55;max-width:31em;text-wrap:pretty}
+.platforms{margin-top:30px;border-top:1px solid var(--rule)}
+.osc{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:16px;min-height:84px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.osc>svg{width:28px;height:28px;color:var(--dim)}
+.osc h2{font-size:22px;line-height:1.2}
+.osc .meta{display:block;color:var(--dim);font-size:14.5px;line-height:1.5}
+.osc .btn{min-height:48px;padding:0 20px;font-size:15px}
+.osc.mine>svg{color:var(--mint)}
+.osc .you{display:none}
+.osc.mine .meta:after{content:' · your system';color:var(--mint)}
+.osc:not(.mine) .btn{color:var(--ink);background:none;border:1px solid var(--rule-strong)}
+.osc:not(.mine) .btn:hover{background:#ffffff14;border-color:#fff}
+.osc.soon h2{color:var(--dim)}
+.osc.soon .follow{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:15px;font-weight:650;min-height:44px}
 .osc.soon .follow svg{width:15px;height:15px}
-.osc.soon .follow:hover{color:var(--mint-hi)}
-.fine{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:18px;font-size:13.5px;color:var(--dim)}
+.fine{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px;font-size:14px;color:var(--dim)}
 .fine a{display:inline-flex;align-items:center;min-height:32px}
 .fine a:hover{color:var(--mint)}
-.dl-art{position:relative;perspective:2000px;width:calc(100% + clamp(0px,3.6vw,54px));margin-right:calc(clamp(0px,3.6vw,54px) * -1);z-index:2}
-.dl-art:before{content:'';position:absolute;inset:7% 6% 2% 2%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,#4cd8a63d,#38b2d21a 50%,transparent 72%);filter:blur(46px)}
-.dl-art .hero-window:after{background:linear-gradient(118deg,#ffffff24 0%,#ffffff08 22%,#ffffff00 44%)}
-.dl-chip{position:absolute;left:8%;bottom:9%;display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;border:1px solid #67e8ac52;background:#07110de6;backdrop-filter:blur(10px);box-shadow:0 14px 36px -12px #000c;font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#e2f3eb;z-index:3;pointer-events:none}
-.dl-chip i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px #67e8accc}
+/* The app in front of the world it runs */
+.dl-art{position:relative;margin-right:calc((100vw - min(88vw,1220px))/-2);padding:clamp(34px,5vw,84px) 0 clamp(34px,5vw,84px) clamp(26px,4vw,64px);overflow:hidden;border-radius:14px 0 0 14px}
+.dl-art .valley{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.dl-art .hero-window{position:relative;width:128%;border-radius:11px;overflow:hidden;box-shadow:0 24px 60px #0b0a12b3}
+.dl-art .hero-window img{display:block;width:100%;height:auto}
 .whatsnew .more-head{margin-bottom:28px}
-.whatsnew .plain{margin-top:24px}
-.install{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,48px)}
+.whatsnew .plain{margin-top:26px}
+.install{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,56px)}
 .install>div:first-child{grid-column:1/-1}
-.install h2{margin:0}
-.install h3{font-size:18px;letter-spacing:-.022em;margin:0 0 12px;display:flex;align-items:center;gap:10px;color:#f4faf7}
-.install h3 svg{width:21px;height:21px;color:var(--mint)}
-.install ol,.install ul{margin:0;padding-left:20px;color:var(--dim);font-size:15px;line-height:1.62}
+.install h3{font-size:22px;margin:0 0 12px;display:flex;align-items:center;gap:11px}
+.install h3 svg{width:22px;height:22px;color:var(--dim)}
+.install ol,.install ul{margin:0;padding-left:20px;color:var(--dim);font-size:16px;line-height:1.6}
 .install ol{list-style:decimal}.install ul{list-style:disc}
-.install li{margin-bottom:8px;padding-left:3px}.install li::marker{color:#6f857b}
-.install code{font:13.5px var(--mono);color:#e6efeb;background:#ffffff0d;border:1px solid var(--rule);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
-.install .pkg{margin-top:12px;font-size:13.5px;color:var(--dim);line-height:1.62}
+.install li{margin-bottom:8px;padding-left:3px}
+.install code{font:14px var(--mono);color:var(--ink);background:#ffffff12;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.install :is(.pkg,.note){margin-top:14px;font-size:15px;color:var(--dim);line-height:1.6}
 .install .pkg a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
-.install .note{margin-top:12px;font-size:13.5px;color:#9db1a7;border-left:2px solid #f2b84b80;padding-left:11px}
 @media(max-width:1080px){
- .dl-grid{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:22px}
- .pitch{max-width:660px}
- .dl-art{width:100%;margin-right:0;max-width:760px}
- .dl-art .hero-window{transform:rotateY(-10deg) rotateX(2.4deg) rotateZ(-.7deg)}
+ .dl-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+ .pitch{max-width:680px}
+ .dl-art{width:100vw;margin-inline:calc((100% - 100vw)/2);border-radius:0;padding:44px 0 44px 6vw}
+ .dl-art .hero-window{width:112%}
 }
-@media(max-width:900px){.install{grid-template-columns:minmax(0,1fr);gap:30px}}
-@media(max-width:700px){
- .dl-grid{padding:16px 0 48px;gap:28px}
- .pitch h1{font-size:clamp(40px,10.6vw,60px)}
- .osc{grid-template-columns:40px 1fr;gap:12px;padding:14px}
- .osc>svg{width:38px;height:38px;padding:9px}
- .osc .btn,.osc.soon .follow{grid-column:1/-1;width:100%;justify-content:center}
- .osc.soon .follow{justify-content:center;border:1px solid #67e8ac2e;border-radius:10px;min-height:44px}
- .osc .you{left:60px}
- .dl-art .hero-window{transform:rotateY(-7deg) rotateX(1.5deg) rotateZ(-.4deg);border-radius:14px}
- .dl-chip{left:5%;bottom:6%;font-size:11.5px;padding:8px 12px}
-}
-@media(max-width:420px){
- .osc{grid-template-columns:38px 1fr}
- .osc.soon .follow{justify-content:flex-start;border:none;padding:0}
- .dl-art .hero-window{transform:none;border-radius:13px}
- .fine{gap:8px 16px;font-size:13px}
+@media(max-width:900px){.install{grid-template-columns:minmax(0,1fr);gap:34px}}
+@media(max-width:560px){
+ .osc{grid-template-columns:28px 1fr auto;gap:12px}.osc .btn{padding:0 15px}.osc .btn svg{display:none}
+ .dl-art .hero-window{width:170%}
 }
 </style></head><body id="top">
 @@icons.svg@@
@@ -87,9 +64,8 @@
 <nav id="nav" aria-label="Main"><a href="index.html#setup">How it works</a><a href="index.html#features">Features</a><a href="index.html#faq">FAQ</a></nav>
 <div class="actions"><a class="ghlink" href="https://github.com/seedhost/seedhost" aria-label="GitHub"><svg><use href="#gh"/></svg><span>Star on GitHub</span></a><button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 <div class="wrap dl-grid"><div class="pitch">
-<div class="label"><span data-version>Latest stable</span> · Free and open source</div>
-<h1 id="dl-title">Download Seed Hosting</h1>
-<p>Pick your system. Everyone who hosts the world needs the same version — and <strong>Update &amp; restart</strong> inside the app keeps you current.</p>
+<h1 id="dl-title">Download SeedHost</h1>
+<p>Free and open source. Everyone who hosts the world needs the same version (<span data-version>the latest one</span>), and the app tells you when there’s a new one.</p>
 <div class="platforms">
 <article class="osc" id="win"><svg><use href="#os-win"/></svg><div><h2>Windows</h2><span class="meta">x64 · ZIP</span></div><a class="btn" data-asset="win" href="https://github.com/seedhost/seedhost/releases/latest"><svg><use href="#down"/></svg>Download</a><span class="you">Your system</span></article>
 <article class="osc" id="linux"><svg><use href="#os-linux"/></svg><div><h2>Linux</h2><span class="meta">x64 · tar.gz</span></div><a class="btn" data-asset="linux" href="https://github.com/seedhost/seedhost/releases/latest"><svg><use href="#down"/></svg>Download</a><span class="you">Your system</span></article>
@@ -97,9 +73,9 @@
 </div>
 <div class="fine row"><a class="star" href="https://github.com/seedhost/seedhost"><svg><use href="#gh"/></svg>Star on GitHub</a><a data-asset="sums" href="https://github.com/seedhost/seedhost/releases/latest">SHA-256 checksums</a><a href="https://github.com/seedhost/seedhost/releases/latest">Release notes</a><a href="https://github.com/seedhost/seedhost/releases">All releases</a></div>
 </div>
-<figure class="dl-art" aria-label="Seed Hosting Home screen">
-<div class="hero-window"><img src="@@home.webp@@" width="1440" height="900" alt="Seed Hosting Home showing three worlds with pixel-art landscapes, and join addresses"></div>
-<div class="dl-chip"><i></i>Seed Hosting · Home</div>
+<figure class="dl-art">
+<picture><source type="image/avif" srcset="@@world-valley-s.avif@@ 1280w, @@world-valley.avif@@ 1920w" sizes="(max-width:1080px) 100vw, 60vw"><img class="valley" srcset="@@world-valley-s.webp@@ 1280w, @@world-valley.webp@@ 1920w" sizes="(max-width:1080px) 100vw, 60vw" src="@@world-valley-s.webp@@" width="1920" height="960" alt="A castle on a cliff in front of a wide valley and a snowy mountain range in Minecraft"></picture>
+<div class="hero-window"><img src="@@app-overview.webp@@" width="1770" height="960" alt="SeedHost Overview of a running world with players online, memory, uptime, and the Voice chat and Far terrain switches"></div>
 </figure>
 </div>
 </section>
@@ -111,22 +87,22 @@
 </defs></svg>
 
 <section class="wrap zone whatsnew" id="new">
-<div class="more-head"><div><div class="label">Newest version · <span data-version>Latest stable</span></div><h2>Always up to date.</h2></div><p>The download buttons on this page always give you the newest stable release. After that, Seed Hosting tells you in the app when an update is ready.</p></div>
+<div class="more-head"><div><h2>Recently added</h2></div><p>The newest stable version is <span data-version>on GitHub</span>, and the buttons on this page always give you that one. After that, SeedHost tells you in the app when an update is ready.</p></div>
 <div class="more-grid">
-<article class="more-card"><div class="more-icon"><svg><use href="#backup"/></svg></div><h3>Backups while you play</h3><p>A running Minecraft server is backed up every 2 hours without stopping it, and again when you stop. The last 5 backups are kept, or up to 20.</p></article>
-<article class="more-card"><div class="more-icon"><svg><use href="#friends"/></svg></div><h3>Easier for friends to host</h3><p>A friend can press Start without setting up Java first, and any member can host Forge and NeoForge worlds.</p></article>
-<article class="more-card"><div class="more-icon"><svg><use href="#box"/></svg></div><h3>More to host</h3><p>Create Vanilla, Fabric, Paper, Purpur, Forge and NeoForge servers, install Modrinth modpacks, or set up a Rust server.</p></article>
+<article class="more-card"><h3>Far terrain</h3><p>One switch adds Distant Horizons and SeedGen, for the server and for your friends’ client pack, in versions that work together.</p></article>
+<article class="more-card"><h3>Voice chat</h3><p>One switch adds Simple Voice Chat with a public address, so friends outside your network can hear each other.</p></article>
+<article class="more-card"><h3>Complete client packs</h3><p>When a mod your friends need depends on another mod, that one is added to their pack too, so the game starts the first time.</p></article>
 </div>
 <a class="plain" href="https://github.com/seedhost/seedhost/releases/latest">Read the release notes <svg><use href="#out"/></svg></a>
 </section>
 
 <section class="wrap zone install" id="install">
-<div><div class="label">After you download</div><h2>Up and running in a minute.</h2></div>
-<div><h3><svg><use href="#os-win"/></svg>Windows</h3><ol><li>Extract the ZIP to a folder you keep.</li><li>Run <code>SeedHost.exe</code>.</li></ol><p class="pkg">Or install via <a href="https://github.com/seedhost/scoop-bucket">Scoop</a>: <code>scoop bucket add seedhost https://github.com/seedhost/scoop-bucket</code> then <code>scoop install seedhost</code>.</p><p class="note">Seed Hosting isn’t code-signed yet. If Windows shows a SmartScreen warning, choose More info, then Run anyway.</p></div>
-<div><h3><svg><use href="#os-linux"/></svg>Linux</h3><ol><li>Extract the tar.gz.</li><li>Run <code>./seedhost-launch.sh</code>, or <code>./install-launcher.sh</code> to add it to your app menu.</li></ol><p class="note">Needs a desktop keyring such as GNOME Keyring. Seed Hosting won’t store keys in plain text. If Ubuntu 23.10 or newer blocks the app, run <code>sudo ./seedhost-launch.sh --allow-sandbox</code> once in its folder.</p></div>
+<div><h2>After you download</h2></div>
+<div><h3><svg><use href="#os-win"/></svg>Windows</h3><ol><li>Extract the ZIP to a folder you keep.</li><li>Run <code>SeedHost.exe</code>.</li></ol><p class="pkg">Or install via <a href="https://github.com/seedhost/scoop-bucket">Scoop</a>: <code>scoop bucket add seedhost https://github.com/seedhost/scoop-bucket</code> then <code>scoop install seedhost</code>.</p><p class="note">SeedHost isn’t code-signed yet. If Windows shows a SmartScreen warning, choose More info, then Run anyway.</p></div>
+<div><h3><svg><use href="#os-linux"/></svg>Linux</h3><ol><li>Extract the tar.gz.</li><li>Run <code>./seedhost-launch.sh</code>, or <code>./install-launcher.sh</code> to add it to your app menu.</li></ol><p class="note">Needs a desktop keyring such as GNOME Keyring. SeedHost won’t store keys in plain text. If Ubuntu 23.10 or newer blocks the app, run <code>sudo ./seedhost-launch.sh --allow-sandbox</code> once in its folder.</p></div>
 <div><h3><svg><use href="#friends"/></svg>Hosting with friends</h3><ul><li>Install the same version on every PC that hosts.</li><li>Keep your own backups of worlds you care about.</li><li>For hand-offs, keep the PC that stores the group’s world on, or keep the group in <a href="/premium">SeedHost Cloud</a> (paid add-on).</li><li>Update later from Settings → App → Updates.</li></ul></div>
 </section>
-<footer class="wrap bottom"><a class="brand" href="index.html" aria-label="SeedHost home"><img src="@@seed.png@@" alt="" width="30" height="30"><svg class="brand-word" viewBox="0 0 180 32" aria-hidden="true"><use href="#seed-wordmark"/></svg></a><div class="row"><a href="index.html">Home</a><a href="https://github.com/seedhost/seedhost">GitHub</a><a href="https://github.com/seedhost/seedhost/issues">Get help</a><a href="/premium">Premium</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></div><p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Seed Hosting is free, open-source software under the MIT license.</p></footer>
+<footer class="wrap bottom"><a class="brand" href="index.html" aria-label="SeedHost home"><img src="@@seed.png@@" alt="" width="30" height="30"><svg class="brand-word" viewBox="0 0 180 32" aria-hidden="true"><use href="#seed-wordmark"/></svg></a><div class="row"><a href="index.html">Home</a><a href="https://github.com/seedhost/seedhost">GitHub</a><a href="https://github.com/seedhost/seedhost/issues">Get help</a><a href="/premium">Premium</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></div><p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. SeedHost is free, open-source software under the MIT license.</p></footer>
 <script>
 const $=s=>document.querySelector(s);
 const menu=value=>{$('#nav').classList.toggle('open',value);$('.menu').setAttribute('aria-expanded',String(value))};

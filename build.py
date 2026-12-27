@@ -76,7 +76,7 @@ def text_of(html):
     return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', html))).strip()
 
 
-ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Seed Hosting', 'alternateName': 'SeedHost', 'url': SITE + '/', 'sameAs': [REPO]}
+ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'SeedHost', 'alternateName': 'Seed Hosting', 'url': SITE + '/', 'sameAs': [REPO]}
 
 
 def faq_ld(html):
@@ -142,7 +142,7 @@ for src, url_path, out_file in TOOL_PAGES:
 
 
 guides, compares = ordered('guides', GUIDE_ORDER), ordered('compare', COMPARE_ORDER)
-TITLES = {'/': 'Seed Hosting home', '/download': 'Download Seed Hosting', '/guides/': 'Minecraft server guides',
+TITLES = {'/': 'SeedHost home', '/download': 'Download SeedHost', '/guides/': 'Minecraft server guides',
           '/tools/': 'Free Minecraft server tools',
           **{p: c['meta']['h1'] for p, c in content.items()},
           **{p: t['meta']['h1'] for p, t in tools_meta.items()}}
@@ -166,7 +166,7 @@ MENU_JS = ("<script>const n=document.getElementById('nav'),b=document.querySelec
            "const set=v=>{n.classList.toggle('open',v);b.setAttribute('aria-expanded',String(v))};"
            "b.onclick=()=>set(!n.classList.contains('open'));document.addEventListener('click',e=>{if(!e.target.closest('.menu'))set(false)});"
            "document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});</script>")
-GETBOX = ('<section class="getbox" aria-labelledby="get-title"><div><h2 id="get-title">Try Seed Hosting free</h2>'
+GETBOX = ('<section class="getbox" aria-labelledby="get-title"><div><h2 id="get-title">Try SeedHost free</h2>'
           '<p>Run your server on your own PC, add a public address without port forwarding and let friends take over hosting. '
           'Windows and Linux x64, open source.</p></div><div class="row"><a class="btn" href="/download"><svg><use href="#down"/></svg>Download free</a>'
           '<a class="plain" href="/features">See all features</a></div></section>')
@@ -175,7 +175,7 @@ GETBOX = ('<section class="getbox" aria-labelledby="get-title"><div><h2 id="get-
 def head(title, desc, path, og_type, extra_ld, extra_css=''):
     return ('<!doctype html>\n<html lang="en"><head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{escape(title)}</title>\n<meta name="description" content="{escape(desc)}">\n'
-            '<meta name="theme-color" content="#07100c"><meta name="robots" content="max-image-preview:large">'
+            '<meta name="theme-color" content="#16151f"><meta name="robots" content="max-image-preview:large">'
             f'<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}">'
             f'<meta property="og:type" content="{og_type}">\n<link rel="icon" href="@@seed.png@@"><link rel="apple-touch-icon" href="@@seed.png@@">\n'
             f'<style>@@base.css@@ @@site.css@@\n@@article.css@@{extra_css}</style>' + ld(*extra_ld) + '</head><body>\n@@icons.svg@@\n')
@@ -204,7 +204,7 @@ def render_content(c):
                'headline': m['h1'], 'description': m['description'], 'url': SITE + path, 'mainEntityOfPage': SITE + path,
                'dateModified': m['updated'], 'datePublished': m.get('published', m['updated']),
                'author': ORG, 'publisher': ORG, 'image': SITE + '@@og.jpg@@', 'inLanguage': 'en',
-               'about': {'@type': 'SoftwareApplication', 'name': 'Seed Hosting', 'url': SITE + '/'}}
+               'about': {'@type': 'SoftwareApplication', 'name': 'SeedHost', 'url': SITE + '/'}}
     data = [article, crumbs_ld(trail)] + ([faq_ld(body)] if faq_ld(body) else [])
     related = [p.strip() for p in m['related'].split(',') if p.strip()]
     minutes = max(1, round(c['words'] / 220))
@@ -246,9 +246,9 @@ def render_tools_hub():
     items = [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + p, 'name': TITLES[p]} for i, p in enumerate(tool_list)]
     data = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Free Minecraft server tools', 'url': SITE + '/tools/',
              'description': DESCS['/tools/'], 'publisher': ORG, 'mainEntity': {'@type': 'ItemList', 'itemListElement': items}}, crumbs_ld(trail)]
-    html = (head('Free Minecraft Server Tools & Calculators | Seed Hosting', DESCS['/tools/'], '/tools/', 'website', data) + HEADER +
+    html = (head('Free Minecraft Server Tools & Calculators | SeedHost', DESCS['/tools/'], '/tools/', 'website', data) + HEADER +
             '<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i>/</i><span aria-current="page">Tools</span></nav>'
-            '<div class="dochead"><h1>Free Minecraft server tools</h1><p class="lede">Browser-based calculators and config builders using the same hardware-aware formulas built into Seed Hosting. No account, no ads.</p></div>'
+            '<div class="dochead"><h1>Free Minecraft server tools</h1><p class="lede">Browser-based calculators and config builders using the same hardware-aware formulas built into SeedHost. No account, no ads.</p></div>'
             '<div class="hub"><h2 id="calculators">Calculators &amp; generators</h2>' + cards(tool_list) +
             '<h2 id="sharing">Hosting with friends</h2>' + cards(['/join', '/guides/host-minecraft-server-with-friends', '/guides/take-turns-hosting-minecraft-server']) +
             '</div>' + GETBOX + '</main>' + FOOTER + MENU_JS + '</body></html>')
@@ -261,7 +261,7 @@ def render_hub():
     data = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Minecraft server guides', 'url': SITE + '/guides/',
              'description': DESCS['/guides/'], 'publisher': ORG, 'mainEntity': {'@type': 'ItemList', 'itemListElement': items}}, crumbs_ld(trail)]
     desc = 'Guides for hosting Minecraft with friends on your own PC: no port forwarding, taking turns hosting, mods, Bedrock crossplay, backups and keeping a server online.'
-    html = (head('Minecraft Server Guides: Host with Friends | Seed Hosting', desc, '/guides/', 'website', data) + HEADER +
+    html = (head('Minecraft Server Guides: Host with Friends | SeedHost', desc, '/guides/', 'website', data) + HEADER +
             '<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i>/</i><span aria-current="page">Guides</span></nav>'
             '<div class="dochead"><h1>Minecraft server guides</h1><p class="lede">How to host Minecraft with your friends on your own computers: '
             'getting a server online, letting people join without port forwarding, sharing hosting, mods, Bedrock players and backups.</p></div>'
@@ -326,7 +326,7 @@ HEADLINE_FONT = publish('funnel.woff2')  # only the home page uses it
 
 def social(path, title):
     return (f'<link rel="canonical" href="{SITE}{path}">'
-            f'<meta property="og:url" content="{SITE}{path}"><meta property="og:site_name" content="Seed Hosting">'
+            f'<meta property="og:url" content="{SITE}{path}"><meta property="og:site_name" content="SeedHost">'
             f'<meta property="og:image" content="{SITE}{og}"><meta property="og:image:width" content="1200">'
             f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="{escape(title)}">'
             f'<meta name="twitter:card" content="summary_large_image">')
@@ -380,7 +380,7 @@ def finish(page, path, name):
 
 # Structured data for the home and download pages.
 SHOTS = [SITE + publish(n) for n in ('home.webp', 'setup.webp', 'backups.webp', 'appearance.webp')]
-APP = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'Seed Hosting',
+APP = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'SeedHost',
        'alternateName': 'SeedHost', 'url': SITE + '/', 'downloadUrl': SITE + '/download',
        'description': 'Free, open-source desktop app for running a Minecraft Java or Rust server on your own PC and taking turns hosting the same world with friends.',
        'applicationCategory': 'GameApplication', 'applicationSubCategory': 'Minecraft server manager',
@@ -388,7 +388,7 @@ APP = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': 
        'license': 'https://opensource.org/licenses/MIT', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
        'image': SITE + og, 'thumbnailUrl': SITE + FAVICON, 'screenshot': SHOTS, 'author': ORG, 'publisher': ORG, 'codeRepository': REPO,
        'releaseNotes': f'{REPO}/releases/latest'}
-SITE_LD = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Seed Hosting', 'alternateName': 'SeedHost', 'url': SITE + '/', 'publisher': ORG}
+SITE_LD = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#site', 'name': 'SeedHost', 'alternateName': 'Seed Hosting', 'url': SITE + '/', 'publisher': ORG}
 ORG_LD = {'@context': 'https://schema.org', **ORG, 'logo': SITE + FAVICON}
 
 built = {}
@@ -440,8 +440,8 @@ urls = [p for p in order if p in built] + sorted(p for p in built if p not in or
 # IndexNow (Bing, Yandex, Seznam, Naver): the key file proves we own the site; the deploy pings the sitemap's URLs.
 (dist / f'{INDEXNOW_KEY}.txt').write_text(INDEXNOW_KEY, encoding='utf8')
 # llms.txt: a plain summary for AI search tools (ChatGPT search, Perplexity, Claude...).
-lines = ['# Seed Hosting', '',
-         '> Seed Hosting is a free, open-source (MIT) desktop app for Windows x64 and Linux x64 that runs a Minecraft Java '
+lines = ['# SeedHost', '',
+         '> SeedHost is a free, open-source (MIT) desktop app for Windows x64 and Linux x64 that runs a Minecraft Java '
          'Edition or Rust server on your own PC and lets friends take turns hosting the same world. When the host stops, the next '
          'friend presses Start and gets the latest verified copy. It adds a public join address through playit.gg without '
          'port forwarding, installs Modrinth mods and modpacks, backs up while you play and can let Bedrock players join through Geyser. '

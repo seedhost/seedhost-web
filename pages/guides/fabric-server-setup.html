@@ -56,21 +56,21 @@ related: /guides/modded-minecraft-server-with-friends, /guides/playit-gg-minecra
 </ul>
 <p>Players need Fabric on their own launcher plus every both-sides mod. Sorting this out for a group, and sharing the client mods, is the subject of <a href="/guides/modded-minecraft-server-with-friends">hosting a modded server with friends</a>.</p>
 
-<h2 id="with-seedhost">The one-click route with Seed Hosting</h2>
-<p>Seed Hosting is a free, open source desktop app for Windows x64 and Linux x64 that runs a Minecraft Java server on your PC. Its setup guide creates a Fabric server for you from Fabric's own downloads.</p>
+<h2 id="with-seedhost">The one-click route with SeedHost</h2>
+<p>SeedHost is a free, open source desktop app for Windows x64 and Linux x64 that runs a Minecraft Java server on your PC. Its setup guide creates a Fabric server for you from Fabric's own downloads.</p>
 <ol class="steps">
-<li>Install Seed Hosting from <a href="/download">the download page</a> and open the setup guide. Choose <strong>Create a new world</strong>.</li>
+<li>Install SeedHost from <a href="/download">the download page</a> and open the setup guide. Choose <strong>Create a new world</strong>.</li>
 <li>Pick <strong>Fabric</strong> and a Minecraft version. The latest release is selected; older ones are under <strong>Show older versions</strong>. Memory is a menu, with 2 GB recommended.</li>
 <li>Press <strong>Create my world</strong>. Doing so is your agreement to the Minecraft EULA, which is stated beside the button. If you don't have a compatible Java, the app downloads Mojang's official runtime into its own folder. It doesn't install Java system-wide.</li>
 <li>Open the Mods tab and press <strong>Browse Modrinth</strong>. Search, install, and let it resolve dependencies, which is usually how Fabric API arrives. Downloads are checked against Modrinth's SHA-512 hashes, and declared conflicts are reported first.</li>
 <li>Server mods land in <code>mods/</code>. Client-only mods go into a separate client pack, and <strong>Export client pack</strong> gives your friends exactly those files.</li>
 <li>Start the server. Signing in once with playit.gg gives it a public address, covered in <a href="/guides/playit-gg-minecraft-server">the playit.gg guide</a>.</li>
 </ol>
-<figure><img src="@@app1.webp@@" alt="Seed Hosting Mods tab with Lithium and Fabric API as server mods and Sodium and Iris Shaders in the client pack" width="1180" height="800"><figcaption>Server mods and the client pack, kept apart in the Mods tab (sample world).</figcaption></figure>
+<figure><img src="@@app1.webp@@" alt="SeedHost Mods tab with Lithium and Fabric API as server mods and Sodium and Iris Shaders in the client pack" width="1180" height="800"><figcaption>Server mods and the client pack, kept apart in the Mods tab (sample world).</figcaption></figure>
 <p>Later, <strong>Update all</strong> takes a world backup first and reports which updates failed. <strong>Optimize server</strong> sets memory flags and <code>server.properties</code> for your hardware, adds performance mods, and can be undone exactly.</p>
 
 <h2 id="limits">Honest limits</h2>
-<p>Seed Hosting picks the newest stable Fabric Loader for your Minecraft version, so pinning an older loader is easier by hand. The setup guide also creates Vanilla, Paper, Purpur, Forge and NeoForge servers; Quilt servers come in through Import. It's a desktop app: the Linux build needs a desktop session with a secret store such as gnome-keyring, so a headless VPS is better served by the command-line steps above.</p>
+<p>SeedHost picks the newest stable Fabric Loader for your Minecraft version, so pinning an older loader is easier by hand. The setup guide also creates Vanilla, Paper, Purpur, Forge and NeoForge servers; Quilt servers come in through Import. It's a desktop app: the Linux build needs a desktop session with a secret store such as gnome-keyring, so a headless VPS is better served by the command-line steps above.</p>
 <p>It's unsigned software with no macOS build yet. Mods can run any code, so only install jars you trust, and keep your own backup before adding a large modpack.</p>
 
 <h2 id="faq">FAQ</h2>

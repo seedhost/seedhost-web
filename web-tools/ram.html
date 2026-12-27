@@ -1,5 +1,5 @@
 <!--tool
-title: Minecraft Server RAM Calculator | Seed Hosting
+title: Minecraft Server RAM Calculator | SeedHost
 description: Calculate exact Minecraft server RAM for Vanilla, Fabric, Paper, Forge and NeoForge based on mods, players, view distance and your PC memory.
 h1: Minecraft server RAM calculator
 lede: Estimate a realistic Java heap range from your server type, mod count, player count, view distance and total PC memory.
@@ -12,7 +12,7 @@ related: /tools/jvm-flags-generator, /tools/server-properties-generator, /guides
     <div class="field">
       <div class="field-row"><label for="ram-total">Total PC RAM</label><span class="val" id="ram-total-v">16 GB</span></div>
       <input id="ram-total" type="range" min="4" max="64" step="2" value="16">
-      <span class="help">Seed Hosting caps server heap at 60% of PC RAM and always leaves at least 2 GB for your OS.</span>
+      <span class="help">SeedHost caps server heap at 60% of PC RAM and always leaves at least 2 GB for your OS.</span>
     </div>
     <div class="field">
       <label for="ram-loader">Server software</label>
@@ -62,13 +62,13 @@ related: /tools/jvm-flags-generator, /tools/server-properties-generator, /guides
 
 <article class="prose">
   <h2 id="how-it-works">How this calculator works</h2>
-  <p>This calculator uses the exact same formula built into Seed Hosting's one-click <strong>Optimize server</strong> planner. It starts with a base heap (2 GB for Vanilla, Fabric, Quilt, Paper and Purpur; 3 GB for heavier Forge and NeoForge loaders), adds per-mod overhead (16 MB per Fabric/Paper mod/plugin or 24 MB per Forge/NeoForge mod), and adds player chunk memory scaled by <code>(view-distance / 10)²</code>.</p>
+  <p>This calculator uses the exact same formula built into SeedHost's one-click <strong>Optimize server</strong> planner. It starts with a base heap (2 GB for Vanilla, Fabric, Quilt, Paper and Purpur; 3 GB for heavier Forge and NeoForge loaders), adds per-mod overhead (16 MB per Fabric/Paper mod/plugin or 24 MB per Forge/NeoForge mod), and adds player chunk memory scaled by <code>(view-distance / 10)²</code>.</p>
   <p>Allocating too much RAM to Minecraft can actually hurt performance by causing longer garbage-collection pauses or starving your operating system. On a home PC where you also run the Minecraft client, leaving room for Windows or Linux and the game itself matters just as much as the server heap.</p>
   <h2 id="faq">Frequently asked questions</h2>
   <details><summary>How much RAM do I need for a Vanilla server with 5 friends?</summary><p>With 5 players at the default view distance of 10 chunks, 2.5 to 3.5 GB of Java heap is plenty for Vanilla or Fabric. You do not need 8 or 16 GB for a small friend group.</p></details>
   <details><summary>Why should I not give Minecraft all of my PC's RAM?</summary><p>Your operating system, Java's non-heap overhead, and your own Minecraft client (if you play on the same PC) all need physical memory. Giving the server more than ~60% of total RAM risks disk swapping and lag spikes.</p></details>
   <details><summary>Does Fabric use less RAM than Forge or NeoForge?</summary><p>Generally yes. Fabric's lighter loader and performance mods like Lithium and FerriteCore usually run comfortably with 1 to 2 GB less heap than an equivalent Forge modpack.</p></details>
-  <details><summary>Can Seed Hosting configure RAM and JVM flags for me automatically?</summary><p>Yes. In Seed Hosting, press <strong>Optimize server</strong> on your world's Overview tab to apply hardware-aware memory settings, tuned G1GC flags, and server.properties adjustments with one-click byte-exact Undo.</p></details>
+  <details><summary>Can SeedHost configure RAM and JVM flags for me automatically?</summary><p>Yes. In SeedHost, press <strong>Optimize server</strong> on your world's Overview tab to apply hardware-aware memory settings, tuned G1GC flags, and server.properties adjustments with one-click byte-exact Undo.</p></details>
 </article>
 <script>
 (function(){

@@ -1,4 +1,4 @@
-// Captures every app screenshot on the site from a local Seed Hosting 1.1.5+ checkout (npm run build first).
+// Captures every app screenshot on the site from a local SeedHost 1.1.7+ checkout (npm run build first).
 // Usage: SEEDHOST_REPO=/path/to/seedhost node studio/capture.mjs, then python studio/shots.py to write the .webp files.
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -102,6 +102,10 @@ function scene(who, phase) {
     f.responses.listSnapshots = { value: backups };
     srv.snapshotId = backups[0].id;
     d.hostingPrefs = { ...d.hostingPrefs, pinnedSnapshots: [backups[2].id], manualSnapshots: backups.filter(s => s.manual).map(s => s.id), backupRetentionCount: 5 };
+    // Server extras of 1.1.7: both switches on, as in the pictures of the world
+    Object.assign(srv, { voice: { supported: true, reason: null, enabled: true, mods: ['Simple Voice Chat'], live: live ? { state: 'ready', address: addr } : null },
+      terrain: { supported: true, reason: null, enabled: true, mods: ['Distant Horizons', 'Distant Horizons SeedGen'] } });
+    for (const key of ['state', 'dashboard', 'responses']) f[key] = JSON.parse(JSON.stringify(f[key]).replaceAll('1.21.1', '26.3'));
     f.serverMap.alpha = f.state.server;
     f.simulateLifecycle = true;
     f.holdCalls = ['stopServer', 'startServer', 'startGroup'];
@@ -130,6 +134,8 @@ const shots = [
   ['setup', fresh, null, 'setup', [1440, 900]],
   ['now-setup', fresh, null, 'setup', [1180, 760]],
   ['now-run', 'Maya', 'running', 'overview', [1180, 760]],
+  ['now-watch', 'Maya', 'running', 'overview', [960, 660]],
+  ['now-mods', 'Maya', 'running', 'mods', [1180, 760]],
   ['appearance', library, null, 'appearance', [1440, 900]],
   ['backups', 'Maya', 'offline', 'backups', [1440, 900]],
   ['app0', 'Maya', 'offline', 'backups'],
@@ -156,6 +162,7 @@ try {
     }, true);
   });
   for (const [key, who, phase, op, [width, height] = [1180, 800]] of shots) {
+    if (process.env.ONLY && !process.env.ONLY.split(',').includes(key)) continue;
     size.splice(0, 2, width, height); // the test context reads this array
     await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: false });
     await q.reset(typeof who === 'function' ? who : scene(who, phase));
@@ -165,7 +172,7 @@ try {
     if (op === 'setup') { await page.locator('#nav-setup').click(); await page.waitForTimeout(400); await page.locator('[data-setup-step="server"]').click(); await page.waitForTimeout(500); if (await page.locator('#setup-create-form').isVisible()) await page.locator('#setup-back').click(); }
     if (op === 'appearance') await q.tab('settings-tab');
     if (op === 'publishing') await page.evaluate(() => { const f = window.dashboardFixture.read(); f.state.busy = 'stopServer: publishing'; window.dashboardFixture.set({ state: f.state }); document.dispatchEvent(new Event('visibilitychange')); });
-    if (op === 'mods') { await q.tab('mods-tab'); await page.waitForFunction(() => document.querySelectorAll('.mod-card-icon.has-image').length === 4, null, { timeout: 3000 }).catch(() => {}); }
+    if (op === 'mods') { await q.tab('mods-tab'); await page.locator('#installed-mods-toggle').click(); await page.waitForFunction(n => document.querySelectorAll('.mod-card-icon.has-image').length >= n, mods.length, { timeout: 3000 }).catch(() => {}); }
     else if (op === 'backups') { await q.tab('backups-tab'); await page.locator('#refresh-snapshots').evaluate(b => b.click()).catch(() => {}); }
     else if (op === 'console') await q.tab('console-tab');
     else if (op === 'players') await q.tab('players-tab');

@@ -1,6 +1,5 @@
-/* Home page, loaded after base.css. The pictures carry the colour: real Minecraft at dusk, at night and by day.
+/* Home page, loaded after base.css. The pictures carry the colour: one castle in real Minecraft, by day and at sunset.
    Everything around them is the dark of that evening sky, with the logo's green kept for things you can press. */
-@font-face{font-family:Funnel;font-weight:300 800;src:url('@@funnel.woff2@@') format('woff2');font-display:swap}
 :root{--ground:#16151f;--panel:#201f2c;--ink:#f6f3ef;--dim:#b9b6c6;--rule:#ffffff1c;--rule-strong:#ffffff4d;--green:#67e8ac;--accent-text:var(--green);--display:Funnel,Manrope,system-ui,sans-serif}
 html{scroll-padding-top:96px;background:var(--ground)}
 body{background:var(--ground);color:var(--ink)}
@@ -32,7 +31,7 @@ img,canvas{display:block}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;flex:none}
 .beat h2{font-size:clamp(28px,3.3vw,48px)}
 .beat p{max-width:38em;margin:10px auto 0;font-size:clamp(16px,1.25vw,18.5px);line-height:1.5;color:var(--dim);text-wrap:balance}
-.worlds img{width:100%;height:100%;object-fit:cover;object-position:56% 30%}
+.worlds img{width:100%;height:100%;object-fit:cover;object-position:42% 32%}
 
 /* A PC running the app: its own server card, buttons, states and colours */
 .pc{color:#f4f7f6;font:500 13px/1.4 'Segoe UI Variable Text','Segoe UI',Manrope,system-ui,sans-serif}
@@ -41,29 +40,31 @@ img,canvas{display:block}
 .led em{font-style:normal}
 .led i,.live i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
 .screen{display:grid;place-items:center;height:var(--sh,220px);background:#1b1a26;color:#c9c6d6;font-size:clamp(14px,1.15vw,17px);font-weight:600;text-align:center}
-.pc-body{display:flex;align-items:center;gap:13px;min-height:82px;padding:14px 16px;border-radius:0 0 12px 12px;background:#171c1f}
-.pc-cube{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:#3dd68c24;color:#3dd68c;flex:none}
+.pc-body{display:flex;align-items:center;gap:13px;min-height:84px;padding:14px 16px;border-radius:0 0 12px 12px;background:#101416}
+.pc-cube{display:grid;place-items:center;width:46px;height:46px;border-radius:11px;background:#3dd68c1f;border:1px solid #3dd68c47;color:#67e8ac;flex:none}
 .pc-cube svg{width:25px;height:25px}
-.pc-name{min-width:0;margin-right:auto}
+.pc-name{flex:none}
+.pc-name small{display:block;font-size:12.5px;color:#9ca9ae;white-space:nowrap}
 .pc-name b{display:block;font-size:19px;line-height:1.25;font-weight:650;white-space:nowrap}
-.pc-name .who{display:none;font-size:12.5px;color:#a9a6b8}
-.slot{display:grid;font-size:13px;color:#9ca9ae}
-.slot>*{grid-area:1/1;display:flex;align-items:center;gap:7px;opacity:0;transition:opacity .2s ease;white-space:nowrap}
-.live{color:#3dd68c}.live code{font:500 13px 'Cascadia Mono',Consolas,ui-monospace,monospace;color:#d5dedb}
-.flow{color:#f2b84b}
-.power{display:grid;min-width:132px;font-weight:650;font-size:14px;text-align:center;flex:none;transition:transform .12s ease}
-.power span{grid-area:1/1;padding:10px 14px;border-radius:9px;opacity:0;transition:opacity .2s ease;white-space:nowrap}
+.pc-name .who{display:none}
+.power{display:grid;min-width:128px;font-weight:650;font-size:14px;text-align:center;flex:none;transition:transform .12s ease}
+.power span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 14px;border:1px solid transparent;border-radius:9px;opacity:0;transition:opacity .2s ease;white-space:nowrap}
 .power.down{transform:scale(.94)}
-.power .go{background:#67e8ac;color:#052014}.power .halt{background:#ee626e2e;color:#ff9da3}.power .busy{background:#f2b84b26;color:#f2b84b}.power .wait{background:#20262a;color:#808d92}
+.power .go{background:#67e8ac;color:#052014}.power .halt{background:#ee626e24;border-color:#ee626e80;color:#ffb3b8}.power .halt i{width:7px;height:7px;border-radius:1.5px;background:#ff7f89}.power .busy{background:#f2b84b1f;border-color:#f2b84b59;color:#f2b84b}.power .wait{background:#20262a;color:#808d92}
+.slot{display:grid;margin-left:auto;font-size:13px;color:#9ca9ae}
+.slot>*{grid-area:1/1;display:flex;align-items:center;justify-content:flex-end;gap:8px;opacity:0;transition:opacity .2s ease;white-space:nowrap}
+.live{padding:9px 13px;border:1px solid #3dd68c4d;border-radius:9px;background:#3dd68c0f;color:#3dd68c}.live code{font:600 13px 'Cascadia Mono',Consolas,ui-monospace,monospace;color:#e6efec}.live em{font-style:normal;font-weight:650}
+.stage:not(.wide) .live em{display:none}
+.flow{color:#f2b84b}
 [data-is=running] .led{color:#3dd68c}:is([data-is=stopping],[data-is=starting]) .led{color:#f2b84b}
-[data-is=running] :is(.halt,.live),:is([data-is=stopping],[data-is=starting]) :is(.busy,.flow),[data-is=ready] :is(.go,.idle),:is([data-is=remote],[data-is=stopped]) :is(.wait,.idle){opacity:1}
+[data-is=running] :is(.halt,.live),:is([data-is=stopping],[data-is=starting]) :is(.busy,.flow),[data-is=ready] .go,:is([data-is=remote],[data-is=stopped]) .wait{opacity:1}
 .kept{font-size:13.5px;line-height:1.3;font-weight:650;text-align:center}
 .hand{width:26px;height:26px;fill:#fff;stroke:#16151f;stroke-width:1.6;filter:drop-shadow(0 3px 5px #0006)}
 
 /* Without the script: the same story as a plain page */
 html:not(.js) .stage{padding-top:110px}
 html:not(.js) :is(.hero,.beats,.pcs){width:min(88%,1280px);margin-inline:auto}
-html:not(.js) .worlds .dusk{height:auto;margin-top:36px;aspect-ratio:2/1}
+html:not(.js) .worlds .day{height:auto;margin-top:36px;aspect-ratio:2/1}
 html:not(.js) :is(.beats,.pcs){display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;margin-block:44px}
 html:not(.js) .pcs{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 html:not(.js) .beat p{margin-inline:0}
@@ -75,8 +76,8 @@ html:not(.js) .after{clip-path:none}
 .js .stage{position:sticky;top:0;height:100svh}
 .js .hero{position:absolute;z-index:5;left:50%;margin-left:calc(min(88%,1280px)/-2);width:min(88%,1280px);top:clamp(88px,12.5svh,122px)}
 .js .worlds img{position:absolute;left:0;top:0;z-index:4;visibility:hidden}
-.js .worlds .dusk{visibility:visible;top:46svh;height:54svh}
-.js .worlds.placed .dusk{top:0}
+.js .worlds .day{visibility:visible;top:46svh;height:54svh}
+.js .worlds.placed .day{top:0}
 .js .blocks{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
 .js .beats{position:absolute;z-index:5;inset:0 0 auto;top:clamp(88px,11.5svh,116px);display:grid;justify-items:center;text-align:center;pointer-events:none}
 .js .beat{grid-area:1/1;width:min(90%,860px);opacity:0}
@@ -118,7 +119,7 @@ html:not(.js) .after{clip-path:none}
 :is(.fill,.compare){position:absolute;left:50%;top:50%;width:max(100cqw,100cqh*1.2917);aspect-ratio:1488/1152;transform:translate(-50%,-50%)}
 :is(.fill,.compare,.after) :is(img,canvas){position:absolute;inset:0;width:100%;height:100%}
 /* The address appears letter by letter in Minecraft's own text box */
-.typed{clip-path:inset(47.6% calc(100% - var(--typed,100%)) 42.7% 17.7%)}
+.typed{clip-path:inset(49.2% calc(100% - var(--typed,100%)) 44.2% 18%)}
 .typed.done{clip-path:none}
 .compare{--x:50%;--l:calc(50% - 50cqw)}
 .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
@@ -162,7 +163,8 @@ details a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .last h2{font-size:clamp(36px,4.8vw,70px);max-width:10.5em}
 .last p{max-width:26em;margin-bottom:20px;font-size:clamp(16.5px,1.25vw,18.5px);line-height:1.55;color:var(--dim)}
 .dawn{height:clamp(300px,54vw,82svh);margin-top:44px;overflow:hidden}
-.dawn img{width:100%;height:112%;object-fit:cover;object-position:50% 78%}
+.dawn img{width:100%;height:112%;object-fit:cover;object-position:50% 70%}
+@media(max-aspect-ratio:1/1){.dawn img{object-position:37% 70%}}
 .finale .bottom .row{color:var(--dim)}
 
 @media(prefers-reduced-motion:no-preference){
@@ -171,8 +173,11 @@ details a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 }
 
 /* ---------- Smaller screens ---------- */
-.narrow .pc-cube{display:none}.narrow .power{min-width:118px}.narrow .pc-body{min-height:66px;padding:10px 14px}
-.tiny .live code{font-size:11.5px}.tiny .power{min-width:104px;font-size:13px}.tiny .power span{padding:9px 8px}
+.narrow .pc-cube,.narrow .live em,.narrow .pc-name small:first-child{display:none}
+.narrow .pc-body{display:grid;grid-template-columns:1fr auto;gap:0 12px;min-height:66px;padding:10px 14px}
+.narrow .pc-name{grid-area:1/1}.narrow .slot{grid-area:2/1;margin:0}.narrow .slot>*{justify-content:flex-start}.narrow .power{grid-area:1/2/3/3;min-width:118px}
+.narrow .live{padding:0;border:0;background:none}
+.tiny .live code{font-size:11.5px}.tiny .power{min-width:104px;font-size:13px}.tiny .power span{padding:8px}.tiny .pc-name b{font-size:17px}
 @media(max-width:1020px){
  .card{position:static;grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
  .view{height:clamp(270px,62vw,560px)}
@@ -197,7 +202,7 @@ details a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 /* Upright phones and tablets: the two PCs stand on top of each other */
 @media(max-width:900px) and (max-aspect-ratio:6/5),(max-aspect-ratio:19/20){
  .hero h1{font-size:clamp(31px,8.3vw,60px)}.under{flex-direction:column;align-items:flex-start;gap:18px;margin-top:14px}
- .js .pc-bar{display:none}.screen{border-radius:12px 12px 0 0}.pc-name .who{display:block}.js .pc-name b{display:none}.pc-name .who{font-size:16px;font-weight:650;color:#f4f7f6}
+ .js .pc-bar{display:none}.screen{border-radius:12px 12px 0 0}.pc-name .who{display:block}.js .pc-name :is(b,small:first-child){display:none}.pc-name .who{font-size:16px;font-weight:650;color:#f4f7f6}
  .js .beats{top:82px}
 }
 @media(max-width:560px){
@@ -219,5 +224,5 @@ details a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
  #bar header{min-height:58px}
  .js .hero{top:62px}.hero h1{font-size:clamp(21px,3.3vw,32px)}.under{margin-top:8px}.lede{font-size:14px;line-height:1.4}.ctas .btn{min-height:42px;padding:0 14px;font-size:14px}
  .beat p,.js .pc-bar{display:none}.js .beats{top:62px}.beat h2{font-size:22px}.screen{border-radius:12px 12px 0 0}
- .js .pc-name b{display:none}.pc-name .who{display:block;font-size:15px;font-weight:650;color:#f4f7f6}.pc-body{min-height:56px;padding:6px 12px}
+ .js .pc-name :is(b,small:first-child){display:none}.pc-name .who{display:block;font-size:15px;font-weight:650;color:#f4f7f6}.pc-body{min-height:56px;padding:6px 12px}
 }

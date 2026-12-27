@@ -1,5 +1,5 @@
 <!--tool
-title: Minecraft server.properties Generator | Seed Hosting
+title: Minecraft server.properties Generator | SeedHost
 description: Create a clean Minecraft Java server.properties file online with presets for Survival SMP, Hardcore, Creative and low-RAM servers.
 h1: Minecraft server.properties generator
 lede: Pick a preset or customize difficulty, view distance, whitelist, seed and world type, then copy or download a valid server.properties file.
@@ -43,7 +43,7 @@ related: /tools/minecraft-ram-calculator, /tools/jvm-flags-generator, /guides/ho
       <button type="button" class="btn alt" id="p-dl">Download server.properties</button>
     </div>
     <div class="copy-status" id="p-status" role="status" aria-live="polite"></div>
-    <div class="callout">In <a href="/download">Seed Hosting</a>, server settings autosave in plain English without hand-editing property files, and restarting applies changes cleanly.</div>
+    <div class="callout">In <a href="/download">SeedHost</a>, server settings autosave in plain English without hand-editing property files, and restarting applies changes cleanly.</div>
   </section>
 </div>
 
@@ -54,7 +54,7 @@ related: /tools/minecraft-ram-calculator, /tools/jvm-flags-generator, /guides/ho
   <details><summary>What is the difference between view-distance and simulation-distance?</summary><p><code>view-distance</code> controls how far players can see chunks, while <code>simulation-distance</code> controls how far away mobs, crops and redstone tick. Keeping <code>simulation-distance</code> at 6–8 while raising <code>view-distance</code> to 10–12 keeps visuals wide with much lower CPU load.</p></details>
   <details><summary>Why does Hardcore lock difficulty to Hard?</summary><p>In Minecraft Java Edition, enabling <code>hardcore=true</code> always enforces Hard difficulty and switches players to Spectator mode on death.</p></details>
   <details><summary>Should I enable white-list for a private friend server?</summary><p>Yes, especially if you share a public address via playit.gg or port forwarding. With <code>white-list=true</code> and <code>enforce-whitelist=true</code>, only usernames you add with <code>/whitelist add &lt;name&gt;</code> can join.</p></details>
-  <details><summary>Can I change the seed of an existing world?</summary><p>Editing <code>level-seed</code> only affects newly generated worlds. To start fresh with a new or custom seed safely, back up your old world first (Seed Hosting creates a pinned safety backup automatically before resetting a world).</p></details>
+  <details><summary>Can I change the seed of an existing world?</summary><p>Editing <code>level-seed</code> only affects newly generated worlds. To start fresh with a new or custom seed safely, back up your old world first (SeedHost creates a pinned safety backup automatically before resetting a world).</p></details>
 </article>
 <script>
 (function(){

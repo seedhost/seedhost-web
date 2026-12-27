@@ -26,17 +26,16 @@ assert.ok(SITE||fs.existsSync(__dirname+'/download.html'),'download.html missing
  if(MINE)assert.equal(await p.locator(`#${MINE}.mine`).count(),1,`this computer's system (${MINE}) should be recommended`);
  assert.equal(await p.locator('video').count(),0,'download page uses a still showcase, not the old video');
  assert.equal(await p.locator('#demo, #walk, [data-demo]').count(),0);
- assert.ok(await p.locator('.dl-art img').isVisible(),'download showcase missing');
- await p.waitForFunction(()=>document.querySelector('.dl-art img').naturalWidth>0);
- assert.ok(await p.locator('.dl-chip').isVisible(),'showcase caption missing');
+ assert.ok(await p.locator('.dl-art .hero-window img').isVisible(),'download showcase missing');
+ await p.waitForFunction(()=>[...document.querySelectorAll('.dl-art img')].every(i=>i.naturalWidth>0));
  await p.close();console.log('Download page OK')}
 {const p=await page({viewport:{width:1280,height:900},reducedMotion:'reduce'});await p.goto(get);await p.waitForTimeout(400);
- assert.equal(await p.locator('video').count(),0);assert.ok(await p.locator('.dl-art img').isVisible());await p.close()}
+ assert.equal(await p.locator('video').count(),0);assert.ok(await p.locator('.dl-art .hero-window img').isVisible());await p.close()}
 for(const width of [1440,1024,780,560,390,320]){const p=await page({viewport:{width,height:900}});await p.goto(get);await p.evaluate(()=>document.fonts.ready);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,'download overflow '+width);
  assert.ok(await p.locator('h1').isVisible());for(const id of ['#win','#linux','#mac'])assert.ok(await p.locator(id).isVisible(),id+' hidden at '+width);
  assert.ok(await p.locator('.dl-art').isVisible(),'showcase hidden at '+width);
- await p.waitForFunction(()=>document.querySelector('.dl-art img').naturalWidth>0);
+ await p.waitForFunction(()=>[...document.querySelectorAll('.dl-art img')].every(i=>i.naturalWidth>0));
  const fit=await p.evaluate(()=>{const r=document.querySelector('.dl-art').getBoundingClientRect();return {left:r.left,right:r.right}});
  assert.ok(fit.left>=-1&&fit.right<=width+1,`showcase spills sideways at ${width}: ${JSON.stringify(fit)}`);
  assert.ok(await p.evaluate(()=>Array.from(document.images).every(i=>i.naturalWidth>0)));
@@ -74,7 +73,7 @@ for(const reducedMotion of ['no-preference','reduce']){const p=await page({reduc
  await step(p,0);await p.locator('#get').click();await p.waitForURL(/\/download(\.html)?$/);await p.close()}
 {// The world is really drawn, breaks into blocks and comes back; browsers without WebGL2 get the plain pictures in the same places.
  const detail=async(p,s)=>{const r=await p.locator(s).boundingBox();return (await p.screenshot({clip:{x:r.x+8,y:r.y+8,width:r.width-16,height:r.height-16}})).length};
- const p=await page({viewport:{width:1280,height:900}});await p.goto(home);await p.waitForFunction(()=>getComputedStyle(document.querySelector('.dusk')).visibility==='hidden',null,{timeout:15000});
+ const p=await page({viewport:{width:1280,height:900}});await p.goto(home);await p.waitForFunction(()=>getComputedStyle(document.querySelector('.day')).visibility==='hidden',null,{timeout:15000});
  await step(p,1.3);assert.ok(await detail(p,'#maya .screen')>90000&&await detail(p,'#theo .screen')<20000,'the world should be on Maya\'s PC');
  await step(p,5.4);assert.ok(await detail(p,'#maya .screen')<20000&&await detail(p,'#theo .screen')>90000,'the world should be on Theo\'s PC');
  // Feature cards: the comparison slider and the castle
@@ -83,14 +82,14 @@ for(const reducedMotion of ['no-preference','reduce']){const p=await page({reduc
  await p.locator('.backup').evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));const says=s=>p.waitForFunction(s=>document.querySelector('#restore').textContent===s,s,{timeout:15000});
  await says('Blow it up');await p.locator('#restore').evaluate(e=>e.click());await says('Restore backup');assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('.wrecked')).visibility),'visible');await p.close();
  const q=await page({viewport:{width:1280,height:900}});await q.addInitScript(()=>{const real=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){return k==='webgl2'?null:real.call(this,k,...a)}});
- await q.goto(home);await q.waitForTimeout(800);assert.ok(await q.locator('.dusk').isVisible(),'no picture without WebGL2');
- await step(q,5.4);assert.ok(!await q.locator('.dusk').isVisible());const [n,s]=[await q.locator('.night').boundingBox(),await q.locator('#theo .screen').boundingBox()];
+ await q.goto(home);await q.waitForTimeout(800);assert.ok(await q.locator('.day').isVisible(),'no picture without WebGL2');
+ await step(q,5.4);assert.ok(!await q.locator('.day').isVisible());const [n,s]=[await q.locator('.night').boundingBox(),await q.locator('#theo .screen').boundingBox()];
  for(const k of ['x','y','width','height'])assert.ok(Math.abs(n[k]-s[k])<1.5,'without WebGL2 the night picture must fill Theo\'s screen: '+JSON.stringify([n,s]));await q.close();console.log('World and feature pictures OK')}
 {// The name beside the icon is SeedHost, without an outline, on every kind of page.
  const p=await page();for(const u of SITE?[home,SITE+DL,SITE+'/guides/']:[home]){await p.goto(u);for(const e of await p.locator('.brand-word').all())assert.deepEqual(await e.evaluate(e=>[getComputedStyle(e).stroke,e.closest('a').getAttribute('aria-label'),e.getAttribute('viewBox')]),['none','SeedHost home','0 0 180 32'])}await p.close();console.log('Name OK')}
 {// Without JavaScript the whole page is still there to read.
  const c=await b.newContext({javaScriptEnabled:false,viewport:{width:1280,height:900}}),p=await c.newPage();await p.goto(home);
- for(const s of ['.hero h1','.hero .btn','.beat','.pc','.dusk','.versus td','.intact','.typed','.card h3','.also dt','.finale h2'])for(const e of await p.locator(s).all())assert.ok(await e.evaluate(e=>e.getClientRects().length>0||e.matches('.versus thead td')),s+' needs JavaScript');
+ for(const s of ['.hero h1','.hero .btn','.beat','.pc','.day','.versus td','.intact','.typed','.card h3','.also dt','.finale h2'])for(const e of await p.locator(s).all())assert.ok(await e.evaluate(e=>e.getClientRects().length>0||e.matches('.versus thead td')),s+' needs JavaScript');
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),1280);await c.close();console.log('No-JavaScript page OK')}
 if(SITE){// Hosting rules: clean URL, redirects, 404 page, cacheable assets, nothing embedded.
  const head=async(u,o)=>fetch(SITE+u,{redirect:'manual',...o});

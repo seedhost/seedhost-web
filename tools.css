@@ -1,45 +1,45 @@
 /* ---- Interactive web tools & /join landing page ---- */
 .tool-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:28px 0 36px;align-items:start}
-.tool-card{border:1px solid var(--rule);border-radius:16px;background:#0e1614;padding:24px;min-width:0}
+.tool-card{border:1px solid var(--rule);border-radius:16px;background:#1c1a25;padding:24px;min-width:0}
 .tool-card h2{font-size:21px;letter-spacing:-.025em;margin:0 0 16px}
-.tool-card.accent{border-color:#67e8ac4d;background:radial-gradient(120% 140% at 100% 0%,#132a20 0%,#0d1513 60%)}
+.tool-card.accent{border-color:#67e8ac4d;background:var(--surface-2)}
 .field{display:grid;gap:6px;margin-bottom:16px}
 .field:last-child{margin-bottom:0}
 .field-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.field label{font-size:14px;font-weight:700;color:#e7f0ec}
+.field label{font-size:14px;font-weight:700;color:#ebe9f0}
 .field .val{font:700 13.5px var(--mono);color:var(--mint)}
 .field .help{font-size:13px;color:var(--dim);line-height:1.45}
-.field input[type=text],.field input[type=number],.field select{width:100%;min-height:42px;padding:8px 12px;border-radius:9px;border:1px solid #2d3c37;background:#09100e;color:#f4faf7;font:500 14.5px Manrope,'Segoe UI',sans-serif}
+.field input[type=text],.field input[type=number],.field select{width:100%;min-height:42px;padding:8px 12px;border-radius:9px;border:1px solid #3d3951;background:#17151e;color:#f5f4f8;font:500 14.5px Manrope,'Segoe UI',sans-serif}
 .field input[type=range]{width:100%;accent-color:var(--mint);cursor:pointer;margin:4px 0}
 .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 16px}
-.check{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid #24312d;border-radius:9px;background:#0a1210;font-size:13.5px;color:#dbe6e1;cursor:pointer}
+.check{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid #333044;border-radius:9px;background:#181720;font-size:13.5px;color:#dfdce8;cursor:pointer}
 .check input{width:17px;height:17px;accent-color:var(--mint);margin:0;flex:none}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.chip-btn{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #2d3e38;background:#0b1412;color:#d6e3de;font:650 13px Manrope,'Segoe UI',sans-serif}
-.chip-btn:hover,.chip-btn[aria-pressed=true]{border-color:var(--mint);background:#122920;color:var(--mint)}
+.chip-btn{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #3e3b53;background:#1a1822;color:#dbd8e5;font:650 13px Manrope,'Segoe UI',sans-serif}
+.chip-btn:hover,.chip-btn[aria-pressed=true]{border-color:var(--mint);background:#282636;color:var(--mint)}
 .big-num{font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1.08;color:var(--mint);margin:4px 0 8px}
-.sub-num{font:600 14px/1.5 var(--mono);color:#d7e4df;margin-bottom:12px}
-.callout{border:1px solid #67e8ac38;border-radius:10px;background:#0c1c16;padding:12px 14px;font-size:14px;color:#d8e6e0;line-height:1.5;margin:14px 0}
+.sub-num{font:600 14px/1.5 var(--mono);color:#dcd9e6;margin-bottom:12px}
+.callout{border:1px solid #67e8ac38;border-radius:10px;background:#1f1d29;padding:12px 14px;font-size:14px;color:#dedbe7;line-height:1.5;margin:14px 0}
 .callout.warn{border-color:#e6b64f55;background:#19160d;color:#f3ddb0}
-.codebox{position:relative;margin:14px 0;border:1px solid #263530;border-radius:11px;background:#070d0c;padding:14px;overflow-x:auto;max-width:100%}
-.codebox pre{margin:0;font:500 13px/1.55 var(--mono);color:#e4f0eb;white-space:pre-wrap;word-break:break-word}
+.codebox{position:relative;margin:14px 0;border:1px solid #363348;border-radius:11px;background:#14131b;padding:14px;overflow-x:auto;max-width:100%}
+.codebox pre{margin:0;font:500 13px/1.55 var(--mono);color:#eae8f0;white-space:pre-wrap;word-break:break-word}
 .tool-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .tool-actions .btn{min-height:44px;padding:0 16px;font-size:14px}
-.tool-actions .btn.alt{background:#ffffff12;color:#f2f8f5;border:1px solid #ffffff24}
+.tool-actions .btn.alt{background:#ffffff12;color:#f5f4f8;border:1px solid #ffffff24}
 .tool-actions .btn.alt:hover{background:#ffffff22;color:#fff}
 .copy-status{font:600 13px var(--mono);color:var(--mint);min-height:20px;margin-top:8px}
 .join-group-banner{margin:24px 0 0}
 .join-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:28px 0 40px}
-.join-card{border:1px solid var(--rule);border-radius:16px;background:#0e1614;padding:26px}
-.join-card.primary{border-color:#67e8ac55;background:radial-gradient(120% 140% at 100% 0%,#143024 0%,#0d1614 60%)}
+.join-card{border:1px solid var(--rule);border-radius:16px;background:#1c1a25;padding:26px}
+.join-card.primary{border-color:#67e8ac55;background:var(--surface-2)}
 .join-card h2{font-size:24px;letter-spacing:-.03em;margin:0 0 10px}
 .join-card p{color:var(--dim);font-size:15.5px;line-height:1.58;margin:0 0 16px}
 .join-card ol{list-style:none;padding:0;margin:0;counter-reset:jstep}
-.join-card ol li{counter-increment:jstep;position:relative;padding:0 0 14px 40px;font-size:15px;color:#d9e5e0}
-.join-card ol li:before{content:counter(jstep);position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;padding:0;font:700 12.5px var(--mono);color:var(--mint);background:#0e2319;border:1px solid #234a38;border-radius:8px}
+.join-card ol li{counter-increment:jstep;position:relative;padding:0 0 14px 40px;font-size:15px;color:#dedbe7}
+.join-card ol li:before{content:counter(jstep);position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;padding:0;font:700 12.5px var(--mono);color:var(--mint);background:#23222f;border:1px solid #413e58;border-radius:8px}
 .join-card ol li:last-child{padding-bottom:0}
 .join-dl{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}
 .join-dl .btn{min-height:46px;font-size:14.5px;padding:0 18px}
-.join-dl .btn.alt{background:#ffffff12;color:#f2f8f5;border:1px solid #ffffff24}
+.join-dl .btn.alt{background:#ffffff12;color:#f5f4f8;border:1px solid #ffffff24}
 .join-dl .btn.alt:hover{background:#ffffff22;color:#fff}
 @media(max-width:860px){.tool-grid,.join-split{grid-template-columns:minmax(0,1fr)}.checks{grid-template-columns:minmax(0,1fr)}}

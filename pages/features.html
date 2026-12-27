@@ -1,8 +1,8 @@
 <!--meta
-title: Minecraft Server Manager for Windows & Linux | Seed Hosting
-description: Seed Hosting is a free, open-source Minecraft server manager for Windows and Linux: create or import a server, add mods, back up, and share hosting.
+title: Minecraft Server Manager for Windows & Linux | SeedHost
+description: SeedHost is a free, open-source Minecraft server manager for Windows and Linux: create or import a server, add mods, back up, and share hosting.
 h1: A free Minecraft server manager for Windows and Linux
-lede: Seed Hosting is a desktop app that sets up and runs a Minecraft Java or Rust server on your own PC, gives it a public address without port forwarding, and lets friends take over hosting when you log off.
+lede: SeedHost is a desktop app that sets up and runs a Minecraft Java or Rust server on your own PC, gives it a public address without port forwarding, and lets friends take over hosting when you log off.
 kind: page
 updated: 2026-12-25
 primary: minecraft server manager
@@ -17,20 +17,20 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 <li>Free and open source (MIT). Windows x64 and Linux x64.</li>
 </ul></aside>
 
-<p>Most server managers fall into two camps: web panels built for rented machines, and scripts that assume you like the command line. Seed Hosting is a regular desktop app for people who want to run a server on the computer they already own and play with a group of friends. Everything below is in the current release. You can <a href="/download">download it here</a>.</p>
+<p>Most server managers fall into two camps: web panels built for rented machines, and scripts that assume you like the command line. SeedHost is a regular desktop app for people who want to run a server on the computer they already own and play with a group of friends. Everything below is in the current release. You can <a href="/download">download it here</a>.</p>
 
 <h2 id="create-or-import">Create a server or bring your own</h2>
-<p>The setup guide creates the server for you. Choose Vanilla for the normal game, Paper or Purpur for plugins, or Fabric, Forge or NeoForge for mods. If you don't have a compatible Java installed, Seed Hosting downloads Mojang's own Java runtime into its folder and checks it before use, so you don't have to install Java first.</p>
+<p>The setup guide creates the server for you. Choose Vanilla for the normal game, Paper or Purpur for plugins, or Fabric, Forge or NeoForge for mods. If you don't have a compatible Java installed, SeedHost downloads Mojang's own Java runtime into its folder and checks it before use, so you don't have to install Java first.</p>
 <ul>
 <li>Pick a <strong>custom seed</strong> and a terrain preset when you create a world. Later, "Same seed" can reset the world and regenerate it from that seed.</li>
 <li><strong>Install a modpack</strong> from Modrinth or from a <code>.mrpack</code> file. The app sets up the loader, Java and the server's mods.</li>
-<li>Already have a server? <strong>Import</strong> a stopped server folder or a <code>.zip</code> of one. Seed Hosting works on a copy and never changes your original folder.</li>
+<li>Already have a server? <strong>Import</strong> a stopped server folder or a <code>.zip</code> of one. SeedHost works on a copy and never changes your original folder.</li>
 <li>Keep several separate worlds on one PC. One runs at a time.</li>
 </ul>
-<figure><img src="@@setup.webp@@" alt="Seed Hosting setup guide with Create a new world, Create a Rust server, Install a modpack, Use a server I already have and Join a friend's world" width="1440" height="900"><figcaption>The first step of the setup guide</figcaption></figure>
+<figure><img src="@@setup.webp@@" alt="SeedHost setup guide with Create a new world, Create a Rust server, Install a modpack, Use a server I already have and Join a friend's world" width="1440" height="900"><figcaption>The first step of the setup guide</figcaption></figure>
 
 <h2 id="rust">Rust servers</h2>
-<p>Choose <strong>Create a Rust server</strong> and Seed Hosting downloads the official server through SteamCMD (about 10 GB, once). You pick the island size and whether you want Oxide (uMod) plugins, and can change between the two later.</p>
+<p>Choose <strong>Create a Rust server</strong> and SeedHost downloads the official server through SteamCMD (about 10 GB, once). You pick the island size and whether you want Oxide (uMod) plugins, and can change between the two later.</p>
 <ul>
 <li>See who's online, chat, change settings and add plugins from the app.</li>
 <li><strong>Wipe world</strong> clears the map or starts completely fresh. It saves a backup first.</li>
@@ -39,8 +39,8 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 </ul>
 
 <h2 id="public-address">A public address without port forwarding</h2>
-<p>Friends outside your house usually can't reach a server on your PC without router changes. Seed Hosting connects to <a href="https://playit.gg">playit.gg</a> for you instead. You sign in to a free playit.gg account once per PC and approve the connection. After that, every world gets its own address (something like <code>name.joinmc.link</code>) that friends paste into Minecraft's Multiplayer screen.</p>
-<p>Seed Hosting downloads playit.gg's official agent into its own folder and checks it against a known checksum. It never changes your router, firewall or startup programs. It also pings the address to confirm it answers, and notices if a tunnel was deleted on the playit.gg side. The full walkthrough is in <a href="/guides/minecraft-server-without-port-forwarding">how to run a Minecraft server without port forwarding</a>.</p>
+<p>Friends outside your house usually can't reach a server on your PC without router changes. SeedHost connects to <a href="https://playit.gg">playit.gg</a> for you instead. You sign in to a free playit.gg account once per PC and approve the connection. After that, every world gets its own address (something like <code>name.joinmc.link</code>) that friends paste into Minecraft's Multiplayer screen.</p>
+<p>SeedHost downloads playit.gg's official agent into its own folder and checks it against a known checksum. It never changes your router, firewall or startup programs. It also pings the address to confirm it answers, and notices if a tunnel was deleted on the playit.gg side. The full walkthrough is in <a href="/guides/minecraft-server-without-port-forwarding">how to run a Minecraft server without port forwarding</a>.</p>
 
 <h2 id="shared-hosting">Take turns hosting with friends</h2>
 <p>This is the part other managers don't do. Make a multi-host group for a world and invite friends. Any member can host, but only one PC runs the world at a time, so you never end up with two copies that drift apart.</p>
@@ -49,7 +49,7 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 <li>A friend presses Start. Their PC gets the latest copy, checks it, and starts the server.</li>
 <li>Players reconnect once the server says it's ready.</li>
 </ol>
-<figure><img src="@@shot-group.webp@@" alt="Seed Hosting Sharing tab showing group members and the Keep this group online card set to Address and hand-offs" width="1180" height="800"><figcaption>Sharing, Group: members and the Keep this group online card (sample world)</figcaption></figure>
+<figure><img src="@@shot-group.webp@@" alt="SeedHost Sharing tab showing group members and the Keep this group online card set to Address and hand-offs" width="1180" height="800"><figcaption>Sharing, Group: members and the Keep this group online card (sample world)</figcaption></figure>
 <p>Transfers between PCs are encrypted and each PC checks the other's identity. Between sessions the group's world is stored on one PC, by default the one that created the group, and that PC has to be reachable for a handoff. <a href="/guides/take-turns-hosting-minecraft-server">How taking turns works</a> covers the details.</p>
 
 <h2 id="keep-online">Keep a group online</h2>
@@ -57,7 +57,7 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 <p>No spare PC? With the optional <a href="/premium">Cloud Sync</a> add-on, SeedHost Cloud can store the group's Minecraft world and hold its address, so any member can start it while every other PC is off. Minecraft still runs on the PC of whoever presses Start.</p>
 
 <h2 id="run-and-watch">Run and watch your server</h2>
-<figure><img src="@@shot-console.webp@@" alt="Seed Hosting console tab showing a live Minecraft server log and a command box" width="1180" height="800"><figcaption>The Console tab with the live log and a command box (sample world)</figcaption></figure>
+<figure><img src="@@shot-console.webp@@" alt="SeedHost console tab showing a live Minecraft server log and a command box" width="1180" height="800"><figcaption>The Console tab with the live log and a command box (sample world)</figcaption></figure>
 <ul>
 <li><strong>Console:</strong> the live server log and a box for commands.</li>
 <li><strong>Performance:</strong> CPU, memory, tick health and uptime while the server runs.</li>
@@ -70,11 +70,11 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 <p>The Mods tab has a built-in <a href="https://modrinth.com">Modrinth</a> browser. It picks mods or plugins that match your loader and Minecraft version, installs required dependencies, checks every download's hash and refuses known conflicts. Mods that only players need go into a separate client pack that you can export and send to friends. <strong>Update all</strong> backs up the world once, then reports which updates worked. More in <a href="/guides/modded-minecraft-server-with-friends">hosting a modded server with friends</a>.</p>
 
 <h2 id="backups">Backups you can actually restore</h2>
-<p>Seed Hosting backs up a running Minecraft server every 2 hours without stopping it, and again each time you stop. Repeat backups only store files that changed, so they stay small. It keeps the last 5 unless you choose another number, up to 20. You can pin a favorite, free up space, and copy backups to another drive. Restoring saves your current world first and builds the old one in a separate folder, instead of overwriting the live world. See <a href="/guides/minecraft-server-backups">Minecraft server backups</a>.</p>
-<figure><img src="@@app0.webp@@" alt="Seed Hosting Backups tab with Keep backups set to the last 5, Also back up while running turned on, and a pinned backup" width="1180" height="800"><figcaption>The Backups tab (sample world)</figcaption></figure>
+<p>SeedHost backs up a running Minecraft server every 2 hours without stopping it, and again each time you stop. Repeat backups only store files that changed, so they stay small. It keeps the last 5 unless you choose another number, up to 20. You can pin a favorite, free up space, and copy backups to another drive. Restoring saves your current world first and builds the old one in a separate folder, instead of overwriting the live world. See <a href="/guides/minecraft-server-backups">Minecraft server backups</a>.</p>
+<figure><img src="@@app0.webp@@" alt="SeedHost Backups tab with Keep backups set to the last 5, Also back up while running turned on, and a pinned backup" width="1180" height="800"><figcaption>The Backups tab (sample world)</figcaption></figure>
 
 <h2 id="bedrock">Let Bedrock players join</h2>
-<p>Turn on <strong>Let Bedrock players join</strong> and Seed Hosting installs Geyser and Floodgate, so friends on phones, consoles and Windows Bedrock can join your Java server. It works on Paper, Purpur, Fabric and NeoForge servers. Read <a href="/guides/minecraft-java-bedrock-crossplay">Java and Bedrock crossplay</a> for the limits.</p>
+<p>Turn on <strong>Let Bedrock players join</strong> and SeedHost installs Geyser and Floodgate, so friends on phones, consoles and Windows Bedrock can join your Java server. It works on Paper, Purpur, Fabric and NeoForge servers. Read <a href="/guides/minecraft-java-bedrock-crossplay">Java and Bedrock crossplay</a> for the limits.</p>
 
 <h2 id="premium">Optional paid add-ons</h2>
 <p>Everything above is free unless it says otherwise. <a href="/premium">SeedHost Premium</a> adds two monthly add-ons: the <strong>Agentic Helper</strong>, a chat that reads your server's logs, settings and mods and helps fix problems, and <strong>Cloud Sync</strong>, which stores encrypted backups off your PC and can keep a group in SeedHost Cloud. Each starts at $2.50 a month.</p>
@@ -89,20 +89,20 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 
 <h2 id="safety">Built to fail safe</h2>
 <ul>
-<li>Imports work on a copy. Deleting a server in Seed Hosting doesn't touch your original folder.</li>
+<li>Imports work on a copy. Deleting a server in SeedHost doesn't touch your original folder.</li>
 <li>Downloads of Java, server files, mods and the playit.gg agent are checked against published checksums.</li>
 <li>playit.gg and account credentials are encrypted by your operating system.</li>
-<li>If a handoff is interrupted, Seed Hosting keeps the world locked until you retry it, rather than letting two PCs host at once.</li>
+<li>If a handoff is interrupted, SeedHost keeps the world locked until you retry it, rather than letting two PCs host at once.</li>
 <li>The source code is on <a href="https://github.com/seedhost/seedhost">GitHub</a> under the MIT license.</li>
 </ul>
 
 <h2 id="limits">What it doesn't do</h2>
-<p>Seed Hosting runs Minecraft <strong>Java Edition</strong> and Rust servers on your own computers. It isn't a cloud host, so a server is only online while one of your PCs runs it, also with Cloud Sync. There's no macOS version yet, the Windows and Linux builds are x64 only, and builds are unsigned, so keep your own backup of any world you care about and try it on a spare world first. If you want a server that stays up without any of your PCs, a rented host is the better fit. Our <a href="/compare/aternos-alternative">Aternos comparison</a> and <a href="/compare/realms-alternative">Realms comparison</a> are honest about when to pick those instead.</p>
+<p>SeedHost runs Minecraft <strong>Java Edition</strong> and Rust servers on your own computers. It isn't a cloud host, so a server is only online while one of your PCs runs it, also with Cloud Sync. There's no macOS version yet, the Windows and Linux builds are x64 only, and builds are unsigned, so keep your own backup of any world you care about and try it on a spare world first. If you want a server that stays up without any of your PCs, a rented host is the better fit. Our <a href="/compare/aternos-alternative">Aternos comparison</a> and <a href="/compare/realms-alternative">Realms comparison</a> are honest about when to pick those instead.</p>
 
 <h2 id="faq">FAQ</h2>
-<details><summary>Is Seed Hosting a free Minecraft server manager?</summary><p>Yes. Seed Hosting is free and open source under the MIT license. Your own PC provides the hardware and internet connection. You still need Minecraft to play. Cloud storage and an AI helper are optional paid add-ons.</p></details>
-<details><summary>Does Seed Hosting work on Mac?</summary><p>Not yet. There are builds for Windows x64 and Linux x64. A macOS version is planned but not available.</p></details>
-<details><summary>Can I manage an existing Minecraft server with it?</summary><p>Yes. Stop the server, back it up, then import its folder or a ZIP of it. Seed Hosting runs a managed copy and leaves your original folder alone.</p></details>
+<details><summary>Is SeedHost a free Minecraft server manager?</summary><p>Yes. SeedHost is free and open source under the MIT license. Your own PC provides the hardware and internet connection. You still need Minecraft to play. Cloud storage and an AI helper are optional paid add-ons.</p></details>
+<details><summary>Does SeedHost work on Mac?</summary><p>Not yet. There are builds for Windows x64 and Linux x64. A macOS version is planned but not available.</p></details>
+<details><summary>Can I manage an existing Minecraft server with it?</summary><p>Yes. Stop the server, back it up, then import its folder or a ZIP of it. SeedHost runs a managed copy and leaves your original folder alone.</p></details>
 <details><summary>Which server types does it support?</summary><p>For Minecraft it creates Vanilla, Fabric, Paper, Purpur, Forge and NeoForge servers. Imports of those and of Quilt servers are detected on a best-effort basis. Mods and plugins come from Modrinth. It also creates Rust servers, with or without Oxide.</p></details>
-<details><summary>Do my friends need Seed Hosting to join?</summary><p>No. Players only need Minecraft Java Edition, the server address, the same game version and any client mods the server requires. Only people who want to host the world need the app.</p></details>
-<details><summary>Is it safe to run?</summary><p>Seed Hosting checks what it downloads, encrypts saved credentials and never changes your router or firewall. Builds aren't code-signed yet, so Windows may show a SmartScreen warning. Only run server files and mods you trust.</p></details>
+<details><summary>Do my friends need SeedHost to join?</summary><p>No. Players only need Minecraft Java Edition, the server address, the same game version and any client mods the server requires. Only people who want to host the world need the app.</p></details>
+<details><summary>Is it safe to run?</summary><p>SeedHost checks what it downloads, encrypts saved credentials and never changes your router or firewall. Builds aren't code-signed yet, so Windows may show a SmartScreen warning. Only run server files and mods you trust.</p></details>

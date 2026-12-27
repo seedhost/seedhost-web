@@ -9,13 +9,13 @@ document.addEventListener('click',e=>{if(!e.target.closest('.menu'))menu(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);burger.focus()}});
 
 // ---------- The hand-off. t is how many "steps" have been scrolled: 0 is the first screen, END the finished hand-off ----------
-const END=5.4,scene=$('.scene'),stage=$('.stage'),hero=$('.hero'),beats=all('.beat'),maya=$('#maya'),theo=$('#theo'),body=maya.querySelector('.pc-body'),kept=$('.kept'),hand=$('.hand'),bar=$('#bar'),worlds=$('.worlds'),dusk=$('.dusk'),night=$('.night'),canvas=$('.blocks');
+const END=5.4,scene=$('.scene'),stage=$('.stage'),hero=$('.hero'),beats=all('.beat'),maya=$('#maya'),theo=$('#theo'),body=maya.querySelector('.pc-body'),kept=$('.kept'),hand=$('.hand'),bar=$('#bar'),worlds=$('.worlds'),day=$('.day'),night=$('.night'),canvas=$('.blocks');
 let W=0,H=0,L={},blocks=null,now=0,last=0,busy=false,slow=0;
 function layout(){
  W=stage.clientWidth;H=stage.clientHeight;
  const tall=W<=900&&W/H<1.2||W/H<=.95,m=(W-$('#bar .wrap').offsetWidth)/2,text=Math.max(...beats.map(b=>b.offsetHeight))+$('.beats').offsetTop+(H<520?8:tall?14:clamp(H*.035,14,40));
  let gap=tall?clamp(H*.07,40,62):clamp(W*.1,92,168),cw=tall?Math.min(W-28,660):Math.min(760,(W-2*Math.min(m,56)-gap)/2);
- const size=w=>{cw=w;stage.style.setProperty('--cw',w+'px');stage.classList.toggle('narrow',w<=470);stage.classList.toggle('tiny',w<=330)};size(cw);body.style.transform=body.style.width='';
+ const size=w=>{cw=w;stage.style.setProperty('--cw',w+'px');stage.classList.toggle('narrow',w<560);stage.classList.toggle('wide',w>=670);stage.classList.toggle('tiny',w<=330)};size(cw);body.style.transform=body.style.width='';
  const head=maya.querySelector('.screen').offsetTop,foot=body.offsetHeight,room=tall?(H-text-14-gap)/2:H-text-clamp(H*.04,12,44);
  let sh=Math.min(cw*9/16,room-head-foot);
  if(!tall&&sh<cw/2)size(Math.max(300,sh*2));
@@ -24,9 +24,11 @@ function layout(){
  const a=[left,top],b=tall?[left,top+ph+gap]:[left+cw+gap,top],icon=tall?Math.min(gap-10,46):Math.min(gap-34,112),y=hero.offsetTop+hero.offsetHeight+clamp(H*.035,14,34);
  kept.style.width=tall?'auto':gap-10+'px';
  const middle=tall?[W/2-(icon+10+kept.offsetWidth)/2,top+ph+(gap-icon)/2]:[(W-icon)/2,top+head+sh/2-icon/2-14];
+ // On the first screen the bar sits bottom right: the friends stand bottom left.
+ const wide=Math.min(cw,cw>=670?670:cw>=560?590:430);
  const press=pc=>{const r=pc.querySelector('.power').getBoundingClientRect(),c=pc.getBoundingClientRect();return [r.left-c.left+r.width*.62,r.top-c.top+r.height*.55]};
- L={a,b,cw,ph,tall,gap,A:[left,top+head,cw,sh],B:[b[0],b[1]+head,cw,sh],G:[...middle,icon,icon],hero:[0,y,W,H-y],
-  dock:[tall?0:m-a[0],H-foot-(tall?14:clamp(H*.035,14,34))-(top+head+sh)],label:tall?[middle[0]+icon+10,middle[1]+(icon-kept.offsetHeight)/2]:[W/2-(gap-10)/2,middle[1]+icon+12],press:[press(maya),press(theo)]};
+ L={wide,a,b,cw,ph,tall,gap,A:[left,top+head,cw,sh],B:[b[0],b[1]+head,cw,sh],G:[...middle,icon,icon],hero:[0,y,W,H-y],
+  dock:[tall?0:W-m-wide-a[0],H-foot-(tall?14:clamp(H*.035,14,34))-(top+head+sh)],label:tall?[middle[0]+icon+10,middle[1]+(icon-kept.offsetHeight)/2]:[W/2-(gap-10)/2,middle[1]+icon+12],press:[press(maya),press(theo)]};
 }
 const move=(el,x,y)=>{el.style.transform=`translate(${x}px,${y}px)`};
 const show=(el,v)=>{el.style.opacity=v;el.style.visibility=v>.01?'visible':'hidden'};
@@ -48,7 +50,7 @@ function paint(t){
  // Maya's card is built around the big picture as it shrinks: her server bar is there from the start.
  maya.style.cssText=`visibility:visible;left:${L.a[0]}px;top:${L.a[1]}px`;const edge=span(t,.55,.95);
  for(const e of [maya.querySelector('.pc-bar'),maya.querySelector('.screen')])e.style.opacity=edge;
- body.style.transform=`translate(${mix(L.dock[0],0,u)}px,${mix(L.dock[1],0,u)}px)`;body.style.width=mix(Math.min(L.cw,430),L.cw,u)+'px';const r=12*(1-edge);body.style.borderRadius=`${r}px ${r}px 12px 12px`;
+ body.style.transform=`translate(${mix(L.dock[0],0,u)}px,${mix(L.dock[1],0,u)}px)`;body.style.width=mix(L.wide,L.cw,u)+'px';const r=12*(1-edge);body.style.borderRadius=`${r}px ${r}px 12px 12px`;
  move(theo,mix(W+60,L.b[0],L.tall?1:u),L.tall?mix(H+60,L.b[1],u):L.b[1]);theo.style.visibility=u>.01?'visible':'hidden';
  // What the two apps say
  if(t<1.7)set(maya,'running','','');else if(t<2.95)set(maya,'stopping',STOP[t<1.92?0:t<2.15?1:2],'');else if(t<4.45)set(maya,'stopped','','Sent to the group');else set(maya,'remote','','Theo is hosting this server');
@@ -57,8 +59,8 @@ function paint(t){
  // The world: the whole first screen, then Maya's PC, then a small copy with the group, then Theo's PC
  const start=L.hero.map((v,i)=>mix(v,L.A[i],u)),back=t<3.4,from=back?start:L.G,to=back?L.G:L.B,raw=back?(t-2.12)/.86:(t-3.66)/.9;
  const go=calm.matches?(raw>.5?1:0):clamp(raw),held=back?span(t,2.85,3):1-span(t,3.62,3.72);show(kept,held);move(kept,...L.label);
- if(blocks)blocks.draw({light:slow>24,width:W,height:H,from,to,move:go,lift:Math.min(90,L.cw*.16),zoom:mix(1.05,1,u),focus:[.56,.3],change:back?0:-1,down:!back});
- else{const [x,y,w,h]=go<.5?from:to,late=!back&&go>=.5;for(const [e,on] of [[dusk,!late],[night,late]]){e.style.cssText=on?`visibility:visible;transform:translate(${x}px,${y}px);width:${w}px;height:${h}px`:'visibility:hidden'}}
+ if(blocks)blocks.draw({light:slow>24,width:W,height:H,from,to,move:go,lift:Math.min(90,L.cw*.16),zoom:mix(1.05,1,u),focus:[.42,.32],change:back?0:-1,down:!back});
+ else{const [x,y,w,h]=go<.5?from:to,late=!back&&go>=.5;for(const [e,on] of [[day,!late],[night,late]]){e.style.cssText=on?`visibility:visible;transform:translate(${x}px,${y}px);width:${w}px;height:${h}px`:'visibility:hidden'}}
 }
 const goal=()=>clamp((scrollY-scene.offsetTop)/(scene.offsetHeight-H)*(END+.45),0,END);
 function tick(ms){
@@ -82,7 +84,7 @@ function page(){
 
 // Minecraft's own Direct Connection screen: the address is typed one letter at a time.
 const typed=$('.typed');
-function type(){if(calm.matches)return typed.classList.add('done');const LETTERS=27,FROM=18.2,TO=57.4;let n=0;const id=setInterval(()=>{typed.style.setProperty('--typed',mix(FROM,TO,++n/LETTERS)+'%');if(n>=LETTERS){clearInterval(id);setTimeout(()=>typed.classList.add('done'),350)}},52)}
+function type(){if(calm.matches)return typed.classList.add('done');const LETTERS=27,FROM=18.8,TO=57.8;let n=0;const id=setInterval(()=>{typed.style.setProperty('--typed',mix(FROM,TO,++n/LETTERS)+'%');if(n>=LETTERS){clearInterval(id);setTimeout(()=>typed.classList.add('done'),350)}},52)}
 
 // Drag between plain Minecraft and the modded view
 const compare=$('.compare'),range=$('.compare input'),split=v=>{const r=compare.getBoundingClientRect(),view=compare.parentNode.getBoundingClientRect();compare.style.setProperty('--x',(view.left-r.left+view.width*v/100)/r.width*100+'%')};
@@ -118,4 +120,4 @@ layout();worlds.classList.add('placed');now=goal();paint(now);page();split(50);
 document.fonts.ready.then(()=>{layout();paint(now)});
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{layout();split(+range.value);paint(now);wake()});document.addEventListener('visibilitychange',wake);calm.addEventListener('change',()=>{paint(now);wake()});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();blocks=null;canvas.remove();paint(now)});
-if(window.Blocks)Promise.all([dusk.decode(),night.decode()]).then(()=>{try{blocks=Blocks(canvas,[dusk,night])}catch(e){console.error(e)}if(blocks)dusk.style.visibility=night.style.visibility='hidden';paint(now)}).catch(()=>{});
+if(window.Blocks)Promise.all([day.decode(),night.decode()]).then(()=>{try{blocks=Blocks(canvas,[day,night])}catch(e){console.error(e)}if(blocks)day.style.visibility=night.style.visibility='hidden';paint(now)}).catch(()=>{});

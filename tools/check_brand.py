@@ -15,8 +15,7 @@ for page in site.rglob('*.html'):
     assert re.findall(r'<link rel="icon"[^>]*href="([^"]+)"', html) == ['/favicon.png'], page
     assert re.findall(r'<link rel="apple-touch-icon"[^>]*href="([^"]+)"', html) == ['/apple-touch-icon.png'], page
     visible = re.sub('<script.*?</script>|<[^>]+>','',html,flags=re.S)
-    if page.relative_to(site).as_posix() == 'index.html':  # the homepage says SeedHost, like the logo
-        assert 'Seed Hosting' not in visible, page
+    assert 'Seed Hosting' not in visible, page  # one name everywhere: SeedHost
 assert (site/'favicon.png').read_bytes() == icon
 assert '"logo":"https://seedhost.org/favicon.png"' in (site/'index.html').read_text(encoding='utf8')
 with Image.open(site/'apple-touch-icon.png') as touch, Image.open(root/'seed.png') as app:

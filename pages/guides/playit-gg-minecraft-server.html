@@ -35,8 +35,8 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/minecraft-jav
 </ol>
 <p>The free plan includes a static address that doesn't change,<sup>[2]</sup> so friends can keep the same server entry in their list between sessions.</p>
 
-<h2 id="what-seedhost-automates">What Seed Hosting does for you</h2>
-<p>Seed Hosting is a free, open source desktop app that runs a Minecraft Java server on your PC, and it uses playit.gg for the public address. It does the steps above in one sign-in.</p>
+<h2 id="what-seedhost-automates">What SeedHost does for you</h2>
+<p>SeedHost is a free, open source desktop app that runs a Minecraft Java server on your PC, and it uses playit.gg for the public address. It does the steps above in one sign-in.</p>
 <ul>
 <li>It downloads playit's official agent at a pinned version, checks its SHA-256 hash, and keeps it in its own folder. Nothing is installed system-wide and it doesn't need admin rights.</li>
 <li>In the setup guide's Public address step you press <strong>Sign in with playit.gg</strong>, sign in or create a free account in the window that opens, and press Approve. You do this once per PC.</li>
@@ -46,7 +46,7 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/minecraft-jav
 </ul>
 <p>It never changes your router, firewall or startup entries, and Minecraft's <code>online-mode</code> stays on. You can get it from <a href="/download">the download page</a> for Windows x64 or Linux x64.</p>
 
-<figure><img src="@@shot-library.webp@@" alt="Seed Hosting home screen listing a running world with its public join address" width="1180" height="800"><figcaption>The world list shows each running world with the address friends type in (sample world).</figcaption></figure>
+<figure><img src="@@shot-library.webp@@" alt="SeedHost home screen listing a running world with its public join address" width="1180" height="800"><figcaption>The world list shows each running world with the address friends type in (sample world).</figcaption></figure>
 
 <h2 id="not-working">playit.gg Minecraft server not working: what to check</h2>
 <p>Most "can't connect" reports come down to one of these. Work through them in order.</p>
@@ -65,7 +65,7 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/minecraft-jav
 
 <h2 id="bedrock">Bedrock players through playit</h2>
 <p>A Java server can let Bedrock players in with Geyser and Floodgate. playit's current Geyser guide uses a tunnel of the type Minecraft Bedrock (NetherNet), and it warns not to pick the plain Minecraft Bedrock type. Geyser's <code>port</code> stays <code>19132</code> and its <code>address</code> <code>0.0.0.0</code>, and players enter the tunnel address with port <code>19132</code>. The guide needs playit program version 1.1.0 or newer.<sup>[5]</sup></p>
-<p>Two details that catch people: Bedrock players need both the address and the port, and a whitelisted server needs Floodgate's <code>fwhitelist add</code> command for Bedrock gamertags.<sup>[5]</sup> If you'd rather not edit Geyser's config by hand, <a href="/guides/minecraft-java-bedrock-crossplay">the crossplay guide</a> shows the switch Seed Hosting uses instead.</p>
+<p>Two details that catch people: Bedrock players need both the address and the port, and a whitelisted server needs Floodgate's <code>fwhitelist add</code> command for Bedrock gamertags.<sup>[5]</sup> If you'd rather not edit Geyser's config by hand, <a href="/guides/minecraft-java-bedrock-crossplay">the crossplay guide</a> shows the switch SeedHost uses instead.</p>
 
 <h2 id="free-plan-limits">What the free plan includes</h2>
 <div class="table-wrap">
@@ -85,9 +85,9 @@ related: /guides/minecraft-server-without-port-forwarding, /guides/minecraft-jav
 <p>All rows are from playit's pricing page.<sup>[2]</sup> For a group of friends on one or two worlds, the free plan is usually enough. The limits that bite first are the two agents, if several PCs in your group each want their own, and routing, if your friends live far apart.</p>
 
 <h2 id="limits">Honest limits, and when to pay for a host instead</h2>
-<p>A tunnel solves reachability. It doesn't solve uptime. Your PC has to be on and awake, and your home upload speed sets how many players the server can feed. playit is also a third-party service with its own account and terms, and Seed Hosting can't promise it stays up.</p>
+<p>A tunnel solves reachability. It doesn't solve uptime. Your PC has to be on and awake, and your home upload speed sets how many players the server can feed. playit is also a third-party service with its own account and terms, and SeedHost can't promise it stays up.</p>
 <p>A rented Minecraft host is the better pick when the server has to be online while every PC in your group is off, when you're running a public server for strangers, or when your home connection can't keep up. If the problem is only that the host's PC isn't always on, there's a middle path: friends can <a href="/guides/take-turns-hosting-minecraft-server">take turns hosting the same world</a>, or one spare PC can keep it online. The paid <a href="/premium">Cloud Sync</a> add-on does the same without a spare PC and gives the group an address that doesn't use playit.</p>
-<p>Seed Hosting itself is unsigned software for Windows and Linux x64, with no macOS build yet, and its Minecraft servers are Java Edition only. Keep your own backup of any world you care about.</p>
+<p>SeedHost itself is unsigned software for Windows and Linux x64, with no macOS build yet, and its Minecraft servers are Java Edition only. Keep your own backup of any world you care about.</p>
 
 <h2 id="faq">FAQ</h2>
 <details><summary>Is playit.gg free for Minecraft?</summary><p>Yes. The free plan has no time limit, needs no credit card, and includes Minecraft Java and Bedrock tunnels, 4 public ports, 2 agents and a static address. Premium adds more ports and agents and a choice of datacenter.</p></details>

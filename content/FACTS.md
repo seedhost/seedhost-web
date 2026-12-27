@@ -7,7 +7,7 @@ App version described: **1.1.5** (released 25 Dec 2026). Never type a version nu
 ## What it is
 - SeedHost is a free, open-source (MIT) desktop app for running a Minecraft **Java Edition** or **Rust** server on your own PC and
   sharing hosting with friends. The name is "SeedHost" everywhere, one word (app versions up to 1.1.7 still show "Seed Hosting").
-- Platforms: **Windows x64** (portable ZIP, run `SeedHost.exe`) and **Linux x64** (`.tar.gz`, run `./seedhost-launch.sh`
+- Platforms: **Windows x64** (one `.exe` installer, no administrator prompt; a portable ZIP is also available) and **Linux x64** (`.tar.gz`, run `./seedhost-launch.sh`
   or `./install-launcher.sh` to add it to the app menu; needs a desktop Secret Service such as gnome-keyring/libsecret).
   **No macOS build yet** ("coming soon"). Builds are unsigned (Windows SmartScreen may warn).
 - Builds are **unsigned**. Tell people to keep independent backups of worlds they care about and to test with a spare world first.

@@ -9,7 +9,7 @@
     const {tag_name: tag, draft, prerelease, assets} = await response.json();
     if (draft !== false || prerelease !== false || !/^v\d+\.\d+\.\d+$/.test(tag) || !Array.isArray(assets)) return;
     const prefix = `SeedHost-${tag.slice(1)}-`;
-    const files = {win: prefix+'win32-x64.zip', linux: prefix+'linux-x64.tar.gz', sums: 'SHA256SUMS.txt'};
+    const files = {win: prefix+'win32-x64-setup.exe', zip: prefix+'win32-x64.zip', linux: prefix+'linux-x64.tar.gz', sums: 'SHA256SUMS.txt'};
     const ready = new Map(assets.filter(a => a.state === 'uploaded' && a.size > 0).map(a => [a.name,a.size]));
     if (!Object.values(files).every(name => ready.has(name))) return;
     for (const link of document.querySelectorAll('a[data-asset]')) {

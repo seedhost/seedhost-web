@@ -4,8 +4,8 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
 const SITE=process.env.SITE,home=SITE?SITE+'/':pathToFileURL(__dirname+'/index.html').href,get=SITE?SITE+'/download':pathToFileURL(__dirname+'/download.html').href,DL=SITE?'/download':'download.html',LATEST='https://github.com/seedhost/seedhost/releases/latest',API='https://api.github.com/repos/seedhost/seedhost/releases/latest';
 // A made-up future release: the pages must show and link whatever GitHub says is newest, without a new build.
 const version='9.8.7', REL=`https://github.com/seedhost/seedhost/releases/download/v${version}/`;
-const files=[`SeedHost-${version}-win32-x64.zip`,`SeedHost-${version}-linux-x64.tar.gz`,'SHA256SUMS.txt'];
-const release={tag_name:'v'+version,draft:false,prerelease:false,assets:files.map((name,i)=>({name,state:'uploaded',size:[160000000,120000000,193][i]}))};
+const files=[`SeedHost-${version}-win32-x64-setup.exe`,`SeedHost-${version}-linux-x64.tar.gz`,'SHA256SUMS.txt',`SeedHost-${version}-win32-x64.zip`];
+const release={tag_name:'v'+version,draft:false,prerelease:false,assets:files.map((name,i)=>({name,state:'uploaded',size:[118000000,120000000,290,160000000][i]}))};
 const MINE={win32:'win',linux:'linux',darwin:'mac'}[process.platform];
 const LOCAL=!SITE||/^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(SITE),EXT_ANALYTICS=/^https:\/\/(static\.cloudflareinsights\.com|cloudflareinsights\.com|gc\.zgo\.at|[a-z0-9-]+\.goatcounter\.com)\//;
 (async()=>{const b=await chromium.launch({args:['--enable-unsafe-swiftshader',...(process.env.PW_ARGS||'').split(' ').filter(Boolean)],...(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{})});const err=[];const page=async o=>{const p=await b.newPage(o);p.on('pageerror',e=>err.push(e.message));p.on('response',r=>{if(r.status()>=400&&!(LOCAL&&EXT_ANALYTICS.test(r.url())))err.push(r.status()+' '+r.url())});p.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText)&&!(LOCAL&&EXT_ANALYTICS.test(r.url())))err.push('failed '+r.url())});await p.route(API,r=>r.fulfill({json:release}));p.setDefaultTimeout(4000);return p};try{
@@ -18,9 +18,9 @@ assert.ok(SITE||fs.existsSync(__dirname+'/download.html'),'download.html missing
  {const html=SITE?await(await fetch(get)).text():fs.readFileSync(__dirname+'/download.html','utf8');assert.doesNotMatch(html,/New in v?\d|softwareVersion/i,'no version may be typed into the page: it goes stale with the next release')}
  const q=await page({});
  if(SITE){await q.goto(SITE+'/join');for(const f of files.slice(0,2))await q.locator(`a[href="${REL+f}"]`).waitFor({state:'attached'})}
- for(const data of [{...release,prerelease:true},{...release,assets:release.assets.slice(0,1)},{}]){
+ for(const data of [{...release,prerelease:true},{...release,assets:release.assets.slice(0,1)},{...release,assets:release.assets.slice(1)},{}]){
   await q.route(API,r=>r.fulfill({json:data}));await q.goto(get);await q.waitForLoadState('networkidle');
-  for(const link of await q.locator('#win a,#linux a,[data-asset="sums"]').all())assert.equal(await link.getAttribute('href'),LATEST);
+  for(const link of await q.locator('#win a,#linux a,[data-asset="sums"],[data-asset="zip"]').all())assert.equal(await link.getAttribute('href'),LATEST);
  }await q.close();
  const mac=p.locator('#mac');assert.match(await mac.innerText(),/coming soon/i);assert.equal(await mac.locator(`a[href^="${REL}"]`).count(),0,'macOS must not offer a download');assert.equal(await mac.locator('a[href^="https://github.com/seedhost/seedhost"]').count(),1,'macOS needs a GitHub follow link');
  if(MINE)assert.equal(await p.locator(`#${MINE}.mine`).count(),1,`this computer's system (${MINE}) should be recommended`);

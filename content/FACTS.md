@@ -108,7 +108,7 @@ App version described: **1.1.5** (released 25 Dec 2026). Never type a version nu
 - The setup guide can create all four supported types.
 
 ## SeedHost Premium (optional, paid, https://seedhost.org/premium)
-- **Agentic Helper** ($2.50 or $5.00 a month): chat that reads logs, settings and mods and proposes fixes. Asks before changing anything unless "Auto-apply safe fixes" is turned on.
+- **Agentic Server Engineer** ($2.50 or $5.00 a month): chat that reads logs, settings and mods and proposes fixes. Asks before changing anything unless "Auto-apply safe fixes" is turned on.
 - **Cloud Sync** ($2.50 for 15 GB, $5.00 for 50 GB a month): backups encrypted on the PC before upload, and **Keep in SeedHost Cloud** for a group.
 - **SeedHost Cloud** stores the group's world between hosts and holds one address like `yourworld.play.seedhost.org`. Any member can press Start while every other PC is off. **Minecraft still runs on that member's PC**; never call it cloud hosting or 24/7. Only the group's owner pays.
 
